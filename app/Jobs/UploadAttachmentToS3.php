@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Models\Ticketattachments;
+use App\Services\VirusScanner;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -26,7 +27,7 @@ class UploadAttachmentToS3 implements ShouldQueue
     ) {}
 
 
-   public function handle(): void
+   public function handle(VirusScanner $scanner): void
 {
     $attachment = Ticketattachments::findOrFail($this->attachmentId);
 
@@ -38,6 +39,21 @@ class UploadAttachmentToS3 implements ShouldQueue
                 'temp_path'     => $this->tempPath,
             ]);
             $attachment->update(['status' => 'failed']);
+            return;
+        }
+
+        // Scan sebelum masuk S3. Kalau scan gagal, exception membuat job di-retry dan file tidak terkirim.
+        $signature = $scanner->scan(Storage::disk('local')->path($this->tempPath));
+
+        if ($signature !== null) {
+            $attachment->update(['status' => 'infected']);
+            Storage::disk('local')->delete($this->tempPath);
+
+            Log::warning('UploadAttachmentToS3 virus detected', [
+                'attachment_id' => $this->attachmentId,
+                'user_id'       => $attachment->user_id,
+                'signature'     => $signature,
+            ]);
             return;
         }
 

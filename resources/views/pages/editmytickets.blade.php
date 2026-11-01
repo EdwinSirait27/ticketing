@@ -297,7 +297,7 @@
                                 {{-- {{ $file->original_name ?? $file->file_name }} --}}
                                                 {{ $file->file_name }}
 
-                                <span class="text-xs text-yellow-500">(processing...)</span>
+                                <x-attachment-status :status="$file->status" />
                             </span>
                         @endif
                     </div>
@@ -363,7 +363,7 @@
                                         @else
                                             <span class="text-sm text-slate-400">
                                                 {{ $file->original_name ?? $file->file_name }}
-                                                <span class="text-xs text-yellow-500">(processing...)</span>
+                                                <x-attachment-status :status="$file->status" />
                                             </span>
                                         @endif
                                         <span class="text-xs text-slate-500">({{ $file->human_size }})</span>
@@ -389,7 +389,7 @@
                 @else
                     <span class="text-sm text-slate-400 truncate">
                         {{ $file->file_name }}
-                        <span class="text-xs text-yellow-500">(processing...)</span>
+                        <x-attachment-status :status="$file->status" />
                     </span>
                 @endif
                 @if (!empty($file->human_size))

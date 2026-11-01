@@ -43,6 +43,12 @@ return [
  'google' => [
     'root_folder_id' => env('GOOGLE_DRIVE_FOLDER_ID'),
 ],
+ 'clamav' => [
+    'enabled' => env('CLAMAV_ENABLED', true),
+    // tcp://host:port atau unix:///path/ke/clamd.sock
+    'socket' => env('CLAMAV_SOCKET', 'tcp://127.0.0.1:3310'),
+    'timeout' => env('CLAMAV_TIMEOUT', 30),
+],
  'whatsapp' => [
         'enabled' => env('WHATSAPP_ENABLED', false),
         'endpoint' => env('WHATSAPP_ENDPOINT', 'http://127.0.0.1:3000/send-message'),
