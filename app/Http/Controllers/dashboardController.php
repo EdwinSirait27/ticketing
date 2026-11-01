@@ -486,12 +486,16 @@ $stores = Store::orderBy('name')->get();
             abort(404, 'Ticket not found');
         }
 
+        $executor = $ticket->executor_id 
+    ? User::with('employee')->find($ticket->executor_id)
+    : null;
+
         if ($user->hasRole('human')) {
             return redirect()->route('showmytickets', $hash)
                 ->with('error', 'You are not allowed to edit this ticket');
         }
 
-        return view('pages.showopenticket', compact('ticket'));
+        return view('pages.showopenticket', compact('ticket','executor'));
     }
 
     public function update(Request $request, string $hash)

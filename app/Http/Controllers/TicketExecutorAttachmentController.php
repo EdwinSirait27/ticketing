@@ -30,6 +30,7 @@ class TicketExecutorAttachmentController extends Controller
     $request->validate([
         'files'   => ['nullable', 'array', 'max:10'],
         'files.*' => [
+            'required',
             'file',
             'max:5048',
             'mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,zip,txt',
@@ -44,6 +45,16 @@ class TicketExecutorAttachmentController extends Controller
         abort(403, 'You are not allowed to upload executor attachments for this ticket.');
     }
 
+    // Batasi total bukti pengerjaan per tiket
+    $existingCount = TicketExecutorAttachment::where('ticket_id', $ticket->id)->count();
+    $uploadCount   = count($request->file('files', []));
+
+    if ($existingCount + $uploadCount > 10) {
+        return response()->json([
+            'message' => "Cannot upload {$uploadCount} files. Current: {$existingCount}, max: 10.",
+        ], 422);
+    }
+
     $username    = Str::slug($user->username ?? $user->id);
     $s3Folder    = "tix-executor-attachments/{$username}";
     $attachments = [];
@@ -51,9 +62,8 @@ class TicketExecutorAttachmentController extends Controller
     foreach ($request->file('files', []) as $index => $file) {
         $date     = now()->format('Y-m-d');
         $title    = Str::slug($ticket->title);
-        $ext      = $file->getClientOriginalExtension();
-        $suffix   = $index + 1;
-        $fileName = "{$username}-{$date}-{$title}-{$suffix}.{$ext}";
+        $suffix   = $existingCount + $index + 1;
+        $fileName = StorageHelper::attachmentFileName($username, $date, $title, $suffix, $file);
 
         $tempPath = Storage::disk('local')->putFileAs(
             "temp-attachments/{$username}",
@@ -76,7 +86,7 @@ class TicketExecutorAttachmentController extends Controller
                 'executor_id'   => $user->id,
                 'file_name'     => $fileName,
                 'file_path'     => "{$s3Folder}/{$fileName}",
-                'original_name' => $file->getClientOriginalName(),
+                'original_name' => StorageHelper::safeOriginalName($file->getClientOriginalName()),
                 'mime_type'     => $file->getMimeType(),
                 'size'          => $file->getSize(),
                 'status'        => 'pending',
@@ -188,19 +198,43 @@ public function signedUrlForExecutor(string $attachmentId)
         ->where('status', 'uploaded')
         ->firstOrFail();
 
-    $isTicketOwner = $attachment->ticket?->user_id === $user->id;
+    $this->authorizeView($attachment);
 
-    if (!$isTicketOwner && !$user->hasAnyRole(['admin', 'executor', 'human'])) {
-        abort(403);
-    }
-
-    // $url = StorageHelper::temporaryPublicUrl($attachment->file_path, 5);
-$url = StorageHelper::publicUrl($attachment->file_path);
+    // URL mengarah ke aplikasi (bukan langsung ke bucket) agar tetap dicek otorisasinya
+    $url = route('attachmentsforexecutor.file', $attachment->id);
 
     return response()->json([
         'url'       => $url,
         'file_name' => $attachment->original_name ?? $attachment->file_name,
         'mime_type' => $attachment->mime_type,
     ]);
+}
+
+public function file(string $attachmentId)
+{
+    $attachment = TicketExecutorAttachment::where('id', $attachmentId)
+        ->where('status', 'uploaded')
+        ->firstOrFail();
+
+    $this->authorizeView($attachment);
+
+    return StorageHelper::privateFileResponse(
+        $attachment->file_path,
+        $attachment->mime_type,
+        $attachment->original_name ?? $attachment->file_name
+    );
+}
+
+// Admin & executor boleh lihat semua; human hanya untuk tiket miliknya sendiri
+private function authorizeView(TicketExecutorAttachment $attachment): void
+{
+    /** @var \App\Models\User $user */
+    $user = Auth::user();
+
+    $isTicketOwner = $attachment->ticket?->user_id === $user->id;
+
+    if (!$isTicketOwner && !$user->hasAnyRole(['admin', 'executor'])) {
+        abort(403);
+    }
 }
 }

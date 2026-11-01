@@ -33,7 +33,7 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            'serve' => false, // disk private (temp upload) tidak perlu disajikan lewat HTTP
             'throw' => false,
             'report' => false,
         ],

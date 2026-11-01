@@ -23,7 +23,7 @@ class TicketAttachmentController extends Controller
 
         $request->validate([
             'files'   => 'required|array|max:3',
-            'files.*' => 'file|max:5048|mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,zip,txt',
+            'files.*' => 'required|file|max:5048|mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,zip,txt',
         ]);
 
         $ticket = Tickets::where('id', $ticketId)
@@ -47,9 +47,8 @@ class TicketAttachmentController extends Controller
         foreach ($request->file('files') as $index => $file) {
             $date     = now()->format('Y-m-d');
             $title    = Str::slug($ticket->title);
-            $ext      = $file->getClientOriginalExtension();
             $suffix   = $existingCount + $index + 1;
-            $fileName = "{$username}-{$date}-{$title}-{$suffix}.{$ext}";
+            $fileName = StorageHelper::attachmentFileName($username, $date, $title, $suffix, $file);
             $s3Folder = "tix-user-attachments/{$username}";
 
             $tempPath = Storage::disk('local')->putFileAs(
@@ -73,7 +72,7 @@ class TicketAttachmentController extends Controller
                     'user_id'       => $user->id,
                     'file_name'     => $fileName,
                     'file_path'     => "{$s3Folder}/{$fileName}",
-                    'original_name' => $file->getClientOriginalName(),
+                    'original_name' => StorageHelper::safeOriginalName($file->getClientOriginalName()),
                     'mime_type'     => $file->getMimeType(),
                     'size'          => $file->getSize(),
                     'status'        => 'pending',
@@ -159,13 +158,33 @@ public function signedUrl(string $attachmentId)
         abort(403);
     }
 
-    // $url = StorageHelper::temporaryPublicUrl($attachment->file_path, 5);
-$url = StorageHelper::publicUrl($attachment->file_path);
+    // URL mengarah ke aplikasi (bukan langsung ke bucket) agar tetap dicek otorisasinya
+    $url = route('attachments.file', $attachment->id);
 
     return response()->json([
         'url'       => $url,
         'file_name' => $attachment->original_name ?? $attachment->file_name,
         'mime_type' => $attachment->mime_type,
     ]);
+}
+
+public function file(string $attachmentId)
+{
+    /** @var \App\Models\User $user */
+    $user = Auth::user();
+
+    $attachment = Ticketattachments::where('id', $attachmentId)
+        ->where('status', 'uploaded')
+        ->firstOrFail();
+
+    if ($attachment->user_id !== $user->id && !$user->hasAnyRole(['admin', 'executor'])) {
+        abort(403);
+    }
+
+    return StorageHelper::privateFileResponse(
+        $attachment->file_path,
+        $attachment->mime_type,
+        $attachment->original_name ?? $attachment->file_name
+    );
 }
 }

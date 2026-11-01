@@ -9,18 +9,13 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Tickets;
-use App\Models\TicketReview;
+use App\Models\User;
 use Illuminate\Support\Facades\Log;
 use App\Models\Ticketattachments;
-use Illuminate\Support\Facades\Http;
 use Carbon\Carbon;
-use App\Services\NextcloudService;
-use PHPUnit\Framework\Attributes\Ticket;
 use Yajra\DataTables\Facades\DataTables;
-use App\Jobs\UploadAttachmentToGoogleDrive;
 use App\Jobs\SendTicketWhatsappJob;
 use App\Jobs\UploadAttachmentToS3;
-use App\Helpers\DriveHelper;
 use App\Helpers\StorageHelper;
 
 class TicketController extends Controller
@@ -516,7 +511,7 @@ class TicketController extends Controller
         'user' => $user->id,
     ]);
 
-    $query = Tickets::with(['user.employee', 'attachments','executorAttachments','executor','executor.employee']);
+    $query = Tickets::with(['user.employee', 'attachments','executorAttachments','executor','executor.employee','store']);
 
     if ($user->hasRole('human')) {
         $query->where('user_id', $user->id);
@@ -544,8 +539,10 @@ class TicketController extends Controller
         'status'    => $ticket->status,
         'user'      => $user->id,
     ]);
-
-    return view('pages.reviewtickets', compact('ticket'));
+ $executor = $ticket->executor_id 
+    ? User::with('employee')->find($ticket->executor_id)
+    : null; 
+    return view('pages.reviewtickets', compact('ticket','executor'));
 }
 
     public function storeReview(Request $request, $hash)
@@ -980,7 +977,7 @@ public function store(Request $request)
         'sub_category'  => 'required|in:Hardware,Software,Connectivity,Infrastructure,Account,Access,General,Others',
         'description'   => 'required|string|max:500',
         'attachments'   => 'nullable|array|max:3',
-        'attachments.*' => 'file|max:5012|mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,zip,txt',
+        'attachments.*' => 'required|file|max:5012|mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,zip,txt',
     ]);
 
     Log::info('TICKET_STORE_ATTEMPT', [
@@ -1060,9 +1057,8 @@ public function store(Request $request)
     foreach ($request->file('attachments') as $index => $file) {
         $date     = $ticket->created_at->format('Y-m-d');
         $title    = Str::slug($ticket->title);
-        $ext      = $file->getClientOriginalExtension();
         $suffix   = $index + 1;
-        $fileName = "{$username}-{$date}-{$title}-{$suffix}.{$ext}";
+        $fileName = StorageHelper::attachmentFileName($username, $date, $title, $suffix, $file);
         $s3Folder = "tix-user-attachments/{$username}";
 
         $tempPath = Storage::disk('local')->putFileAs(
@@ -1093,7 +1089,7 @@ public function store(Request $request)
                 'user_id'       => $user->id,
                 'file_name'     => $fileName,
                 'file_path'     => "{$s3Folder}/{$fileName}",
-                'original_name' => $file->getClientOriginalName(),
+                'original_name' => StorageHelper::safeOriginalName($file->getClientOriginalName()),
                 'mime_type'     => $file->getMimeType(),
                 'size'          => $file->getSize(),
                 'status'        => 'pending',

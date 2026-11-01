@@ -81,7 +81,7 @@
                                         d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                                 </svg>
                             </div>
-                            <input type="text" id="username" name="username" required
+                            <input type="text" id="username" name="username" value="{{ old('username') }}" required
                                 class="w-full pl-12 pr-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
                                 placeholder="Insert your NIP or Username">
                         </div>
@@ -227,6 +227,9 @@
         @endif
         @if (session('error'))
             toastr.error(@json(session('error')));
+        @endif
+        @if (session('warning'))
+            toastr.warning(@json(session('warning')), '', { timeOut: 8000 });
         @endif
     </script>
 </body>

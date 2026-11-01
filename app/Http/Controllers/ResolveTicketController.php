@@ -58,7 +58,7 @@ class ResolveTicketController extends Controller
 
     public function getReviewtickets(Request $request)
     {
-        $query = Tickets::with(['user.employee', 'executor.employee', 'review'])
+        $query = Tickets::with(['user.employee', 'executor.employee', 'review','store'])
             ->where('executor_id', auth()->id())
             ->whereIn('status', ['Closed', 'Overdue'])
             ->select([
@@ -66,6 +66,7 @@ class ResolveTicketController extends Controller
                 'queue_number',
                 'title',
                 'user_id',
+                'store_id',
                 'executor_id',
                 'priority',
                 'finished',
@@ -110,6 +111,9 @@ class ResolveTicketController extends Controller
         return DataTables::eloquent($query)
             ->addColumn('employee_name', function ($ticket) {
                 return optional($ticket->user?->employee)->employee_name ?? '-';
+            })
+              ->addColumn('store_name', function ($ticket) {
+                return optional($ticket->store)->name ?? '-';
             })
             ->orderColumn('employee_name', function ($query, $order) {})
             ->addColumn('action', function ($ticket) {

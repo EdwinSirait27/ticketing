@@ -26,7 +26,7 @@
         </div>
         <div class="grid grid-cols-3 gap-3">
             <div class="bg-slate-800/50 backdrop-blur-sm rounded-xl p-4 border border-slate-700 text-center">
-                <div class="text-2xl font-bold text-blue-400">3</div>
+                <div class="text-2xl font-bold text-blue-400">4</div>
                 <div class="text-xs text-slate-400 mt-1">Member</div>
             </div>
             <div class="bg-slate-800/50 backdrop-blur-sm rounded-xl p-4 border border-slate-700 text-center">

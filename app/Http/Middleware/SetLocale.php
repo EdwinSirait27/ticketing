@@ -8,6 +8,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SetLocale
 {
+    public const SUPPORTED = ['en', 'id'];
+
     /**
      * Handle an incoming request.
      *
@@ -15,8 +17,10 @@ class SetLocale
      */
     public function handle($request, Closure $next)
 {
-    if (session()->has('applocale')) {
-        app()->setLocale(session('applocale'));
+    $locale = session('applocale');
+
+    if (in_array($locale, self::SUPPORTED, true)) {
+        app()->setLocale($locale);
     }
 
     return $next($request);

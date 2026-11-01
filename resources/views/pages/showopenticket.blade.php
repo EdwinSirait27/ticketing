@@ -29,6 +29,13 @@
         {{-- Ticket Meta --}}
         <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
             <div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow">
+                <p class="text-xs text-slate-500 ">Location</p>
+                <p class="font-semibold mt-1">
+                    {{-- FIX 2: relasi bertingkat null-safe --}}
+                    {{ $ticket->store?->name ?? '-' }}
+                </p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow">
                 <p class="text-xs text-slate-500 ">Created By</p>
                 <p class="font-semibold mt-1">
                     {{-- FIX 2: relasi bertingkat null-safe --}}
@@ -36,7 +43,7 @@
                 </p>
             </div>
             <div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow">
-                <p class="text-xs text-slate-500 ">Difficulty</p>
+                <p class="text-xs text-slate-500 ">Priority</p>
                 <p class="font-semibold mt-1">
                     {{ ucfirst($ticket->priority ?? '-') }}
                 </p>
@@ -124,7 +131,7 @@
         @endif
         @if ($ticket->executorAttachments && $ticket->executorAttachments->count())
             <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg p-4 sm:p-6">
-                <h3 class="text-base sm:text-lg font-bold mb-4 text-slate-900 dark:text-white">Executor Attachments : {{ $ticket->executor->employee->employee_name }}</h3>
+                <h3 class="text-base sm:text-lg font-bold mb-4 text-slate-900 dark:text-white">Executor Attachments : {{ $executor->employee->employee_name }}</h3>
                 <ul class="space-y-2">
                     @foreach ($ticket->executorAttachments as $file)
                         <li class="flex items-center gap-2">

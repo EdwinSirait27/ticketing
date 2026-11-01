@@ -44,11 +44,14 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
 
-        $middleware->trustProxies(at: '*');
+        // Isi TRUSTED_PROXIES di .env dengan IP reverse proxy (mis. 127.0.0.1 atau IP Nginx).
+        // '*' membuat header X-Forwarded-For bisa dipalsukan sehingga rate limit per-IP bisa dilewati.
+        $middleware->trustProxies(at: env('TRUSTED_PROXIES', '*'));
 
         // Web middleware group
         $middleware->appendToGroup('web', [
             \App\Http\Middleware\SetLocale::class,
+            \App\Http\Middleware\SecurityHeaders::class,
         ]);
 
         // Alias middleware (WAJIB Laravel 11/12)

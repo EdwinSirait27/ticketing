@@ -16,8 +16,8 @@ Route::middleware('throttle:15,1')->group(function () {
     Route::get('/lang/{lang}', function ($lang) {
         session(['applocale' => $lang]);
         return back();
-    })->name('lang.switch');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+    })->whereIn('lang', \App\Http\Middleware\SetLocale::SUPPORTED)->name('lang.switch');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('login.post');
     Route::get('/about', [dashboardController::class, 'aboutUs'])->name('about');
 
 });
@@ -25,13 +25,15 @@ Route::middleware(['auth', 'role:admin|human|executor'])->group(function () {
     Route::get('/dashboard', [dashboardController::class, 'dashboardPage'])->name('dashboard');
     // Route::post('/tickets/{ticketId}/attachments', [TicketAttachmentController::class, 'store'])->name('attachments.store');
     // Route::delete('/tickets/{ticketId}/attachments/{attachmentId}', [TicketAttachmentController::class, 'destroy'])->name('attachments.destroy');
-     Route::post('/attachments/{ticket}', [TicketAttachmentController::class, 'store'])->name('attachments.store');
+     Route::post('/attachments/{ticket}', [TicketAttachmentController::class, 'store'])->middleware('throttle:uploads')->name('attachments.store');
     Route::delete('/attachments/{attachment}', [TicketAttachmentController::class, 'destroy'])->name('attachments.destroy');
     Route::get('/attachments/{attachment}/signed-url', [TicketAttachmentController::class, 'signedUrl'])->name('attachments.signed-url');
+    Route::get('/attachments/{attachment}/file', [TicketAttachmentController::class, 'file'])->name('attachments.file');
  
-     Route::post('/attachmentsforexecutor/{ticket}', [TicketExecutorAttachmentController::class, 'store'])->name('attachmentsforexecutor.store');
+     Route::post('/attachmentsforexecutor/{ticket}', [TicketExecutorAttachmentController::class, 'store'])->middleware('throttle:uploads')->name('attachmentsforexecutor.store');
     Route::delete('/attachmentsforexecutor/{attachment}', [TicketExecutorAttachmentController::class, 'destroy'])->name('attachmentsforexecutor.destroy');
     Route::get('/attachmentsforexecutor/{attachment}/signed-url-for-executor', [TicketExecutorAttachmentController::class, 'signedUrlForExecutor'])->name('attachmentsforexecutor.signed-url-for-executor');
+    Route::get('/attachmentsforexecutor/{attachment}/file', [TicketExecutorAttachmentController::class, 'file'])->name('attachmentsforexecutor.file');
 
     // routes/web.php
 Route::get('/dashboard/filteropen', [dashboardController::class, 'dashboardPage'])
@@ -59,7 +61,7 @@ Route::get('/dashboard/filteronprogress', [dashboardController::class, 'dashboar
 
 Route::middleware(['auth', 'role:admin|executor'])->group(function () {
     Route::match(['GET', 'POST'], '/allticketforadmins/allticketforadmins', [dashboardController::class, 'getAllticketforadmins'])->name('allticketforadmins.allticketforadmins');
-    Route::post('/tickets/{ticketId}/executor-attachments', [TicketExecutorAttachmentController::class, 'store'])->name('executor.attachments.store');
+    Route::post('/tickets/{ticketId}/executor-attachments', [TicketExecutorAttachmentController::class, 'store'])->middleware('throttle:uploads')->name('executor.attachments.store');
     Route::delete('/tickets/{ticketId}/executor-attachments/{attachmentId}', [TicketExecutorAttachmentController::class, 'destroy'])->name('executor.attachments.destroy');
   Route::get('/resolvetickets', [ResolveTicketController::class, 'allReview'])->name('resolvetickets');
     Route::match(['GET', 'POST'], '/resolveticket/resolveticket', [ResolveTicketController::class, 'getReviewtickets'])->name('resolveticket.resolveticket');
