@@ -33,39 +33,39 @@
         <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
 
             <div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow">
-                <p class="text-xs text-slate-500 uppercase">Created By</p>
+                <p class="text-xs text-slate-500">Created By</p>
                 <p class="font-semibold mt-1">
                     {{ $ticket->user->employee->employee_name ?? $ticket->user->email }}
                 </p>
             </div>
 
             <div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow">
-                <p class="text-xs text-slate-500 uppercase">Dificulty</p>
+                <p class="text-xs text-slate-500">Dificulty</p>
                 <p class="font-semibold mt-1">
                     {{ ucfirst($ticket->priority ?? '-') }}
                 </p>
             </div>
 
             <div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow">
-                <p class="text-xs text-slate-500 uppercase">Category</p>
+                <p class="text-xs text-slate-500">Category</p>
                 <p class="font-semibold mt-1">
                     {{ $ticket->category ?? '-' }}
                 </p>
             </div>
             <div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow">
-                <p class="text-xs text-slate-500 uppercase">Sub Category</p>
+                <p class="text-xs text-slate-500">Sub Category</p>
                 <p class="font-semibold mt-1">
                     {{ $ticket->sub_category ?? '-' }}
                 </p>
             </div>
             <div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow">
-                <p class="text-xs text-slate-500 uppercase">Executor</p>
+                <p class="text-xs text-slate-500">Executor</p>
                 <p class="font-semibold mt-1">
                     {{ $ticket->executor ?? '-' }}
                 </p>
             </div>
             <div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow">
-                <p class="text-xs text-slate-500 uppercase">Finished</p>
+                <p class="text-xs text-slate-500">Finished</p>
                 <p class="font-semibold mt-1">
                     {{ $ticket->finished ?? '-' }}
                 </p>
@@ -92,11 +92,11 @@
                 <ul class="space-y-2">
                     @foreach ($ticket->attachments as $file)
                         <li class="flex items-center gap-2">
-                            <svg class="w-4 h-4 text-slate-400" fill="currentColor" viewBox="0 0 20 20">
+                            <svg aria-hidden="true" class="w-4 h-4 text-slate-400" fill="currentColor" viewBox="0 0 20 20">
                                 <path
                                     d="M8 2a4 4 0 00-4 4v8a6 6 0 0012 0V6a2 2 0 10-4 0v7a1 1 0 102 0V6a4 4 0 00-8 0v8a4 4 0 008 0V6" />
                             </svg>
-                            <span class="text-blue-500 hover:underline text-sm">
+                            <span class="text-blue-400 hover:underline text-sm">
                                 {{-- {{ $file->original_name ?? $file->file_name }} --}}
                             {{ $file->file_name }}
 
@@ -133,10 +133,10 @@
         @endif
 
         @if ($ticket->review)
-            <div class="bg-gradient-to-br from-green-900/20 to-emerald-900/20 border border-green-700/30 rounded-2xl p-6">
+            <div class=" bg-green-900/20 border border-green-700/30 rounded-2xl p-6">
                 <div class="flex items-start space-x-3 mb-4">
-                    <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                    <div class="w-6 h-10 flex items-center justify-center text-slate-400">
+                        <svg aria-hidden="true" class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd"
                                 d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                 clip-rule="evenodd" />

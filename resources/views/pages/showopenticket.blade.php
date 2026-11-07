@@ -100,7 +100,7 @@
                 <ul class="space-y-2">
                     @foreach ($ticket->attachments as $file)
                         <li class="flex items-center gap-2">
-                            <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <svg aria-hidden="true" class="w-4 h-4 text-slate-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                                 <path
                                     d="M8 2a4 4 0 00-4 4v8a6 6 0 0012 0V6a2 2 0 10-4 0v7a1 1 0 102 0V6a4 4 0 00-8 0v8a4 4 0 008 0V6" />
                             </svg>
@@ -135,7 +135,7 @@
                 <ul class="space-y-2">
                     @foreach ($ticket->executorAttachments as $file)
                         <li class="flex items-center gap-2">
-                            <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <svg aria-hidden="true" class="w-4 h-4 text-slate-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                                 <path
                                     d="M8 2a4 4 0 00-4 4v8a6 6 0 0012 0V6a2 2 0 10-4 0v7a1 1 0 102 0V6a4 4 0 00-8 0v8a4 4 0 008 0V6" />
                             </svg>
@@ -195,10 +195,10 @@
 
         {{-- Review --}}
         @if ($ticket->review)
-            <div class="bg-gradient-to-br from-green-900/20 to-emerald-900/20 border border-green-700/30 rounded-2xl p-6">
+            <div class=" bg-green-900/20 border border-green-700/30 rounded-2xl p-6">
                 <div class="flex items-start space-x-3 mb-4">
-                    <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                    <div class="w-6 h-10 flex items-center justify-center text-slate-400">
+                        <svg aria-hidden="true" class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd"
                                 d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                 clip-rule="evenodd" />
@@ -263,7 +263,7 @@
             <div class="flex items-center justify-between p-4 border-b border-slate-700 flex-shrink-0">
                 <h3 id="previewModalTitle" class="text-sm font-semibold text-slate-200 truncate pr-4"></h3>
                 <button type="button" onclick="closePreviewModal()" class="text-slate-400 hover:text-white flex-shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
@@ -281,7 +281,7 @@
         <div class="flex items-center justify-between p-4 border-b border-slate-700 flex-shrink-0">
             <h3 id="previewModalForExecutorTitle" class="text-sm font-semibold text-slate-200 truncate pr-4"></h3>
             <button type="button" onclick="closePreviewModalForExecutor()" class="text-slate-400 hover:text-white flex-shrink-0 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
@@ -327,8 +327,8 @@
                         icon: 'error',
                         title: 'Failed',
                         text: e.message || 'Failed to open file.',
-                        background: '#0f172a',
-                        color: '#e2e8f0',
+                        background: 'var(--color-paper-2)',
+                        color: 'var(--color-ink-2)',
                     });
                 }
             }
@@ -368,8 +368,8 @@ function openSignedUrlForExecutor(fileId) {
         icon: 'error',
         title: 'Failed',
         text: err.message || 'Failed to open file.',
-        background: '#0f172a',
-        color: '#e2e8f0',
+        background: 'var(--color-paper-2)',
+        color: 'var(--color-ink-2)',
     }));
 }
 

@@ -13,7 +13,7 @@
         .dataTables_wrapper .dataTables_filter,
         .dataTables_wrapper .dataTables_info,
         .dataTables_wrapper .dataTables_paginate {
-            color: #ffffff;
+            color: var(--color-ink);
             font-size: 0.875rem;
         }
 
@@ -21,12 +21,12 @@
         .dark .dataTables_wrapper .dataTables_filter,
         .dark .dataTables_wrapper .dataTables_info,
         .dark .dataTables_wrapper .dataTables_paginate {
-            color: #ffffff;
+            color: var(--color-ink);
         }
 
         .dataTables_wrapper .dataTables_length select,
         .dataTables_wrapper .dataTables_filter input {
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--color-ink-2);
             border-radius: 0.5rem;
             padding: 0.5rem;
             font-size: 0.875rem;
@@ -35,9 +35,9 @@
 
         .dark .dataTables_wrapper .dataTables_length select,
         .dark .dataTables_wrapper .dataTables_filter input {
-            border-color: #475569;
-            background-color: #334155;
-            color: #f1f5f9;
+            border-color: var(--color-rule-2);
+            background-color: var(--color-rule);
+            color: var(--color-ink);
         }
 
         /* Table Styling - Desktop Only */
@@ -46,8 +46,8 @@
         }
 
         #users-table thead {
-            background: linear-gradient(to right, #000000, #000000);
-            color: rgb(255, 255, 255);
+            background: var(--color-paper);
+            color: var(--color-ink);
         }
 
         #users-table thead th {
@@ -55,41 +55,41 @@
             font-weight: 600;
             /* text-transform: uppercase; */
             font-size: 0.75rem;
-            letter-spacing: 0.05em;
+            letter-spacing: 0;
             border: none;
             white-space: nowrap;
         }
 
         .dark #users-table thead {
-            background: #0F172A;
+            background: var(--color-paper-2);
         }
 
         #users-table tbody tr {
-            border-bottom: 1px solid #ffffff;
+            border-bottom: 1px solid var(--color-ink);
             transition: background-color 0.2s;
         }
 
         .dark #users-table tbody tr {
-            border-bottom-color: #ffffff;
+            border-bottom-color: var(--color-ink);
         }
 
         #users-table tbody tr:hover {
-            background-color: #000000;
+            background-color: var(--color-paper);
         }
 
         .dark #users-table tbody tr:hover {
-            background-color: #1e293b;
+            background-color: var(--color-paper-3);
         }
 
         #users-table tbody td {
             padding: 1rem;
-            color: #ffffff;
+            color: var(--color-ink);
             font-size: 0.875rem;
             vertical-align: middle;
         }
 
         .dark #users-table tbody td {
-            color: #cbd5e1;
+            color: var(--color-ink-2);
         }
 
         /* Pagination Styling */
@@ -105,29 +105,29 @@
             display: inline-block;
             padding: 0.5rem 0.75rem;
             margin: 0 0.125rem;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--color-ink-2);
             border-radius: 0.5rem;
             background-color: white;
-            color: #475569;
+            color: var(--color-rule-2);
             font-size: 0.875rem;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
             min-width: 2rem;
             text-align: center;
         }
 
         .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-            background-color: #f1f5f9;
-            border-color: #cbd5e1;
-            color: #1e293b;
+            background-color: var(--color-ink);
+            border-color: var(--color-ink-2);
+            color: var(--color-paper-3);
         }
 
         .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-            background: linear-gradient(to right, #3b82f6, #06b6d4);
+            background: var(--color-accent-fill);
             border-color: transparent;
             color: white;
-            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+            box-shadow: none;
         }
 
         .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
@@ -143,19 +143,19 @@
 
         /* Dark mode pagination */
         .dark .dataTables_wrapper .dataTables_paginate .paginate_button {
-            background-color: #1e293b;
-            border-color: #334155;
-            color: #cbd5e1;
+            background-color: var(--color-paper-3);
+            border-color: var(--color-rule);
+            color: var(--color-ink-2);
         }
 
         .dark .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-            background-color: #334155;
-            border-color: #475569;
-            color: #f1f5f9;
+            background-color: var(--color-rule);
+            border-color: var(--color-rule-2);
+            color: var(--color-ink);
         }
 
         .dark .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-            background: linear-gradient(to right, #3b82f6, #06b6d4);
+            background: var(--color-accent-fill);
             color: white;
         }
 
@@ -165,7 +165,7 @@
             border-radius: 0.5rem;
             font-size: 0.875rem;
             font-weight: 600;
-            transition: all 0.2s;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
@@ -178,25 +178,23 @@
         }
 
         .btn-edit {
-            background: linear-gradient(to right, #3b82f6, #06b6d4);
+            background: var(--color-accent-fill);
             color: white;
             border: none;
         }
 
         .btn-edit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+            box-shadow: none;
         }
 
         .btn-delete {
-            background: linear-gradient(to right, #ef4444, #dc2626);
+            background: var(--color-error-fill);
             color: white;
             border: none;
         }
 
         .btn-delete:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+            box-shadow: none;
         }
 
         .text-center {
@@ -248,13 +246,13 @@
 
         /* Mobile Card Styles */
         .user-card {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid #334155;
+            background: var(--color-paper-2);
+            border: 1px solid var(--color-rule);
             border-radius: 1rem;
             padding: 1rem;
             margin-bottom: 1rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-            transition: all 0.3s;
+            box-shadow: 0 4px 6px -1px color-mix(in oklab, var(--color-black) 30%, transparent);
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
         }
 
         .user-card:active {
@@ -267,14 +265,14 @@
             justify-content: space-between;
             margin-bottom: 1rem;
             padding-bottom: 0.75rem;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid var(--color-rule);
         }
 
         .user-card-avatar {
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            background: var(--color-accent-fill);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -290,14 +288,14 @@
         }
 
         .user-card-name {
-            color: #f1f5f9;
+            color: var(--color-ink);
             font-weight: 700;
             font-size: 1rem;
             margin-bottom: 0.125rem;
         }
 
         .user-card-username {
-            color: #94a3b8;
+            color: var(--color-muted);
             font-size: 0.813rem;
         }
 
@@ -312,17 +310,17 @@
         }
 
         .user-card-label {
-            color: #94a3b8;
+            color: var(--color-muted);
             font-size: 0.75rem;
             font-weight: 600;
             /* text-transform: uppercase; */
-            letter-spacing: 0.05em;
+            letter-spacing: 0;
             min-width: 90px;
             flex-shrink: 0;
         }
 
         .user-card-value {
-            color: #e2e8f0;
+            color: var(--color-ink-2);
             font-size: 0.875rem;
             flex: 1;
         }
@@ -333,7 +331,7 @@
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 600;
-            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            background: var(--color-accent-fill);
             color: white;
         }
 
@@ -342,7 +340,7 @@
             gap: 0.5rem;
             margin-top: 1rem;
             padding-top: 0.75rem;
-            border-top: 1px solid #334155;
+            border-top: 1px solid var(--color-rule);
         }
 
         .user-card-actions .btn-action {
@@ -363,14 +361,14 @@
 
         .mobile-page-btn {
             padding: 0.5rem 0.75rem;
-            border: 1px solid #334155;
+            border: 1px solid var(--color-rule);
             border-radius: 0.5rem;
-            background-color: #1e293b;
-            color: #cbd5e1;
+            background-color: var(--color-paper-3);
+            color: var(--color-ink-2);
             font-size: 0.875rem;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
         }
 
         .mobile-page-btn:active {
@@ -378,7 +376,7 @@
         }
 
         .mobile-page-btn.active {
-            background: linear-gradient(to right, #3b82f6, #06b6d4);
+            background: var(--color-accent-fill);
             color: white;
             border-color: transparent;
         }
@@ -389,7 +387,7 @@
         }
 
         .mobile-info-text {
-            color: #94a3b8;
+            color: var(--color-muted);
             font-size: 0.813rem;
             text-align: center;
             margin-top: 0.75rem;
@@ -398,9 +396,9 @@
         /* untuk select 2 */
         /* ===== Select2 Container ===== */
         .select2-container .select2-selection--single {
-            background-color: #5e6f88;
+            background-color: var(--color-faint);
             /* dark-800 */
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
             border-radius: 0.5rem;
             height: 40px;
             display: flex;
@@ -409,19 +407,19 @@
 
         /* warna placeholder */
         .select2-container--default .select2-selection--single .select2-selection__placeholder {
-            color: #ffffff;
+            color: var(--color-ink);
             /* slate-400 */
         }
 
         /* kalau mau beda saat focus */
         .select2-container--open .select2-selection__placeholder {
-            color: #7f8b99;
+            color: var(--color-faint);
             /* slate-300 */
         }
 
 
         .select2-container--default .select2-selection--single .select2-selection__rendered {
-            color: #ffffff;
+            color: var(--color-ink);
             padding-left: 0.75rem;
         }
 
@@ -432,57 +430,52 @@
 
         /* ===== Dropdown ===== */
         .select2-dropdown {
-            background-color: #1f2937;
+            background-color: var(--color-paper-3);
             /* dark */
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
         }
 
         /* option normal */
         .select2-results__option {
-            color: #ffffff;
+            color: var(--color-ink);
             /* text-slate-200 */
         }
 
         /* hover */
         .select2-results__option--highlighted {
-            background-color: #374151 !important;
+            background-color: var(--color-rule) !important;
             /* dark-600 */
-            color: #ffffff !important;
+            color: var(--color-ink) !important;
         }
 
         /* selected */
         .select2-results__option--selected {
-            background-color: #2563eb !important;
+            background-color: var(--color-accent-fill) !important;
             /* blue-600 */
-            color: #ffffff !important;
+            color: var(--color-ink) !important;
         }
 
         /* search box */
         .select2-search__field {
-            background-color: #111827;
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: var(--color-paper-2);
+            color: var(--color-ink);
+            border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
         }
     </style>
     @role('executor')
         <div class="space-y-4 md:space-y-6">
             {{-- Statistics Cards --}}
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-slate-800 border border-slate-800 rounded-2xl overflow-hidden">
                 {{-- <a href="{{ route('dashboard.filtertoday', ['filter' => 'Open']) }}" class="block"> --}}
                 <a href="{{ route('dashboard.filteropen', ['filteropen' => 'Open']) }}" class="block">
 
                     <div
-                        class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl md:rounded-2xl p-4 md:p-6 text-white shadow-lg">
+                        class="h-full bg-slate-950 p-4 md:p-5 text-white">
                         <div class="flex items-center justify-between mb-2">
-                            <h3 class="text-xs md:text-sm font-semibold opacity-90">All Open Tickets</h3>
-                            <svg class="w-6 h-6 md:w-8 md:h-8 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
-                                </path>
-                            </svg>
+                            <h3 class="text-sm text-slate-400">All Open Tickets</h3>
                         </div>
-                        <p class="text-2xl md:text-3xl font-bold mb-1">{{ $opentickets ?? 0 }}</p>
-                        <p class="text-blue-100 text-xs">Open Tickets</p>
+                        <p class="font-display text-3xl md:text-4xl font-bold mb-1">{{ $opentickets ?? 0 }}</p>
+                        <p class="text-slate-400 text-xs">Open Tickets</p>
                     </div>
                 </a>
 
@@ -490,51 +483,34 @@
                 <a href="{{ route('dashboard.filterprogress', ['filterprogress' => 'Progress']) }}" class="block">
 
                     <div
-                        class="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl md:rounded-2xl p-4 md:p-6 text-white shadow-lg">
+                        class="h-full bg-slate-950 p-4 md:p-5 text-white">
                         <div class="flex items-center justify-between mb-2">
-                            <h3 class="text-xs md:text-sm font-semibold opacity-90">In Progress</h3>
-                            <svg class="w-6 h-6 md:w-8 md:h-8 opacity-80" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
+                            <h3 class="text-sm text-slate-400">In Progress</h3>
                         </div>
-                        <p class="text-2xl md:text-3xl font-bold mb-1">{{ $onprogressticket ?? 0 }}</p>
-                        <p class="text-emerald-100 text-xs">On Progress Tickets</p>
+                        <p class="font-display text-3xl md:text-4xl font-bold mb-1">{{ $onprogressticket ?? 0 }}</p>
+                        <p class="text-slate-400 text-xs">On Progress Tickets</p>
                     </div>
                 </a>
                 <a href="{{ route('dashboard.filterclosed', ['filterclosed' => 'Closed']) }}" class="block">
 
                     <div
-                        class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl md:rounded-2xl p-4 md:p-6 text-white shadow-lg">
+                        class="h-full bg-slate-950 p-4 md:p-5 text-white">
                         <div class="flex items-center justify-between mb-2">
-                            <h3 class="text-xs md:text-sm font-semibold opacity-90">Closed</h3>
-                            <svg class="w-6 h-6 md:w-8 md:h-8 opacity-80" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z">
-                                </path>
-                            </svg>
+                            <h3 class="text-sm text-slate-400">Closed</h3>
                         </div>
-                        <p class="text-2xl md:text-3xl font-bold mb-1">{{ $closedtickets ?? 0 }}</p>
-                        <p class="text-purple-100 text-xs">Closed Tickets</p>
+                        <p class="font-display text-3xl md:text-4xl font-bold mb-1">{{ $closedtickets ?? 0 }}</p>
+                        <p class="text-slate-400 text-xs">Closed Tickets</p>
                     </div>
                 </a>
                 <a href="{{ route('dashboard.filteroverdue', ['filteroverdue' => 'Overdue']) }}" class="block">
 
                     <div
-                        class="bg-gradient-to-br from-red-500 to-red-600 rounded-xl md:rounded-2xl p-4 md:p-6 text-white shadow-lg">
+                        class="h-full bg-slate-950 p-4 md:p-5 text-white">
                         <div class="flex items-center justify-between mb-2">
-                            <h3 class="text-xs md:text-sm font-semibold opacity-90">Overdue</h3>
-                            <svg class="w-6 h-6 md:w-8 md:h-8 opacity-80" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
-                                </path>
-                            </svg>
+                            <h3 class="text-sm text-slate-400">Overdue</h3>
                         </div>
-                        <p class="text-2xl md:text-3xl font-bold mb-1">{{ $overdueticket ?? 0 }}</p>
-                        <p class="text-orange-100 text-xs">Overdue's Ticket</p>
+                        <p class="font-display text-3xl md:text-4xl font-bold mb-1">{{ $overdueticket ?? 0 }}</p>
+                        <p class="text-slate-400 text-xs">Overdue's Ticket</p>
                     </div>
                 </a>
 
@@ -545,7 +521,7 @@
                     <div class="mt-3">
                         <div class="w-full bg-white/5 rounded-full h-3 overflow-hidden">
                             <div class="h-3 rounded-full"
-                                style="width: {{ $slaCompliance ?? 0 }}%; background: linear-gradient(90deg,#06b6d4,#3b82f6);">
+                                style="width: {{ $slaCompliance ?? 0 }}%; background: var(--color-accent-fill);">
                             </div>
                         </div>
                         <div class="mt-2 text-sm text-slate-300">{{ $slaCompliance ?? 0 }}% Ticket passes SLA</div>
@@ -584,10 +560,10 @@
                             <input type="text" name="month" id="month" value="{{ request('month') }}"
                                 placeholder="YYYY-MM"
                                 class="px-3 py-2 rounded w-40
-               bg-slate-600 text-white
-               placeholder-white
-               border border-slate-500
-               focus:outline-none focus:ring-2 focus:ring-slate-400">
+               bg-slate-900 text-white
+               placeholder-slate-500
+               border border-slate-700
+               focus:outline-none focus:ring-2 focus:ring-blue-400">
                         </div>
 
 
@@ -612,10 +588,10 @@
                             <input type="number" min="2025" name="year" id="year"
                                 value="{{ request('year') }}" placeholder="example 2025"
                                 class="px-3 py-2 rounded w-40
-               bg-slate-600 text-white
-               placeholder-white
-               border border-slate-500
-               focus:outline-none focus:ring-2 focus:ring-slate-400">
+               bg-slate-900 text-white
+               placeholder-slate-500
+               border border-slate-700
+               focus:outline-none focus:ring-2 focus:ring-blue-400">
                         </div>
 
 
@@ -626,10 +602,10 @@
                             <input type="text" name="from" id="from" value="{{ request('from') }}"
                                 placeholder="YYYY-MM-DD"
                                 class="px-3 py-2 rounded w-40
-               bg-slate-600 text-white
-               placeholder-white
-               border border-slate-500
-               focus:outline-none focus:ring-2 focus:ring-slate-400">
+               bg-slate-900 text-white
+               placeholder-slate-500
+               border border-slate-700
+               focus:outline-none focus:ring-2 focus:ring-blue-400">
                         </div>
 
 
@@ -640,10 +616,10 @@
                             <input type="text" name="to" id="to" value="{{ request('to') }}"
                                 placeholder="YYYY-MM-DD"
                                 class="px-3 py-2 rounded w-40
-               bg-slate-600 text-white
-               placeholder-white
-               border border-slate-500
-               focus:outline-none focus:ring-2 focus:ring-slate-400">
+               bg-slate-900 text-white
+               placeholder-slate-500
+               border border-slate-700
+               focus:outline-none focus:ring-2 focus:ring-blue-400">
                         </div>
 
                         <!-- Category -->
@@ -670,12 +646,12 @@
                 </form>
                 <div class="hidden md:block space-y-8">
                     <div>
-                        <h3 class="text-white mb-2">📊 Response Time (Open → Progress)</h3>
-                        <canvas id="responseChart" height="100"></canvas>
+                        <h3 class="text-white mb-2">Response Time (Open → Progress)</h3>
+                        <canvas id="responseChart" height="100" role="img" aria-label="Response time chart, open to progress"></canvas>
                     </div>
                     <div>
-                        <h3 class="text-white mb-2">📊 Resolution Time (Progress → Closed)</h3>
-                        <canvas id="resolutionChart" height="100"></canvas>
+                        <h3 class="text-white mb-2">Resolution Time (Progress → Closed)</h3>
+                        <canvas id="resolutionChart" height="100" role="img" aria-label="Resolution time chart, progress to closed"></canvas>
                     </div>
                 </div>
                 {{-- Main Content Card --}}
@@ -756,19 +732,19 @@
 
                                     <input type="date" id="dateFrom" placeholder="YYYY-MM-DD"
                                         class="px-3 py-2 rounded w-40
-               bg-slate-600 text-white
-               placeholder-white
-               border border-slate-500
-               focus:outline-none focus:ring-2 focus:ring-slate-400">
+               bg-slate-900 text-white
+               placeholder-slate-500
+               border border-slate-700
+               focus:outline-none focus:ring-2 focus:ring-blue-400">
                                 </div>
                                 <div class="flex flex-col gap-1">
                                     <label for="dateTo" class="text-xs text-slate-300">To</label>
                                     <input placeholder="YYYY-MM-DD" type="date" id="dateTo"
                                         class="px-3 py-2 rounded w-40
-               bg-slate-600 text-white
-               placeholder-white
-               border border-slate-500
-               focus:outline-none focus:ring-2 focus:ring-slate-400">
+               bg-slate-900 text-white
+               placeholder-slate-500
+               border border-slate-700
+               focus:outline-none focus:ring-2 focus:ring-blue-400">
                                 </div>
 
                                 <div class="flex flex-col gap-1">
@@ -783,14 +759,14 @@
                                     <label for="filterStatus" class="text-xs text-slate-300">Reset Filter</label>
 
                                     <button id="btnReset"
-                                        class="px-4 py-2 bg-slate-600 hover:bg-slate-700 text-white rounded-lg transition">
+                                        class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 rounded-lg transition">
                                         Reset
                                     </button>
                                 </div>
                                 <div class="relative flex-1">
                                     <input type="text" id="table-search" placeholder="Search tickes by title"
                                         class="w-full pl-10 pr-4 py-2 border border-slate-600 rounded-lg bg-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-slate-400">
-                                    <svg class="absolute left-3 top-2.5 w-5 h-5 text-slate-400" fill="none"
+                                    <svg aria-hidden="true" class="absolute left-3 top-2.5 w-5 h-5 text-slate-400" fill="none"
                                         stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -805,7 +781,7 @@
                         {{-- Loading State --}}
                         <div id="loading-state" class="flex items-center justify-center py-12">
                             <div class="text-center">
-                                <svg class="animate-spin h-10 w-10 text-blue-500 mx-auto mb-4" fill="none"
+                                <svg aria-hidden="true" class="animate-spin h-10 w-10 text-blue-400 mx-auto mb-4" fill="none"
                                     viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
                                         stroke-width="4"></circle>
@@ -866,6 +842,8 @@
                     document.addEventListener('DOMContentLoaded', function() {
                         flatpickr("#month", {
                             dateFormat: "Y-m",
+                            // monthSelect needs flatpickr's own calendar; the native mobile picker has none and crashes the plugin
+                            disableMobile: true,
                             plugins: [
                                 new monthSelectPlugin({
                                     shorthand: true,
@@ -925,9 +903,9 @@
 
 
                     const colors = [
-                        'rgba(34,197,94,0.8)', // Low  → Hijau
-                        'rgba(234,179,8,0.8)', // Medium → Kuning
-                        'rgba(239,68,68,0.8)', // High → Merah
+                        'rgba(100, 200, 151, 0.8)', // Low  → Hijau
+                        'rgba(232, 189, 109, 0.8)', // Medium → Kuning
+                        'rgba(239, 127, 116, 0.8)', // High → Merah
                     ];
                 </script>
                 <script>
@@ -1352,7 +1330,7 @@
                             }
 
                             data.each(function(ticket) {
-                                var initials = ticket.user.employee.employee_name ? ticket.user.employee.employee_name
+                                var initials = ticket.user?.employee?.employee_name ? ticket.user?.employee?.employee_name
                                     .substring(0, 2).toUpperCase() : 'U';
 
                                 var card = `
@@ -1360,7 +1338,7 @@
                                 <div class="user-card-header">
                                     <div class="user-card-avatar">${initials}</div>
                                     <div class="user-card-title">
-                                        <div class="user-card-name">${ticket.user.employee.employee_name || 'N/A'}</div>
+                                        <div class="user-card-name">${ticket.user?.employee?.employee_name || 'N/A'}</div>
                                         <div class="user-card-username">Queue Number : ${ticket.queue_number}</div>
                                     </div>
                                 </div>
@@ -1424,7 +1402,7 @@
                                     
                                         return `
                                                                                                                                                                                                                                             <span class="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold text-white rounded-full ${cls}">
-                                                                                                                                                                                                                                            <span class="w-2 h-2 rounded-full bg-white"></span>${status}</span>`;
+${status}</span>`;
                                     })()}
                                 </div>
                             </div>
@@ -1484,62 +1462,39 @@
     @role('human')
         <div class="space-y-4 md:space-y-6">
             {{-- Statistics Cards --}}
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-slate-800 border border-slate-800 rounded-2xl overflow-hidden">
                 <div
-                    class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl md:rounded-2xl p-4 md:p-6 text-white shadow-lg">
+                    class="h-full bg-slate-950 p-4 md:p-5 text-white">
                     <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-xs md:text-sm font-semibold opacity-90">My Ticket</h3>
-                        <svg class="w-6 h-6 md:w-8 md:h-8 opacity-80" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
-                            </path>
-                        </svg>
+                        <h3 class="text-sm text-slate-400">My Ticket</h3>
                     </div>
-                    <p class="text-2xl md:text-3xl font-bold mb-1"id="total-users"></p>
-                    {{-- <p class="text-2xl md:text-3xl font-bold mb-1" id="total-users"></p> --}}
-                    <p class="text-blue-100 text-xs">All My Tickets</p>
+                    <p class="font-display text-3xl md:text-4xl font-bold mb-1" id="total-users"></p>
+                    {{-- <p class="font-display text-3xl md:text-4xl font-bold mb-1" id="total-users"></p> --}}
+                    <p class="text-slate-400 text-xs">All My Tickets</p>
                 </div>
                 <div
-                    class="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl md:rounded-2xl p-4 md:p-6 text-white shadow-lg">
+                    class="h-full bg-slate-950 p-4 md:p-5 text-white">
                     <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-xs md:text-sm font-semibold opacity-90">In Progress</h3>
-                        <svg class="w-6 h-6 md:w-8 md:h-8 opacity-80" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
+                        <h3 class="text-sm text-slate-400">In Progress</h3>
                     </div>
-                    <p class="text-2xl md:text-3xl font-bold mb-1">{{ $onprogresstickethuman ?? 0 }}</p>
-                    <p class="text-emerald-100 text-xs">My On Progress Tickets</p>
+                    <p class="font-display text-3xl md:text-4xl font-bold mb-1">{{ $onprogresstickethuman ?? 0 }}</p>
+                    <p class="text-slate-400 text-xs">My On Progress Tickets</p>
                 </div>
                 <div
-                    class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl md:rounded-2xl p-4 md:p-6 text-white shadow-lg">
+                    class="h-full bg-slate-950 p-4 md:p-5 text-white">
                     <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-xs md:text-sm font-semibold opacity-90">Closed</h3>
-                        <svg class="w-6 h-6 md:w-8 md:h-8 opacity-80" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z">
-                            </path>
-                        </svg>
+                        <h3 class="text-sm text-slate-400">Closed</h3>
                     </div>
-                    <p class="text-2xl md:text-3xl font-bold mb-1">{{ $closedtickethuman ?? 0 }}</p>
-                    <p class="text-purple-100 text-xs">My Closed Tickets</p>
+                    <p class="font-display text-3xl md:text-4xl font-bold mb-1">{{ $closedtickethuman ?? 0 }}</p>
+                    <p class="text-slate-400 text-xs">My Closed Tickets</p>
                 </div>
                 <div
-                    class="bg-gradient-to-br from-red-500 to-red-600 rounded-xl md:rounded-2xl p-4 md:p-6 text-white shadow-lg">
+                    class="h-full bg-slate-950 p-4 md:p-5 text-white">
                     <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-xs md:text-sm font-semibold opacity-90">Overdue</h3>
-                        <svg class="w-6 h-6 md:w-8 md:h-8 opacity-80" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
-                            </path>
-                        </svg>
+                        <h3 class="text-sm text-slate-400">Overdue</h3>
                     </div>
-                    <p class="text-2xl md:text-3xl font-bold mb-1">{{ $overdueticket ?? 0 }}</p>
-                    <p class="text-orange-100 text-xs">My Overdue's Ticket</p>
+                    <p class="font-display text-3xl md:text-4xl font-bold mb-1">{{ $overdueticket ?? 0 }}</p>
+                    <p class="text-slate-400 text-xs">My Overdue's Ticket</p>
                 </div>
             </div>
             {{-- Main Content Card --}}
@@ -1592,19 +1547,19 @@
 
                                 <input type="date" id="dateFrom" placeholder="YYYY-MM-DD"
                                     class="px-3 py-2 rounded w-40
-               bg-slate-600 text-white
-               placeholder-white
-               border border-slate-500
-               focus:outline-none focus:ring-2 focus:ring-slate-400">
+               bg-slate-900 text-white
+               placeholder-slate-500
+               border border-slate-700
+               focus:outline-none focus:ring-2 focus:ring-blue-400">
                             </div>
                             <div class="flex flex-col gap-1">
                                 <label for="dateTo" class="text-xs text-slate-300">To</label>
                                 <input placeholder="YYYY-MM-DD" type="date" id="dateTo"
                                     class="px-3 py-2 rounded w-40
-               bg-slate-600 text-white
-               placeholder-white
-               border border-slate-500
-               focus:outline-none focus:ring-2 focus:ring-slate-400">
+               bg-slate-900 text-white
+               placeholder-slate-500
+               border border-slate-700
+               focus:outline-none focus:ring-2 focus:ring-blue-400">
                             </div>
 
                             <div class="flex flex-col gap-1">
@@ -1619,14 +1574,14 @@
                                 <label for="filterStatus" class="text-xs text-slate-300">Reset Filter</label>
 
                                 <button id="btnReset"
-                                    class="px-4 py-2 bg-slate-600 hover:bg-slate-700 text-white rounded-lg transition">
+                                    class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 rounded-lg transition">
                                     Reset
                                 </button>
                             </div>
                             <div class="relative flex-1">
                                 <input type="text" id="table-search" placeholder="Search tickes by title"
                                     class="w-full pl-10 pr-4 py-2 border border-slate-600 rounded-lg bg-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-slate-400">
-                                <svg class="absolute left-3 top-2.5 w-5 h-5 text-slate-400" fill="none"
+                                <svg aria-hidden="true" class="absolute left-3 top-2.5 w-5 h-5 text-slate-400" fill="none"
                                     stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -1641,7 +1596,7 @@
                     {{-- Loading State --}}
                     <div id="loading-state" class="flex items-center justify-center py-12">
                         <div class="text-center">
-                            <svg class="animate-spin h-10 w-10 text-blue-500 mx-auto mb-4" fill="none"
+                            <svg aria-hidden="true" class="animate-spin h-10 w-10 text-blue-400 mx-auto mb-4" fill="none"
                                 viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
                                     stroke-width="4"></circle>
@@ -1701,6 +1656,7 @@
                 document.addEventListener('DOMContentLoaded', function() {
                     flatpickr("#month", {
                         dateFormat: "Y-m",
+                        disableMobile: true,
                         plugins: [
                             new monthSelectPlugin({
                                 shorthand: true,
@@ -2083,7 +2039,7 @@
                                         else if (status === 'Closed') cls = 'bg-green-600';
                                         return `
                                                                                                             <span class="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold text-white rounded-full ${cls}">
-                                                                                                            <span class="w-2 h-2 rounded-full bg-white"></span>${status}</span>`;
+${status}</span>`;
                                     })()}
                                 </div>
                             </div>

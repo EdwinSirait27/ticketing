@@ -212,7 +212,22 @@ class dashboardController extends Controller
 
     public function aboutUs()
     {
-        return view('pages.about');
+        // Active employees of the Information Technology department (HRX), managers first
+        $members = Employee::query()
+            ->whereHas('department', function ($q) {
+                $q->where('department_name', 'Information Technology');
+            })
+            ->where('status', 'Active')
+            ->whereNull('deleted_at')
+            ->with(['position', 'department'])
+            ->get()
+            ->sortBy([
+                fn ($a, $b) => (int) (bool) $b->is_manager <=> (int) (bool) $a->is_manager,
+                fn ($a, $b) => strcmp((string) $a->join_date, (string) $b->join_date),
+            ])
+            ->values();
+
+        return view('pages.about', compact('members'));
     }
 
     public function getAllticketforadmins(Request $request)

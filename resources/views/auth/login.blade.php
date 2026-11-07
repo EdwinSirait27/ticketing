@@ -1,68 +1,74 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <title>IT Departments Ticketing</title>
-    {{-- <link rel="icon" type="image/x-icon" href="{{ asset('img/AsianBaylogomark.ico') }}"> --}}
-        {{-- <link rel="icon" type="image/png" href="{{ asset('img/AsianBay logomark.ico') }}"> --}}
-        <link rel="icon" type="image/png" href="{{ Storage::disk('s3')->url('logos/asianbay_logomark.ico') }}">
+    <link rel="icon" type="image/png" href="{{ Storage::disk('s3')->url('logos/asianbay_logomark.ico') }}">
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        (function() { try { if (localStorage.getItem('tix-theme') === 'light') { document.documentElement.setAttribute('data-theme', 'light'); document.documentElement.style.colorScheme = 'light'; } } catch (e) {} })();
     </script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <meta name="theme-color" content="#0F172A">
+    @vite('resources/css/app.css')
+    <meta name="theme-color" content="#121916">
     <script src="//unpkg.com/alpinejs" defer></script>
 </head>
 
-<body class="bg-slate-950 text-gray-100">
-    <div
-        class="min-h-screen bg-slate-900 flex flex-col 
-        mx-auto w-full 
-        max-w-md md:max-w-full
-        px-4 md:px-0">
-        <div
-            class="relative px-6 pt-12 pb-8 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 border-b border-slate-800">
+<body class="bg-slate-950 text-slate-100 antialiased">
+    <div class="min-h-screen grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
 
-            <div class="absolute top-3 right-3 flex items-center space-x-2">
+        <aside class="flex flex-col justify-between gap-10 px-6 pt-6 pb-8 lg:px-12 lg:py-12 bg-slate-900 border-b lg:border-b-0 lg:border-r border-slate-800">
+            <div class="flex items-center gap-3">
+                <img src="{{ Storage::disk('s3')->url('logos/asianbay.png') }}"
+                    class="w-12 h-12 select-none pointer-events-none" draggable="false" alt="icon">
+                <div>
+                    <h1 class="font-display text-lg font-bold text-white leading-tight">{{ __('auth.it') }}</h1>
+                    <p class="text-sm text-slate-400">{{ __('auth.tiket') }}</p>
+                </div>
+            </div>
+
+            <div class="hidden lg:block">
+                <h3 class="font-display text-3xl font-bold text-white leading-tight max-w-sm">{{ __('auth.departemen') }}</h3>
+                <p class="mt-4 text-sm text-slate-400 leading-relaxed max-w-sm">
+                    {{ __('auth.departemennote') }}
+                </p>
+            </div>
+
+            <p class="hidden lg:block text-xs text-slate-500">
+                © {{ date('Y') }} SerTix. Developed by Edwin Sirait
+            </p>
+        </aside>
+
+        <main class="flex flex-col px-6 py-8 lg:px-16 lg:py-12">
+            <nav class="flex items-center justify-end gap-5 text-sm">
                 <a href="{{ route('about') }}"
-                    class="text-slate-300 hover:text-white text-sm font-medium transition-colors">
+                    class="text-slate-400 hover:text-white transition-colors">
                     About
                 </a>
                 <a href="{{ route('lang.switch', 'id') }}"
-                    class="text-slate-300 hover:text-white text-sm font-medium transition-colors">
+                    class="text-slate-400 hover:text-white transition-colors">
                     Indonesia
                 </a>
                 <a href="{{ route('lang.switch', 'en') }}"
-                    class="text-slate-300 hover:text-white text-sm font-medium transition-colors">
+                    class="text-slate-400 hover:text-white transition-colors">
                     English
                 </a>
-            </div>
-            <div class="flex flex-col items-center space-y--1">
-                <div class="relative">
-                    {{-- <img src="{{ asset('img/AsianBay.png') }}" class="w-40 h-40 select-none pointer-events-none"
-                        draggable="false" alt="icon"> --}}
-                         <img src="{{ Storage::disk('s3')->url('logos/asianbay.png') }}"
-                                    class="w-40 h-40 select-none pointer-events-none"
-                        draggable="false" alt="icon">
-                </div>
+                <button type="button" class="theme-switch" data-theme-switch aria-label="Switch to light mode" aria-pressed="false">
+                                <svg aria-hidden="true" class="icon-moon w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" /></svg>
+                                <svg aria-hidden="true" class="icon-sun w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+                            </button>
+            </nav>
 
-                <div class="text-center">
-                    <h1 class="text-2xl font-bold text-white tracking-tight">{{ __('auth.it') }}</h1>
-                    <p class="text-sm text-slate-400 font-medium mt-1">{{ __('auth.tiket') }}</p>
-                </div>
-            </div>
-
-            <div class="absolute top-0 right-0 w-32 h-32 bg-blue-600/10 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-0 left-0 w-32 h-32 bg-cyan-600/10 rounded-full blur-3xl"></div>
-        </div>
-
-        <div class="flex-1 px-6 py-8 md:flex md:items-center md:justify-center">
-            <div class="w-full md:max-w-md">
+            <div class="flex-1 flex items-center py-12">
+            <div class="w-full max-w-sm lg:ml-[8%]">
                 <div class="mb-8">
-                    <h2 class="text-xl font-bold text-white mb-2">{{ __('auth.welcome') }}</h2>
+                    <h2 class="font-display text-3xl font-bold text-white mb-2">{{ __('auth.welcome') }}</h2>
                     <p class="text-sm text-slate-400">{{ __('auth.login_desc') }}</p>
                 </div>
 
@@ -75,14 +81,14 @@
                         </label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor"
+                                <svg aria-hidden="true" class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                                 </svg>
                             </div>
                             <input type="text" id="username" name="username" value="{{ old('username') }}" required
-                                class="w-full pl-12 pr-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                                class="w-full pl-12 pr-4 h-12 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 hover:border-slate-600 focus:outline-none focus:border-blue-400 transition-colors duration-150"
                                 placeholder="Insert your NIP or Username">
                         </div>
                     </div>
@@ -94,7 +100,7 @@
 
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor"
+                                <svg aria-hidden="true" class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -102,11 +108,11 @@
                             </div>
 
                             <input type="password" id="password" name="password" required
-                                class="w-full pl-12 pr-12 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                                class="w-full pl-12 pr-12 h-12 bg-slate-900 border border-slate-700 rounded-xl text-white placeholder-slate-500 hover:border-slate-600 focus:outline-none focus:border-blue-400 transition-colors duration-150"
                                 placeholder="********">
 
                             <button type="button" id="togglePassword"
-                                class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500">
+                                class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 hover:text-slate-300" aria-label="Show password">
                                 <svg id="iconShow" class="w-5 h-5" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -125,61 +131,46 @@
                     </div>
 
                     <button type="submit"
-                        class="w-full py-3.5 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold rounded-xl shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center space-x-2">
+                        class="w-full h-12 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-medium rounded-xl transition-colors duration-150 flex items-center justify-center">
                         <span>Login</span>
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                        </svg>
                     </button>
-
-                    <div class="relative my-6">
-                        <div class="absolute inset-0 flex items-center">
-                            <div class="w-full border-t border-slate-800"></div>
-                        </div>
-                    </div>
                 </form>
             </div>
-        </div>
-        <footer class="bg-dark dark:bg-slate-900 mt-auto">
-            <div class="px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                    {{-- Company Info --}}
-                    <div class="space-y-3">
-                        <div class="flex items-center space-x-2">
-                            {{-- <img src="{{ asset('img/AsianBay.png') }}"
-                                class="w-10 h-10 select-none pointer-events-none" draggable="false" alt="icon"> --}}
-                                 <img src="{{ Storage::disk('s3')->url('logos/asianbay.png') }}"
-                                    class="w-10 h-10 select-none pointer-events-none" draggable="false" alt="icon">
-                            <h3 class="text-sm font-bold text-slate-900 text-white">{{ __('auth.departemen') }}
-                            </h3>
-                        </div>
-                        <p class="text-xs text-slate-600 dark:text-slate-400">
-                            {{ __('auth.departemennote') }}
-                        </p>
-                    </div>
-
-
-                </div>
-
-                {{-- Bottom Bar --}}
-                <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800">
-                    <div class="flex flex-col sm:flex-row justify-between items-center space-y-2 sm:space-y-0">
-                        <p class="text-xs text-slate-500 dark:text-slate-400">
-                            © {{ date('Y') }} SerTix. Developed by Edwin Sirait
-                        </p>
-                    </div>
-                </div>
             </div>
-        </footer>
+
+            <footer class="lg:hidden pt-6 border-t border-slate-800 space-y-2">
+                <p class="text-sm font-medium text-slate-200">{{ __('auth.departemen') }}</p>
+                <p class="text-xs text-slate-400">{{ __('auth.departemennote') }}</p>
+                <p class="text-xs text-slate-500">© {{ date('Y') }} SerTix. Developed by Edwin Sirait</p>
+            </footer>
+        </main>
     </div>
-    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-900/20 rounded-full filter blur-3xl"></div>
-        <div class="absolute bottom-0 left-0 w-96 h-96 bg-cyan-900/20 rounded-full filter blur-3xl"></div>
-    </div>
-    <div class="fixed inset-0 -z-10 opacity-[0.02] pointer-events-none"
-        style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 50px 50px;">
-    </div>
+    <script>
+        (function() {
+            var root = document.documentElement;
+            function sync() {
+                var light = root.getAttribute('data-theme') === 'light';
+                root.style.colorScheme = light ? 'light' : 'dark';
+                document.querySelectorAll('[data-theme-switch]').forEach(function(b) {
+                    var label = light ? 'Switch to dark mode' : 'Switch to light mode';
+                    b.setAttribute('aria-pressed', light ? 'true' : 'false');
+                    b.setAttribute('aria-label', label);
+                    b.title = label;
+                });
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute('content', light ? '#f6f4ee' : '#121916');
+            }
+            document.addEventListener('click', function(e) {
+                var b = e.target.closest('[data-theme-switch]');
+                if (!b) return;
+                var light = root.getAttribute('data-theme') !== 'light';
+                if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+                try { localStorage.setItem('tix-theme', light ? 'light' : 'dark'); } catch (err) {}
+                sync();
+            });
+            sync();
+        })();
+    </script>
     <script>
         document.getElementById('togglePassword').addEventListener('click', function() {
             const input = document.getElementById('password');
@@ -196,23 +187,6 @@
             }
         });
     </script>
-    <style>
-        @keyframes pulse-slow {
-
-            0%,
-            100% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0.8;
-            }
-        }
-
-        .animate-pulse-slow {
-            animation: pulse-slow 3s ease-in-out infinite;
-        }
-    </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <script>

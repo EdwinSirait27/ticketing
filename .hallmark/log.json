@@ -1,0 +1,26 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "restyle",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "dose",
+  "axes": "dark/grotesk-sans/chromatic-green",
+  "nav": "kept sidebar, flat, green rule on current route",
+  "footer": "kept",
+  "signature": "ticket queue on one flat surface",
+  "sections": [
+   "login",
+   "shell",
+   "dashboard",
+   "tickets",
+   "users",
+   "profile",
+   "about",
+   "errors"
+  ],
+  "waived": [],
+  "prompt": "internal IT department ticketing app",
+  "date": "2026-11-07"
+ }
+]

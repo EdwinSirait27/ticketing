@@ -5,8 +5,8 @@
 @section('content')
     <style>
         .select2-container--default .select2-selection--single {
-            background-color: #1e293b;
-            border: 1px solid #334155;
+            background-color: var(--color-paper-3);
+            border: 1px solid var(--color-rule);
             border-radius: 0.75rem;
             height: 52px;
             display: flex;
@@ -14,7 +14,7 @@
         }
 
         .select2-container--default .select2-selection--single .select2-selection__rendered {
-            color: #e5e7eb;
+            color: var(--color-ink-2);
             padding-left: 1rem;
         }
 
@@ -24,27 +24,27 @@
         }
 
         .select2-dropdown {
-            background-color: #1e293b;
-            border: 1px solid #334155;
+            background-color: var(--color-paper-3);
+            border: 1px solid var(--color-rule);
         }
 
         .select2-results__option {
-            color: #e5e7eb;
+            color: var(--color-ink-2);
         }
 
         .select2-results__option--highlighted {
-            background-color: #2563eb !important;
+            background-color: var(--color-accent-fill) !important;
         }
     </style>
     @role('human')
         <div class="px-4 space-y-6 pb-8 max-w-3xl mx-auto">
             {{-- Detail Ticket - Ditampilkan Selalu --}}
             <div
-                class="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-2xl p-6 shadow-xl">
+                class=" bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
                 <div class="flex items-start justify-between mb-4">
                     <div class="flex items-center space-x-3">
-                        <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center">
-                            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-6 h-10 flex items-center justify-center text-slate-400">
+                            <svg aria-hidden="true" class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
@@ -90,7 +90,7 @@
                     <div>
                         <p class="text-xs text-slate-500 mb-1">Dificulty</p>
                         <p class="text-sm font-medium text-slate-300">
-                            {{ $ticket->priority === 'High' ? '🔴 High' : ($ticket->priority === 'Medium' ? '🟡 Medium' : '🟢 Low') }}
+                            {{ $ticket->priority === 'High' ? 'High' : ($ticket->priority === 'Medium' ? 'Medium' : 'Low') }}
                         </p>
                     </div>
                     <div>
@@ -130,7 +130,7 @@
         <div class="space-y-2">
             @foreach ($ticket->attachments as $file)
                 <div class="flex items-center space-x-2">
-                    <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M3 7a2 2 0 012-2h5l2 2h7a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
                     </svg>
@@ -161,7 +161,7 @@
         <div class="space-y-2">
             @foreach ($ticket->executorAttachments as $file)
                 <div class="flex items-center space-x-2">
-                    <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M3 7a2 2 0 012-2h5l2 2h7a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
                     </svg>
@@ -195,7 +195,7 @@
                     @if ($errors->has('conflict'))
                         <div class="p-4 rounded-xl bg-yellow-500/10 border border-yellow-500/30">
                             <div class="flex items-start space-x-3">
-                                <svg class="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" fill="currentColor"
+                                <svg aria-hidden="true" class="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" fill="currentColor"
                                     viewBox="0 0 20 20">
                                     <path fill-rule="evenodd"
                                         d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
@@ -210,10 +210,10 @@
                     @endif
 
                     <div
-                        class="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-2xl p-6 shadow-xl">
+                        class=" bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
                         <div class="flex items-center space-x-3 mb-6">
-                            <div class="w-10 h-10 rounded-xl bg-yellow-500/20 flex items-center justify-center">
-                                <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                            <div class="w-6 h-10 flex items-center justify-center text-slate-400">
+                                <svg aria-hidden="true" class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
                                     <path
                                         d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.966a1 1 0 00.95.69h4.173c.969 0 1.371 1.24.588 1.81l-3.377 2.455a1 1 0 00-.364 1.118l1.287 3.966c.3.921-.755 1.688-1.54 1.118l-3.377-2.455a1 1 0 00-1.175 0l-3.377 2.455c-.784.57-1.838-.197-1.539-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.98 9.393c-.783-.57-.38-1.81.588-1.81h4.173a1 1 0 00.95-.69l1.286-3.966z" />
                                 </svg>
@@ -240,7 +240,7 @@
                             </select>
                             @error('rating')
                                 <p class="mt-2 text-sm text-red-400 flex items-center space-x-1">
-                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <svg aria-hidden="true" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                         <path fill-rule="evenodd"
                                             d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
                                             clip-rule="evenodd" />
@@ -256,10 +256,10 @@
                             </label>
                             <textarea name="comment" rows="4"
                                 placeholder="Share your experience, suggestions, or any feedback about the service..."
-                                class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all resize-none">{{ old('comment') }}</textarea>
+                                class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-colors resize-none">{{ old('comment') }}</textarea>
                             @error('comment')
                                 <p class="mt-2 text-sm text-red-400 flex items-center space-x-1">
-                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <svg aria-hidden="true" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                         <path fill-rule="evenodd"
                                             d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
                                             clip-rule="evenodd" />
@@ -272,8 +272,8 @@
 
                     <div class="flex space-x-3">
                         <a href="{{ route('dashboard') }}"
-                            class="flex-1 py-3.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold rounded-xl transition-all duration-200 flex items-center justify-center space-x-2">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="flex-1 py-3.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold rounded-xl transition-colors duration-200 flex items-center justify-center space-x-2">
+                            <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                             </svg>
@@ -281,8 +281,8 @@
                         </a>
 
                         <button type="submit"
-                            class="flex-1 py-3.5 bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-700 hover:to-orange-700 text-white font-semibold rounded-xl shadow-lg shadow-yellow-500/30 hover:shadow-yellow-500/50 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center space-x-2">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="flex-1 py-3.5 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold rounded-xl shadow-lg transition-colors duration-300 transform flex items-center justify-center space-x-2">
+                            <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
                             </svg>
@@ -293,10 +293,10 @@
             @endif
 
             @if ($ticket->review)
-                <div class="bg-gradient-to-br from-green-900/20 to-emerald-900/20 border border-green-700/30 rounded-2xl p-6">
+                <div class=" bg-green-900/20 border border-green-700/30 rounded-2xl p-6">
                     <div class="flex items-start space-x-3 mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
-                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                        <div class="w-6 h-10 flex items-center justify-center text-slate-400">
+                            <svg aria-hidden="true" class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd"
                                     d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                     clip-rule="evenodd" />
@@ -331,8 +331,8 @@
                     </div>
 
                     <a href="{{ route('dashboard') }}"
-                        class="mt-4 w-full py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold rounded-xl transition-all duration-200 flex items-center justify-center space-x-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="mt-4 w-full py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold rounded-xl transition-colors duration-200 flex items-center justify-center space-x-2">
+                        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                         </svg>
@@ -350,7 +350,7 @@
         <div class="flex items-center justify-between p-4 border-b border-slate-700 flex-shrink-0">
             <h3 id="previewModalTitle" class="text-sm font-semibold text-slate-200 truncate pr-4"></h3>
             <button type="button" onclick="closePreviewModal()" class="text-slate-400 hover:text-white flex-shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
@@ -367,7 +367,7 @@
         <div class="flex items-center justify-between p-4 border-b border-slate-700 flex-shrink-0">
             <h3 id="previewModalForExecutorTitle" class="text-sm font-semibold text-slate-200 truncate pr-4"></h3>
             <button type="button" onclick="closePreviewModalForExecutor()" class="text-slate-400 hover:text-white flex-shrink-0 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
@@ -429,7 +429,7 @@
                 a.click();
             }
         } catch (e) {
-            Swal.fire({ icon: 'error', title: 'Failed', text: e.message || 'Failed to open file.', background: '#0f172a', color: '#e2e8f0' });
+            Swal.fire({ icon: 'error', title: 'Failed', text: e.message || 'Failed to open file.', background: 'var(--color-paper-2)', color: 'var(--color-ink-2)' });
         }
     }
 
@@ -462,7 +462,7 @@
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         } catch (err) {
-            Swal.fire({ icon: 'error', title: 'Failed', text: err.message || 'Failed to open file.', background: '#0f172a', color: '#e2e8f0' });
+            Swal.fire({ icon: 'error', title: 'Failed', text: err.message || 'Failed to open file.', background: 'var(--color-paper-2)', color: 'var(--color-ink-2)' });
         }
     }
 
@@ -483,11 +483,11 @@
       <div class="px-4 space-y-6 pb-8 max-w-3xl mx-auto">
             {{-- Detail Ticket - Ditampilkan Selalu --}}
             <div
-                class="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-2xl p-6 shadow-xl">
+                class=" bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl">
                 <div class="flex items-start justify-between mb-4">
                     <div class="flex items-center space-x-3">
-                        <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center">
-                            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-6 h-10 flex items-center justify-center text-slate-400">
+                            <svg aria-hidden="true" class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
@@ -532,7 +532,7 @@
                     <div>
                         <p class="text-xs text-slate-500 mb-1">Dificulty</p>
                         <p class="text-sm font-medium text-slate-300">
-                            {{ $ticket->priority === 'High' ? '🔴 High' : ($ticket->priority === 'Medium' ? '🟡 Medium' : '🟢 Low') }}
+                            {{ $ticket->priority === 'High' ? 'High' : ($ticket->priority === 'Medium' ? 'Medium' : 'Low') }}
                         </p>
                     </div>
                     <div>
@@ -574,7 +574,7 @@
                             <div class="space-y-2">
                                 @foreach ($ticket->attachments as $file)
                                     <span class="flex items-center space-x-2 text-sm text-blue-400 hover:text-blue-300 hover:underline">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                        <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor"
                                             viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M3 7a2 2 0 012-2h5l2 2h7a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
@@ -591,7 +591,7 @@
         <div class="space-y-2">
             @foreach ($ticket->attachments as $file)
                 <div class="flex items-center space-x-2">
-                    <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M3 7a2 2 0 012-2h5l2 2h7a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
                     </svg>
@@ -622,7 +622,7 @@
         <div class="space-y-2">
             @foreach ($ticket->executorAttachments as $file)
                 <div class="flex items-center space-x-2">
-                    <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M3 7a2 2 0 012-2h5l2 2h7a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
                     </svg>
@@ -657,7 +657,7 @@
                     @if ($errors->has('conflict'))
                         <div class="p-4 rounded-xl bg-yellow-500/10 border border-yellow-500/30">
                             <div class="flex items-start space-x-3">
-                                <svg class="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" fill="currentColor"
+                                <svg aria-hidden="true" class="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" fill="currentColor"
                                     viewBox="0 0 20 20">
                                     <path fill-rule="evenodd"
                                         d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
@@ -675,8 +675,8 @@
 
                     <div class="flex space-x-3">
                         <a href="{{ route('dashboard') }}"
-                            class="flex-1 py-3.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold rounded-xl transition-all duration-200 flex items-center justify-center space-x-2">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="flex-1 py-3.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold rounded-xl transition-colors duration-200 flex items-center justify-center space-x-2">
+                            <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                             </svg>
@@ -689,10 +689,10 @@
             @endif
 
             @if ($ticket->review)
-                <div class="bg-gradient-to-br from-green-900/20 to-emerald-900/20 border border-green-700/30 rounded-2xl p-6">
+                <div class=" bg-green-900/20 border border-green-700/30 rounded-2xl p-6">
                     <div class="flex items-start space-x-3 mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
-                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                        <div class="w-6 h-10 flex items-center justify-center text-slate-400">
+                            <svg aria-hidden="true" class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd"
                                     d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                     clip-rule="evenodd" />
@@ -727,8 +727,8 @@
                     </div>
 
                     <a href="{{ route('dashboard') }}"
-                        class="mt-4 w-full py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold rounded-xl transition-all duration-200 flex items-center justify-center space-x-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="mt-4 w-full py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold rounded-xl transition-colors duration-200 flex items-center justify-center space-x-2">
+                        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                         </svg>
@@ -747,7 +747,7 @@
         <div class="flex items-center justify-between p-4 border-b border-slate-700 flex-shrink-0">
             <h3 id="previewModalTitle" class="text-sm font-semibold text-slate-200 truncate pr-4"></h3>
             <button type="button" onclick="closePreviewModal()" class="text-slate-400 hover:text-white flex-shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
@@ -764,7 +764,7 @@
         <div class="flex items-center justify-between p-4 border-b border-slate-700 flex-shrink-0">
             <h3 id="previewModalForExecutorTitle" class="text-sm font-semibold text-slate-200 truncate pr-4"></h3>
             <button type="button" onclick="closePreviewModalForExecutor()" class="text-slate-400 hover:text-white flex-shrink-0 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
@@ -831,7 +831,7 @@
                 a.click();
             }
         } catch (e) {
-            Swal.fire({ icon: 'error', title: 'Failed', text: e.message || 'Failed to open file.', background: '#0f172a', color: '#e2e8f0' });
+            Swal.fire({ icon: 'error', title: 'Failed', text: e.message || 'Failed to open file.', background: 'var(--color-paper-2)', color: 'var(--color-ink-2)' });
         }
     }
 
@@ -864,7 +864,7 @@
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         } catch (err) {
-            Swal.fire({ icon: 'error', title: 'Failed', text: err.message || 'Failed to open file.', background: '#0f172a', color: '#e2e8f0' });
+            Swal.fire({ icon: 'error', title: 'Failed', text: err.message || 'Failed to open file.', background: 'var(--color-paper-2)', color: 'var(--color-ink-2)' });
         }
     }
 

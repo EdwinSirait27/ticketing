@@ -1,0 +1,98 @@
+/* Dose, night ground: a green-black room, warm grey-green neutrals, one pharmacy green for every signal. */
+:root {
+  color-scheme: dark;
+
+  /* scale */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.266rem; --text-2xl: 1.424rem; --text-3xl: 1.602rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms;
+  --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500;
+
+  /* ground and surfaces */
+  --color-paper: oklch(17% 0.010 170);
+  --color-paper-2: oklch(20.5% 0.012 170);
+  --color-paper-3: oklch(24.5% 0.014 168);
+  --color-paper-4: oklch(28.5% 0.016 168);
+  --color-rule: oklch(31.5% 0.016 165);
+  --color-rule-2: oklch(41% 0.018 165);
+  --color-field: oklch(55% 0.018 165);
+
+  /* ink */
+  --color-ink: oklch(95.5% 0.008 160);
+  --color-ink-2: oklch(86% 0.012 160);
+  --color-muted: oklch(72% 0.018 165);
+  --color-faint: oklch(62% 0.018 165);
+
+  /* the one green */
+  --color-accent: oklch(78% 0.12 160);
+  --color-accent-2: oklch(86% 0.09 160);
+  --color-accent-fill: oklch(50% 0.11 160);
+  --color-accent-deep: oklch(44% 0.10 162);
+  --color-accent-soft: oklch(29% 0.045 160);
+  --color-accent-ink: oklch(18% 0.03 165);
+  --color-focus: oklch(82% 0.13 160);
+
+  /* states the queue already has: overdue and delete (error), in progress (warn) */
+  --color-error: oklch(74% 0.13 27);
+  --color-error-fill: oklch(52% 0.16 27);
+  --color-error-deep: oklch(46% 0.15 27);
+  --color-error-soft: oklch(28% 0.05 27);
+  --color-warn: oklch(84% 0.11 82);
+  --color-warn-fill: oklch(64% 0.12 75);
+  --color-warn-soft: oklch(29% 0.04 80);
+  --color-steel: oklch(76% 0.05 240);
+  --color-steel-soft: oklch(28% 0.025 240);
+  --color-black: oklch(12% 0.01 170);
+
+  /* type */
+  --font-display: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "DM Mono", ui-monospace, "SFMono-Regular", monospace;
+  --tracking-display: -0.02em;
+
+  /* shape */
+  --radius-control: 10px; --radius-card: 14px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 1px 0 oklch(100% 0 0 / 0.03) inset, 0 1px 2px oklch(5% 0.01 170 / 0.5);
+  --shadow-lift: 0 1px 0 oklch(100% 0 0 / 0.04) inset, 0 12px 32px -12px oklch(5% 0.01 170 / 0.7);
+}
+
+/* Dose, white ground: warm morning paper, green-black ink, the same one green. Set by data-theme="light" on <html>. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-paper: oklch(97.2% 0.011 88);
+  --color-paper-2: oklch(99.4% 0.005 88);
+  --color-paper-3: oklch(95.2% 0.014 130);
+  --color-paper-4: oklch(92.6% 0.02 150);
+  --color-rule: oklch(88% 0.02 140);
+  --color-rule-2: oklch(81% 0.022 145);
+  --color-field: oklch(62% 0.022 160);
+
+  --color-ink: oklch(21% 0.025 170);
+  --color-ink-2: oklch(31% 0.02 170);
+  --color-muted: oklch(45% 0.024 165);
+  --color-faint: oklch(52% 0.022 165);
+
+  --color-accent: oklch(45% 0.12 160);
+  --color-accent-2: oklch(39% 0.1 162);
+  --color-accent-fill: oklch(50% 0.13 160);
+  --color-accent-deep: oklch(42% 0.11 162);
+  --color-accent-soft: oklch(92% 0.05 160);
+  --color-focus: oklch(45% 0.14 160);
+
+  --color-error: oklch(50% 0.17 27);
+  --color-error-fill: oklch(52% 0.18 27);
+  --color-error-deep: oklch(45% 0.16 27);
+  --color-error-soft: oklch(94.5% 0.03 27);
+  --color-warn: oklch(50% 0.11 68);
+  --color-warn-fill: oklch(74% 0.13 80);
+  --color-warn-soft: oklch(95% 0.04 85);
+  --color-steel: oklch(46% 0.06 240);
+  --color-steel-soft: oklch(93% 0.02 240);
+
+  --color-on-fill: oklch(99% 0.005 160);
+
+  --shadow-card: 0 1px 2px oklch(30% 0.03 165 / 0.08);
+  --shadow-lift: 0 1px 2px oklch(30% 0.03 165 / 0.08), 0 16px 40px -20px oklch(40% 0.08 165 / 0.35);
+}

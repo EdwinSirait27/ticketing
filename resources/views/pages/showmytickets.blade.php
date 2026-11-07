@@ -19,7 +19,7 @@
                 <div>
                     <span
                         class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold {{ $ticket->badge_class ?? '' }}">
-                        <span class="w-2 h-2 rounded-full bg-white"></span>
+
                         {{ $ticket->status ?? '-' }}
                     </span>
                 </div>
@@ -107,7 +107,7 @@
         <ul class="space-y-2">
             @foreach ($ticket->attachments as $file)
                 <li class="flex items-center gap-2">
-                    <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <svg aria-hidden="true" class="w-4 h-4 text-slate-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M8 2a4 4 0 00-4 4v8a6 6 0 0012 0V6a2 2 0 10-4 0v7a1 1 0 102 0V6a4 4 0 00-8 0v8a4 4 0 008 0V6" />
                     </svg>
 
@@ -144,7 +144,7 @@
         <ul class="space-y-2">
             @foreach ($ticket->executorAttachments as $file)
                 <li class="flex items-center gap-2">
-                    <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <svg aria-hidden="true" class="w-4 h-4 text-slate-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M8 2a4 4 0 00-4 4v8a6 6 0 0012 0V6a2 2 0 10-4 0v7a1 1 0 102 0V6a4 4 0 00-8 0v8a4 4 0 008 0V6" />
                     </svg>
 
@@ -215,7 +215,7 @@
         <div class="flex items-center justify-between p-4 border-b border-slate-700 flex-shrink-0">
             <h3 id="previewModalTitle" class="text-sm font-semibold text-slate-200 truncate pr-4"></h3>
             <button type="button" onclick="closePreviewModal()" class="text-slate-400 hover:text-white flex-shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
@@ -231,7 +231,7 @@
         <div class="flex items-center justify-between p-4 border-b border-slate-700 flex-shrink-0">
             <h3 id="previewModalForExecutorTitle" class="text-sm font-semibold text-slate-200 truncate pr-4"></h3>
             <button type="button" onclick="closePreviewModalForExecutor()" class="text-slate-400 hover:text-white flex-shrink-0 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
@@ -274,8 +274,8 @@ async function openSignedUrl(attachmentId) {
             icon: 'error',
             title: 'Failed',
             text: e.message || 'Failed to open file.',
-            background: '#0f172a',
-            color: '#e2e8f0',
+            background: 'var(--color-paper-2)',
+            color: 'var(--color-ink-2)',
         });
     }
 }

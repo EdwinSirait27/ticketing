@@ -5,8 +5,8 @@
 @section('content')
     <style>
         .select2-container--default .select2-selection--single {
-            background-color: #1e293b;
-            border: 1px solid #334155;
+            background-color: var(--color-paper-3);
+            border: 1px solid var(--color-rule);
             border-radius: 0.75rem;
             height: 52px;
             display: flex;
@@ -14,7 +14,7 @@
         }
 
         .select2-container--default .select2-selection--single .select2-selection__rendered {
-            color: #e5e7eb;
+            color: var(--color-ink-2);
             padding-left: 1rem;
         }
 
@@ -24,28 +24,28 @@
         }
 
         .select2-dropdown {
-            background-color: #1e293b;
-            border: 1px solid #334155;
+            background-color: var(--color-paper-3);
+            border: 1px solid var(--color-rule);
         }
 
         .select2-results__option {
-            background-color: #1e293b !important;
-            color: #e5e7eb !important;
+            background-color: var(--color-paper-3) !important;
+            color: var(--color-ink-2) !important;
         }
 
         .select2-results__option--highlighted {
-            background-color: #2563eb !important;
-            color: #ffffff !important;
+            background-color: var(--color-accent-fill) !important;
+            color: var(--color-ink) !important;
         }
 
         .select2-results__option[aria-selected="true"] {
-            background-color: #334155 !important;
-            color: #e5e7eb !important;
+            background-color: var(--color-rule) !important;
+            color: var(--color-ink-2) !important;
         }
 
         .select2-results__option[aria-selected="true"]:hover {
-            background-color: #2563eb !important;
-            color: #ffffff !important;
+            background-color: var(--color-accent-fill) !important;
+            color: var(--color-ink) !important;
         }
 
         #executorSourceModal,
@@ -56,36 +56,36 @@
             z-index: 9999;
         }
 
-        /* ✅ Flatpickr dark theme override */
+        /* Flatpickr dark theme override */
         .flatpickr-calendar {
-            background: #1e293b !important;
-            border: 1px solid #334155 !important;
+            background: var(--color-paper-3) !important;
+            border: 1px solid var(--color-rule) !important;
             border-radius: 0.75rem !important;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4) !important;
+            box-shadow: 0 10px 40px color-mix(in oklab, var(--color-black) 40%, transparent) !important;
             z-index: 99999 !important;
         }
 
         .flatpickr-time input,
         .flatpickr-time .flatpickr-time-separator,
         .flatpickr-time .flatpickr-am-pm {
-            color: #e5e7eb !important;
-            background: #1e293b !important;
+            color: var(--color-ink-2) !important;
+            background: var(--color-paper-3) !important;
         }
 
         .flatpickr-time input:hover,
         .flatpickr-time input:focus {
-            background: #334155 !important;
+            background: var(--color-rule) !important;
         }
 
         .numInputWrapper:hover {
-            background: #334155 !important;
+            background: var(--color-rule) !important;
         }
 
         .flatpickr-input {
-            background-color: #1e293b !important;
-            border: 1px solid #334155 !important;
+            background-color: var(--color-paper-3) !important;
+            border: 1px solid var(--color-rule) !important;
             border-radius: 0.75rem !important;
-            color: #e5e7eb !important;
+            color: var(--color-ink-2) !important;
             padding: 0.75rem 1rem !important;
             width: 100% !important;
             font-size: 0.875rem !important;
@@ -94,16 +94,16 @@
 
         .flatpickr-input:focus {
             outline: none !important;
-            border-color: #3b82f6 !important;
-            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3) !important;
+            border-color: var(--color-accent-fill) !important;
+            box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-accent) 30%, transparent) !important;
         }
     </style>
 
     <div class="px-4 space-y-6 pb-8">
-        <div class="bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-blue-500/30 rounded-2xl p-4">
+        <div class=" bg-blue-500/10 border border-blue-500/30 rounded-2xl p-4">
             <div class="flex items-start space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center flex-shrink-0">
-                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-6 h-10 flex items-center justify-center text-slate-400 flex-shrink-0">
+                    <svg aria-hidden="true" class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -133,7 +133,7 @@
 
             <div>
                 <label for="store_id" class="block text-sm font-semibold text-slate-300 mb-2 flex items-center space-x-2">
-                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
                     </svg>
@@ -143,12 +143,12 @@
 
                 <input type="text" id="store_id" name="store_id" required
                     placeholder="Example: Laptop cannot connect to WiFi"
-                    class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                    class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200"
                     value="{{ old('store_id', $ticket->store?->name ?? 'Empty') }}" disabled>
             </div>
             <div>
                 <label for="title" class="block text-sm font-semibold text-slate-300 mb-2 flex items-center space-x-2">
-                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
                     </svg>
@@ -157,13 +157,13 @@
                 </label>
                 <input type="text" id="title" name="title" required
                     placeholder="Example: Laptop cannot connect to WiFi"
-                    class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                    class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200"
                     value="{{ old('title', $ticket->title) }}" disabled>
             </div>
 
             <div>
                 <label for="category" class="block text-sm font-semibold text-slate-300 mb-2 flex items-center space-x-2">
-                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                     </svg>
@@ -188,7 +188,7 @@
                 </div>
                 @error('category')
                     <p class="mt-2 text-sm text-red-400 flex items-center space-x-1">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <svg aria-hidden="true" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd"
                                 d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
                                 clip-rule="evenodd" />
@@ -200,7 +200,7 @@
             <div>
                 <label for="sub_category"
                     class="block text-sm font-semibold text-slate-300 mb-2 flex items-center space-x-2">
-                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                     </svg>
@@ -251,7 +251,7 @@
                 </div>
                 @error('sub_category')
                     <p class="mt-2 text-sm text-red-400 flex items-center space-x-1">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <svg aria-hidden="true" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd"
                                 d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
                                 clip-rule="evenodd" />
@@ -265,7 +265,7 @@
             <div>
                 <label for="description"
                     class="block text-sm font-semibold text-slate-300 mb-2 flex items-center space-x-2">
-                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M4 6h16M4 12h16M4 18h7" />
                     </svg>
@@ -274,7 +274,7 @@
                 </label>
                 <textarea id="description" name="description" rows="5" disabled
                     placeholder="Describe your problem in detail..."
-                    class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 resize-none">{{ old('description', $ticket->description) }}</textarea>
+                    class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200 resize-none">{{ old('description', $ticket->description) }}</textarea>
                 <div class="flex items-center justify-between mt-2">
                     <p class="text-xs text-slate-500">minimum 10 character</p>
                     <p class="text-xs text-slate-500"><span id="descCharCount">0</span> / 500</p>
@@ -284,7 +284,7 @@
             <div class="-mt-4">
                 <label for="notes_executor"
                     class="block text-sm font-semibold text-slate-300 mb-2 flex items-center space-x-2">
-                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M4 6h16M4 12h16M4 18h7" />
                     </svg>
@@ -293,14 +293,14 @@
                 </label>
                 <textarea id="notes_executor" name="notes_executor" rows="5" required
                     placeholder="Describe user's problem in detail..."
-                    class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 resize-none">{{ old('notes_executor', $ticket->notes_executor) }}</textarea>
+                    class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200 resize-none">{{ old('notes_executor', $ticket->notes_executor) }}</textarea>
                 <div class="flex items-center justify-between mt-2">
                     <p class="text-xs text-slate-500">minimum 10 character</p>
                     <p class="text-xs text-slate-500"><span id="notesCharCount">0</span> / 500</p>
                 </div>
                 @error('notes_executor')
                     <p class="mt-2 text-sm text-red-400 flex items-center space-x-1">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <svg aria-hidden="true" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd"
                                 d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
                                 clip-rule="evenodd" />
@@ -314,7 +314,7 @@
                 <div class="mt-4">
                     <label for="duration_type"
                         class="block text-sm font-semibold text-slate-300 mb-2 flex items-center space-x-2">
-                        <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg aria-hidden="true" class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M8 7V3m8 4V3M3 11h18M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
@@ -337,7 +337,7 @@
                             </select>
                             @error('duration_type')
                                 <p class="mt-2 text-sm text-red-400 flex items-center space-x-1">
-                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <svg aria-hidden="true" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                         <path fill-rule="evenodd"
                                             d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
                                             clip-rule="evenodd" />
@@ -366,7 +366,7 @@
 
                             @error('duration_value')
                                 <p class="mt-2 text-sm text-red-400 flex items-center space-x-1">
-                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <svg aria-hidden="true" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                         <path fill-rule="evenodd"
                                             d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
                                             clip-rule="evenodd" />
@@ -393,7 +393,7 @@
 
                         <div>
                             <label class="block text-sm font-semibold text-slate-300 mb-2 flex items-center space-x-2">
-                                <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor"
+                                <svg aria-hidden="true" class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M8 7V3m8 4V3M3 11h18M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -408,7 +408,7 @@
 
                         <div>
                             <label class="block text-sm font-semibold text-slate-300 mb-2 flex items-center space-x-2">
-                                <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor"
+                                <svg aria-hidden="true" class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M8 7V3m8 4V3M3 11h18M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -433,7 +433,7 @@
                 <div>
                     <label for="statusSelect"
                         class="block text-sm font-semibold text-slate-300 mb-2 flex items-center space-x-2">
-                        <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg aria-hidden="true" class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
@@ -453,7 +453,7 @@
 
             <div class="mt-4">
                 <label class="block text-sm font-semibold text-slate-300 mb-2 flex items-center space-x-2">
-                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
                     </svg>
@@ -469,7 +469,7 @@
                                     <li class="flex items-center justify-between gap-2"
                                         id="attachment-item-{{ $file->id }}">
                                         <div class="flex items-center gap-2 flex-1 min-w-0">
-                                            <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="currentColor"
+                                            <svg aria-hidden="true" class="w-4 h-4 text-slate-400 flex-shrink-0" fill="currentColor"
                                                 viewBox="0 0 20 20">
                                                 <path
                                                     d="M8 2a4 4 0 00-4 4v8a6 6 0 0012 0V6a2 2 0 10-4 0v7a1 1 0 102 0V6a4 4 0 00-8 0v8a4 4 0 008 0V6" />
@@ -504,7 +504,7 @@
             @if ($ticket->status !== 'Open')
                 <div class="mt-4">
                     <label class="block text-sm font-semibold text-slate-300 mb-2 flex items-center space-x-2">
-                        <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg aria-hidden="true" class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
                         </svg>
@@ -524,7 +524,7 @@
                                     <li class="flex items-center justify-between gap-2"
                                         id="attachment-item-{{ $file->id }}">
                                         <div class="flex items-center gap-2 flex-1 min-w-0">
-                                            <svg class="w-4 h-4 text-slate-400 flex-shrink-0" fill="currentColor"
+                                            <svg aria-hidden="true" class="w-4 h-4 text-slate-400 flex-shrink-0" fill="currentColor"
                                                 viewBox="0 0 20 20">
                                                 <path
                                                     d="M8 2a4 4 0 00-4 4v8a6 6 0 0012 0V6a2 2 0 10-4 0v7a1 1 0 102 0V6a4 4 0 00-8 0v8a4 4 0 008 0V6" />
@@ -551,7 +551,7 @@
                                             onclick="deleteAttachmentForExecutor('{{ $file->id }}')"
                                             class="flex-shrink-0 p-1.5 text-slate-500 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition"
                                             title="Delete attachment">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                                            <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor"
                                                 viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -586,8 +586,8 @@
 
             <div class="flex space-x-3 pt-4">
                 <a href="{{ route('dashboard') }}"
-                    class="flex-1 py-3.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold rounded-xl transition-all duration-200 flex items-center justify-center space-x-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    class="flex-1 py-3.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold rounded-xl transition-colors duration-200 flex items-center justify-center space-x-2">
+                    <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                     <span>Back to Dashboard</span>
@@ -596,8 +596,8 @@
                 @if ($ticket->status === 'Open')
                     <input type="hidden" name="status" value="Progress">
                     <button type="submit" name="action" value="take"
-                        class="flex-1 py-3.5 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold rounded-xl shadow-lg shadow-blue-500/30 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center space-x-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-lg transition-colors duration-300 transform flex items-center justify-center space-x-2">
+                        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                         </svg>
                         <span>Take this Ticket</span>
@@ -606,8 +606,8 @@
 
                 @if (in_array($ticket->status, ['Progress', 'Overdue']))
                     <button type="button" id="btn-close-ticket"
-                        class="flex-1 py-3.5 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold rounded-xl shadow-lg shadow-blue-500/30 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center space-x-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        class="flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-lg transition-colors duration-300 transform flex items-center justify-center space-x-2">
+                        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                         </svg>
                         <span
@@ -646,7 +646,7 @@
                 <h3 id="previewModalForExecutorTitle" class="text-sm font-semibold text-slate-200 truncate pr-4"></h3>
                 <button type="button" onclick="closePreviewModalForExecutor()"
                     class="text-slate-400 hover:text-white flex-shrink-0 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
@@ -665,7 +665,7 @@
                 <h3 id="previewModalTitle" class="text-sm font-semibold text-slate-200 truncate pr-4"></h3>
                 <button type="button" onclick="closePreviewModal()"
                     class="text-slate-400 hover:text-white flex-shrink-0 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
@@ -921,10 +921,10 @@
                         container?.insertAdjacentHTML('beforeend', `
                         <div class="relative mb-3" id="wrap_${id}">
                             <input type="file" id="${id}" accept=".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx,.xls,.xlsx,.zip,.txt" class="hidden">
-                            <label class="flex items-center justify-center w-full px-4 py-8 bg-slate-800 border-2 border-dashed border-slate-700 rounded-xl cursor-pointer hover:border-blue-500 hover:bg-slate-800/50 transition-all duration-200 group"
+                            <label class="flex items-center justify-center w-full px-4 py-8 bg-slate-800 border-2 border-dashed border-slate-700 rounded-xl cursor-pointer hover:border-blue-500 hover:bg-slate-800/50 transition-colors duration-200 group"
                                 onclick="window.showExecutorSourceModal('${id}'); return false;">
                                 <div class="text-center pointer-events-none">
-                                    <svg class="w-12 h-12 mx-auto mb-3 text-slate-600 group-hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg aria-hidden="true" class="w-12 h-12 mx-auto mb-3 text-slate-600 group-hover:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
                                     </svg>
                                     <p id="fileName_${id}" class="text-sm font-medium text-slate-400 group-hover:text-blue-400">Click to upload file</p>
@@ -1124,8 +1124,8 @@
         text: 'This action cannot be undone.',
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#ef4444',
-        cancelButtonColor: '#475569',
+        confirmButtonColor: 'var(--color-error-fill)',
+        cancelButtonColor: 'var(--color-rule-2)',
         confirmButtonText: 'Yes, delete it!',
         cancelButtonText: 'Cancel'
     }).then((result) => {

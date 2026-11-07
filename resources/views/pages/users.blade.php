@@ -12,18 +12,18 @@
         .dataTables_wrapper .dataTables_filter,
         .dataTables_wrapper .dataTables_info,
         .dataTables_wrapper .dataTables_paginate {
-            color: #ffffff;
+            color: var(--color-ink);
             font-size: 0.875rem;
         }
         .dark .dataTables_wrapper .dataTables_length,
         .dark .dataTables_wrapper .dataTables_filter,
         .dark .dataTables_wrapper .dataTables_info,
         .dark .dataTables_wrapper .dataTables_paginate {
-            color: #ffffff;
+            color: var(--color-ink);
         }
         .dataTables_wrapper .dataTables_length select,
         .dataTables_wrapper .dataTables_filter input {
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--color-ink-2);
             border-radius: 0.5rem;
             padding: 0.5rem;
             font-size: 0.875rem;
@@ -31,59 +31,58 @@
         }
         .dark .dataTables_wrapper .dataTables_length select,
         .dark .dataTables_wrapper .dataTables_filter input {
-            border-color: #475569;
-            background-color: #334155;
-            color: #f1f5f9;
+            border-color: var(--color-rule-2);
+            background-color: var(--color-rule);
+            color: var(--color-ink);
         }
         /* Table Styling - Desktop Only */
         #users-table {
             width: 100% !important;
         }
         #users-table thead {
-            background: linear-gradient(to right, #000000, #000000);
-            color: rgb(255, 255, 255);
+            background: var(--color-paper);
+            color: var(--color-ink);
         }
 
         #users-table thead th {
             padding: 1rem;
             font-weight: 600;
-            text-transform: uppercase;
             font-size: 0.75rem;
-            letter-spacing: 0.05em;
+            letter-spacing: 0;
             border: none;
             white-space: nowrap;
         }
 
         .dark #users-table thead {
-            background: #0F172A;
+            background: var(--color-paper-2);
         }
 
         #users-table tbody tr {
-            border-bottom: 1px solid #ffffff;
+            border-bottom: 1px solid var(--color-ink);
             transition: background-color 0.2s;
         }
 
         .dark #users-table tbody tr {
-            border-bottom-color: #ffffff;
+            border-bottom-color: var(--color-ink);
         }
 
         #users-table tbody tr:hover {
-            background-color: #000000;
+            background-color: var(--color-paper);
         }
 
         .dark #users-table tbody tr:hover {
-            background-color: #1e293b;
+            background-color: var(--color-paper-3);
         }
 
         #users-table tbody td {
             padding: 1rem;
-            color: #ffffff;
+            color: var(--color-ink);
             font-size: 0.875rem;
             vertical-align: middle;
         }
 
         .dark #users-table tbody td {
-            color: #cbd5e1;
+            color: var(--color-ink-2);
         }
 
         /* Pagination Styling */
@@ -99,29 +98,29 @@
             display: inline-block;
             padding: 0.5rem 0.75rem;
             margin: 0 0.125rem;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--color-ink-2);
             border-radius: 0.5rem;
             background-color: white;
-            color: #475569;
+            color: var(--color-rule-2);
             font-size: 0.875rem;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
             min-width: 2rem;
             text-align: center;
         }
 
         .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-            background-color: #f1f5f9;
-            border-color: #cbd5e1;
-            color: #1e293b;
+            background-color: var(--color-ink);
+            border-color: var(--color-ink-2);
+            color: var(--color-paper-3);
         }
 
         .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-            background: linear-gradient(to right, #3b82f6, #06b6d4);
+            background: var(--color-accent-fill);
             border-color: transparent;
             color: white;
-            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+            box-shadow: none;
         }
 
         .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
@@ -137,19 +136,19 @@
 
         /* Dark mode pagination */
         .dark .dataTables_wrapper .dataTables_paginate .paginate_button {
-            background-color: #1e293b;
-            border-color: #334155;
-            color: #cbd5e1;
+            background-color: var(--color-paper-3);
+            border-color: var(--color-rule);
+            color: var(--color-ink-2);
         }
 
         .dark .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-            background-color: #334155;
-            border-color: #475569;
-            color: #f1f5f9;
+            background-color: var(--color-rule);
+            border-color: var(--color-rule-2);
+            color: var(--color-ink);
         }
 
         .dark .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-            background: linear-gradient(to right, #3b82f6, #06b6d4);
+            background: var(--color-accent-fill);
             color: white;
         }
 
@@ -159,7 +158,7 @@
             border-radius: 0.5rem;
             font-size: 0.875rem;
             font-weight: 600;
-            transition: all 0.2s;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
@@ -172,25 +171,23 @@
         }
 
         .btn-edit {
-            background: linear-gradient(to right, #3b82f6, #06b6d4);
+            background: var(--color-accent-fill);
             color: white;
             border: none;
         }
 
         .btn-edit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+            box-shadow: none;
         }
 
         .btn-delete {
-            background: linear-gradient(to right, #ef4444, #dc2626);
+            background: var(--color-error-fill);
             color: white;
             border: none;
         }
 
         .btn-delete:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+            box-shadow: none;
         }
 
         .text-center {
@@ -242,13 +239,13 @@
 
         /* Mobile Card Styles */
         .user-card {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid #334155;
+            background: var(--color-paper-2);
+            border: 1px solid var(--color-rule);
             border-radius: 1rem;
             padding: 1rem;
             margin-bottom: 1rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-            transition: all 0.3s;
+            box-shadow: 0 4px 6px -1px color-mix(in oklab, var(--color-black) 30%, transparent);
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
         }
 
         .user-card:active {
@@ -261,14 +258,14 @@
             justify-content: space-between;
             margin-bottom: 1rem;
             padding-bottom: 0.75rem;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid var(--color-rule);
         }
 
         .user-card-avatar {
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            background: var(--color-accent-fill);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -284,14 +281,14 @@
         }
 
         .user-card-name {
-            color: #f1f5f9;
+            color: var(--color-ink);
             font-weight: 700;
             font-size: 1rem;
             margin-bottom: 0.125rem;
         }
 
         .user-card-username {
-            color: #94a3b8;
+            color: var(--color-muted);
             font-size: 0.813rem;
         }
 
@@ -306,17 +303,16 @@
         }
 
         .user-card-label {
-            color: #94a3b8;
+            color: var(--color-muted);
             font-size: 0.75rem;
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0;
             min-width: 90px;
             flex-shrink: 0;
         }
 
         .user-card-value {
-            color: #e2e8f0;
+            color: var(--color-ink-2);
             font-size: 0.875rem;
             flex: 1;
         }
@@ -327,7 +323,7 @@
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 600;
-            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            background: var(--color-accent-fill);
             color: white;
         }
 
@@ -336,7 +332,7 @@
             gap: 0.5rem;
             margin-top: 1rem;
             padding-top: 0.75rem;
-            border-top: 1px solid #334155;
+            border-top: 1px solid var(--color-rule);
         }
 
         .user-card-actions .btn-action {
@@ -357,14 +353,14 @@
 
         .mobile-page-btn {
             padding: 0.5rem 0.75rem;
-            border: 1px solid #334155;
+            border: 1px solid var(--color-rule);
             border-radius: 0.5rem;
-            background-color: #1e293b;
-            color: #cbd5e1;
+            background-color: var(--color-paper-3);
+            color: var(--color-ink-2);
             font-size: 0.875rem;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
         }
 
         .mobile-page-btn:active {
@@ -372,7 +368,7 @@
         }
 
         .mobile-page-btn.active {
-            background: linear-gradient(to right, #3b82f6, #06b6d4);
+            background: var(--color-accent-fill);
             color: white;
             border-color: transparent;
         }
@@ -383,7 +379,7 @@
         }
 
         .mobile-info-text {
-            color: #94a3b8;
+            color: var(--color-muted);
             font-size: 0.813rem;
             text-align: center;
             margin-top: 0.75rem;
@@ -392,57 +388,39 @@
 
     <div class="space-y-4 md:space-y-6">
         {{-- Statistics Cards --}}
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-slate-800 border border-slate-800 rounded-2xl overflow-hidden">
             <div
-                class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl md:rounded-2xl p-4 md:p-6 text-white shadow-lg">
+                class="h-full bg-slate-950 p-4 md:p-5 text-white">
                 <div class="flex items-center justify-between mb-2">
-                    <h3 class="text-xs md:text-sm font-semibold opacity-90">Total Users</h3>
-                    <svg class="w-6 h-6 md:w-8 md:h-8 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
-                        </path>
-                    </svg>
+                    <h3 class="text-sm text-slate-400">Total Users</h3>
                 </div>
-                <p class="text-2xl md:text-3xl font-bold mb-1" id="total-users"></p>
-                <p class="text-blue-100 text-xs">Active accounts</p>
+                <p class="font-display text-3xl md:text-4xl font-bold mb-1" id="total-users"></p>
+                <p class="text-slate-400 text-xs">Active accounts</p>
             </div>
             <div
-                class="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl md:rounded-2xl p-4 md:p-6 text-white shadow-lg">
+                class="h-full bg-slate-950 p-4 md:p-5 text-white">
                 <div class="flex items-center justify-between mb-2">
-                    <h3 class="text-xs md:text-sm font-semibold opacity-90">Yang Maha Besar</h3>
-                    <svg class="w-6 h-6 md:w-8 md:h-8 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
+                    <h3 class="text-sm text-slate-400">Yang Maha Besar</h3>
                 </div>
                 <p class="text-2xl md:text-xl font-bold mb-1">Christopher Edwin Sirait, S.Kom</p>
-                <p class="text-emerald-100 text-xs">~bukan sarjana kaleng"</p>
+                <p class="text-slate-400 text-xs">~bukan sarjana kaleng"</p>
             </div>
             <div
-                class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl md:rounded-2xl p-4 md:p-6 text-white shadow-lg">
+                class="h-full bg-slate-950 p-4 md:p-5 text-white">
                 <div class="flex items-center justify-between mb-2">
-                    <h3 class="text-xs md:text-sm font-semibold opacity-90">1 Thessalonians 5:17</h3>
-                    <svg class="w-6 h-6 md:w-8 md:h-8 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-        d="M12 2v20M7 7h10" />
-</svg>
+                    <h3 class="text-sm text-slate-400">1 Thessalonians 5:17</h3>
 
                 </div>
-                <p class="text-2xl md:text-3xl font-bold mb-1">pray without ceasing</p>
-                <p class="text-purple-100 text-xs">Christ is King!</p>
+                <p class="font-display text-3xl md:text-4xl font-bold mb-1">pray without ceasing</p>
+                <p class="text-slate-400 text-xs">Christ is King!</p>
             </div>
             <div
-                class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl md:rounded-2xl p-4 md:p-6 text-white shadow-lg">
+                class="h-full bg-slate-950 p-4 md:p-5 text-white">
                 <div class="flex items-center justify-between mb-2">
-                    <h3 class="text-xs md:text-sm font-semibold opacity-90">Administrators</h3>
-                    <svg class="w-6 h-6 md:w-8 md:h-8 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
-                        </path>
-                    </svg>
+                    <h3 class="text-sm text-slate-400">Administrators</h3>
                 </div>
-                <p class="text-2xl md:text-3xl font-bold mb-1">Edwin Sirait</p>
-                <p class="text-orange-100 text-xs">namanya juga yang buat ya mau gimana</p>
+                <p class="font-display text-3xl md:text-4xl font-bold mb-1">Edwin Sirait</p>
+                <p class="text-slate-400 text-xs">namanya juga yang buat ya mau gimana</p>
             </div>
         </div>
 
@@ -460,7 +438,7 @@
                         <div class="relative flex-1">
                             <input type="text" id="table-search" placeholder="Search users..."
                                 class="w-full pl-10 pr-4 py-2 border border-slate-600 rounded-lg bg-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-slate-400">
-                            <svg class="absolute left-3 top-2.5 w-5 h-5 text-slate-400" fill="none" stroke="currentColor"
+                            <svg aria-hidden="true" class="absolute left-3 top-2.5 w-5 h-5 text-slate-400" fill="none" stroke="currentColor"
                                 viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -475,7 +453,7 @@
                 {{-- Loading State --}}
                 <div id="loading-state" class="flex items-center justify-center py-12">
                     <div class="text-center">
-                        <svg class="animate-spin h-10 w-10 text-blue-500 mx-auto mb-4" fill="none" viewBox="0 0 24 24">
+                        <svg aria-hidden="true" class="animate-spin h-10 w-10 text-blue-400 mx-auto mb-4" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
                                 stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor"
@@ -792,7 +770,7 @@
                     showCancelButton: true,
                     confirmButtonText: 'Yes, Update',
                     cancelButtonText: 'Cancel',
-                    confirmButtonColor: '#4f46e5'
+                    confirmButtonColor: 'var(--color-accent-fill)'
                 }).then((result) => {
                     if (result.isConfirmed) {
                         $.ajax({

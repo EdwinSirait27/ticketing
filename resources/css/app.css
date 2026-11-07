@@ -1,11 +1,167 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (deal 1/3, seed internal-department-ticketing-app-c8dc·e2b8bad3·2026-11-07·r0) · redesign: restyle
+ * nav: kept (sidebar of the project, flat, one green bar for the current route) · signature: the ticket queue on one flat surface, the current route marked by a single green rule · states: kept (loading, empty, error toasts) · dose: night
+ * axes: dark/grotesk-sans/chromatic-green · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H3 E3 S4 R3 V3 · weakest: R, thirteen thousand lines of kept markup restyled through the token layer rather than recomposed screen by screen */
+/* Note: Tailwind palette names remapped in @theme inline onto :root tokens · server-rendered HTML from the controllers follows the system without touching PHP */
+/* Note: --color-error and --color-warn kept for overdue, delete and in progress · in an IT queue they are the SLA, not decoration */
 @import 'tailwindcss';
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
+@source '../../app/**/*.php';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* the app is always on its night ground: dark: variants follow the class on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+    --font-sans: var(--font-body);
+    --font-display: var(--font-display);
+    --font-mono: var(--font-outlier);
+
+    --radius-lg: 8px;
+    --radius-xl: var(--radius-control);
+    --radius-2xl: var(--radius-card);
+    --radius-3xl: var(--radius-card);
+
+    --shadow-sm: var(--shadow-card);
+    --shadow: var(--shadow-card);
+    --shadow-md: var(--shadow-card);
+    --shadow-lg: var(--shadow-card);
+    --shadow-xl: var(--shadow-lift);
+    --shadow-2xl: var(--shadow-lift);
+
+    --color-white: var(--color-ink);
+    --color-black: var(--color-black);
+
+    /* neutrals: one green-grey family */
+    --color-slate-50: var(--color-ink); --color-slate-100: var(--color-ink); --color-slate-200: var(--color-ink-2); --color-slate-300: var(--color-ink-2);
+    --color-slate-400: var(--color-muted); --color-slate-500: var(--color-faint); --color-slate-600: var(--color-rule-2); --color-slate-700: var(--color-rule);
+    --color-slate-800: var(--color-paper-3); --color-slate-900: var(--color-paper-2); --color-slate-950: var(--color-paper);
+    --color-gray-50: var(--color-ink); --color-gray-100: var(--color-ink); --color-gray-200: var(--color-ink-2); --color-gray-300: var(--color-ink-2);
+    --color-gray-400: var(--color-muted); --color-gray-500: var(--color-faint); --color-gray-600: var(--color-rule-2); --color-gray-700: var(--color-rule);
+    --color-gray-800: var(--color-paper-3); --color-gray-900: var(--color-paper-2); --color-gray-950: var(--color-paper);
+    --color-zinc-400: var(--color-muted); --color-zinc-500: var(--color-faint); --color-zinc-700: var(--color-rule); --color-zinc-800: var(--color-paper-3); --color-zinc-900: var(--color-paper-2);
+
+    /* the green: every former blue, cyan, sky, indigo, teal, emerald and green */
+    --color-blue-50: var(--color-accent-2); --color-blue-100: var(--color-accent-2); --color-blue-200: var(--color-accent-2); --color-blue-300: var(--color-accent-2);
+    --color-blue-400: var(--color-accent); --color-blue-500: var(--color-accent-fill); --color-blue-600: var(--color-accent-fill); --color-blue-700: var(--color-accent-deep);
+    --color-blue-800: var(--color-accent-deep); --color-blue-900: var(--color-accent-soft); --color-blue-950: var(--color-accent-soft);
+    --color-cyan-100: var(--color-accent-2); --color-cyan-300: var(--color-accent-2); --color-cyan-400: var(--color-accent); --color-cyan-500: var(--color-accent-fill);
+    --color-cyan-600: var(--color-accent-fill); --color-cyan-700: var(--color-accent-deep); --color-cyan-800: var(--color-accent-deep); --color-cyan-900: var(--color-accent-soft);
+    --color-sky-300: var(--color-accent-2); --color-sky-400: var(--color-accent); --color-sky-500: var(--color-accent-fill); --color-sky-600: var(--color-accent-fill); --color-sky-900: var(--color-accent-soft);
+    --color-indigo-300: var(--color-accent-2); --color-indigo-400: var(--color-accent); --color-indigo-500: var(--color-accent-fill); --color-indigo-600: var(--color-accent-fill); --color-indigo-700: var(--color-accent-deep); --color-indigo-900: var(--color-accent-soft);
+    --color-teal-400: var(--color-accent); --color-teal-500: var(--color-accent-fill); --color-teal-600: var(--color-accent-fill); --color-teal-900: var(--color-accent-soft);
+    --color-emerald-100: var(--color-accent-2); --color-emerald-300: var(--color-accent-2); --color-emerald-400: var(--color-accent); --color-emerald-500: var(--color-accent-fill);
+    --color-emerald-600: var(--color-accent-fill); --color-emerald-700: var(--color-accent-deep); --color-emerald-900: var(--color-accent-soft);
+    --color-green-100: var(--color-accent-2); --color-green-200: var(--color-accent-2); --color-green-300: var(--color-accent-2); --color-green-400: var(--color-accent);
+    --color-green-500: var(--color-accent-fill); --color-green-600: var(--color-accent-fill); --color-green-700: var(--color-accent-deep); --color-green-800: var(--color-accent-deep); --color-green-900: var(--color-accent-soft);
+
+    /* error: overdue, delete, logout */
+    --color-red-100: var(--color-error); --color-red-200: var(--color-error); --color-red-300: var(--color-error); --color-red-400: var(--color-error);
+    --color-red-500: var(--color-error-fill); --color-red-600: var(--color-error-fill); --color-red-700: var(--color-error-deep); --color-red-800: var(--color-error-deep); --color-red-900: var(--color-error-soft);
+    --color-rose-400: var(--color-error); --color-rose-500: var(--color-error-fill); --color-rose-600: var(--color-error-fill); --color-rose-900: var(--color-error-soft);
+
+    /* warn: in progress, waiting */
+    --color-yellow-100: var(--color-warn); --color-yellow-200: var(--color-warn); --color-yellow-300: var(--color-warn); --color-yellow-400: var(--color-warn);
+    --color-yellow-500: var(--color-warn-fill); --color-yellow-600: var(--color-warn-fill); --color-yellow-700: var(--color-warn-fill); --color-yellow-800: var(--color-warn-soft); --color-yellow-900: var(--color-warn-soft);
+    --color-amber-100: var(--color-warn); --color-amber-300: var(--color-warn); --color-amber-400: var(--color-warn); --color-amber-500: var(--color-warn-fill); --color-amber-600: var(--color-warn-fill); --color-amber-900: var(--color-warn-soft);
+    --color-orange-100: var(--color-warn); --color-orange-300: var(--color-warn); --color-orange-400: var(--color-warn); --color-orange-500: var(--color-warn-fill); --color-orange-600: var(--color-warn-fill); --color-orange-900: var(--color-warn-soft);
+
+    /* the old purples become a quiet steel, never a second brand colour */
+    --color-purple-100: var(--color-steel); --color-purple-300: var(--color-steel); --color-purple-400: var(--color-steel); --color-purple-500: var(--color-steel-soft);
+    --color-purple-600: var(--color-steel-soft); --color-purple-900: var(--color-steel-soft);
+    --color-violet-400: var(--color-steel); --color-violet-500: var(--color-steel-soft); --color-violet-600: var(--color-steel-soft);
+    --color-pink-400: var(--color-steel); --color-pink-500: var(--color-steel-soft);
 }
+
+/* ---------- shared pieces the pages lean on ---------- */
+@layer components {
+    .font-display { font-family: var(--font-display); letter-spacing: var(--tracking-display); }
+    .label-mono, .queue-no { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+
+    /* inputs and selects the pages style with utilities: one height, one radius, one focus */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+    select, textarea {
+        border-radius: var(--radius-control);
+    }
+    input::placeholder, textarea::placeholder { color: var(--color-faint); opacity: 1; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
+
+    button, [role="button"], a { -webkit-tap-highlight-color: transparent; }
+    button:disabled, button[disabled] { cursor: not-allowed; opacity: 0.55; }
+    button:active:not(:disabled), a[class*="rounded"]:active, [role="button"]:active { transform: translateY(1px); }
+}
+
+/* field edges hold 3:1 against the surface they sit on */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea)[class*="border-slate-7"],
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea)[class*="border-slate-6"] { border-color: var(--color-field); }
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea)[class*="border-slate-7"]:hover { border-color: var(--color-muted); }
+
+/* ---------- light ground ----------
+ * text-white means "ink" on the ground but "white" on a solid fill: on the light ground the fills keep white text */
+:root[data-theme="light"] :is(.bg-blue-500, .bg-blue-600, .bg-blue-700, .bg-blue-800, .bg-cyan-600, .bg-indigo-600, .bg-green-500, .bg-green-600,
+  .bg-red-500, .bg-red-600, .bg-slate-500, .bg-black, .bg-black\/60, .bg-black\/70, .bg-black\/80):is(.text-white),
+:root[data-theme="light"] :is(.bg-blue-500, .bg-blue-600, .bg-blue-700, .bg-blue-800, .bg-cyan-600, .bg-indigo-600, .bg-green-500, .bg-green-600,
+  .bg-red-500, .bg-red-600, .bg-slate-500, .bg-black, .bg-black\/60, .bg-black\/70, .bg-black\/80) .text-white { color: var(--color-on-fill); }
+
+/* the theme switch */
+.theme-switch { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--color-rule); color: var(--color-muted); background: transparent; cursor: pointer; transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.theme-switch:hover { color: var(--color-ink); background: var(--color-paper-3); border-color: var(--color-rule-2); }
+.theme-switch:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.theme-switch .icon-sun, :root[data-theme="light"] .theme-switch .icon-moon { display: none; }
+:root[data-theme="light"] .theme-switch .icon-sun { display: block; }
+
+/* ---------- vendor widgets, set on the same tokens ---------- */
+/* toastr */
+#toast-container > div { background-color: var(--color-paper-3) !important; color: var(--color-ink) !important; border: 1px solid var(--color-rule-2); border-radius: var(--radius-control) !important; box-shadow: var(--shadow-lift) !important; opacity: 1 !important; padding: var(--space-sm) var(--space-md) var(--space-sm) calc(var(--space-xl) + var(--space-xs)) !important; }
+#toast-container > .toast-success { border-color: color-mix(in oklab, var(--color-accent) 55%, var(--color-rule)); }
+#toast-container > .toast-error { border-color: color-mix(in oklab, var(--color-error) 55%, var(--color-rule)); }
+#toast-container > .toast-warning { border-color: color-mix(in oklab, var(--color-warn) 55%, var(--color-rule)); }
+#toast-container > .toast-info { border-color: color-mix(in oklab, var(--color-steel) 55%, var(--color-rule)); }
+
+/* sweetalert2 */
+.swal2-popup { background: var(--color-paper-2) !important; color: var(--color-ink) !important; border: 1px solid var(--color-rule); border-radius: var(--radius-card) !important; font-family: var(--font-body); }
+.swal2-title { font-family: var(--font-display) !important; letter-spacing: var(--tracking-display); color: var(--color-ink) !important; }
+.swal2-html-container { color: var(--color-muted) !important; }
+.swal2-styled { border-radius: var(--radius-control) !important; font-weight: 500 !important; box-shadow: none !important; }
+.swal2-styled:focus-visible { outline: 2px solid var(--color-focus) !important; outline-offset: 2px; }
+
+/* select2 */
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple { background: var(--color-paper-3) !important; border: 1px solid var(--color-rule) !important; border-radius: var(--radius-control) !important; min-height: 42px; }
+.select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--color-ink) !important; line-height: 40px !important; }
+.select2-container--default .select2-selection--single .select2-selection__arrow { height: 40px !important; }
+.select2-dropdown { background: var(--color-paper-3) !important; border-color: var(--color-rule-2) !important; color: var(--color-ink); border-radius: var(--radius-control) !important; overflow: hidden; }
+.select2-search__field { background: var(--color-paper-2) !important; color: var(--color-ink) !important; border-color: var(--color-rule) !important; border-radius: 8px; }
+.select2-container--default .select2-results__option--highlighted[aria-selected],
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable { background: var(--color-accent-soft) !important; color: var(--color-ink) !important; }
+.select2-container--default .select2-results__option[aria-selected="true"],
+.select2-container--default .select2-results__option--selected { background: var(--color-paper-4) !important; color: var(--color-ink) !important; }
+
+/* flatpickr */
+.flatpickr-calendar { background: var(--color-paper-3) !important; border: 1px solid var(--color-rule-2) !important; box-shadow: var(--shadow-lift) !important; border-radius: var(--radius-control) !important; }
+.flatpickr-calendar, .flatpickr-calendar * { color: var(--color-ink); fill: var(--color-ink); }
+.flatpickr-months .flatpickr-month, .flatpickr-weekdays, span.flatpickr-weekday, .flatpickr-current-month .flatpickr-monthDropdown-months { background: transparent !important; }
+span.flatpickr-weekday { color: var(--color-muted) !important; }
+.flatpickr-day { color: var(--color-ink-2) !important; border-radius: 8px !important; }
+.flatpickr-day:hover, .flatpickr-day:focus { background: var(--color-paper-4) !important; border-color: transparent !important; }
+.flatpickr-day.today { border-color: var(--color-rule-2) !important; }
+.flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange, .flatpickr-monthSelect-month.selected { background: var(--color-accent-fill) !important; border-color: var(--color-accent-fill) !important; color: var(--color-ink) !important; }
+.flatpickr-day.flatpickr-disabled, .flatpickr-day.prevMonthDay, .flatpickr-day.nextMonthDay { color: var(--color-faint) !important; }
+.flatpickr-calendar:before, .flatpickr-calendar:after { display: none; }
+
+/* DataTables chrome that the pages do not override */
+.dataTables_wrapper .dataTables_processing { background: var(--color-paper-3) !important; color: var(--color-ink) !important; border: 1px solid var(--color-rule); border-radius: var(--radius-control); box-shadow: var(--shadow-lift); }
+table.dataTable thead th, table.dataTable thead td { text-transform: none !important; letter-spacing: 0 !important; }
+table.dataTable > tbody > tr.child ul.dtr-details > li { border-bottom-color: var(--color-rule) !important; }
+.dt-buttons .dt-button, .dt-buttons button.dt-button { background: var(--color-paper-3) !important; color: var(--color-ink) !important; border: 1px solid var(--color-rule-2) !important; border-radius: var(--radius-control) !important; box-shadow: none !important; }
+.dt-buttons .dt-button:hover:not(.disabled) { background: var(--color-paper-4) !important; }
+
+/* the Asian Bay mark is drawn white for the night ground: on paper it is set in ink */
+:root[data-theme="light"] img[src*="asianbay.png"],
+:root[data-theme="light"] img[src*="AsianBay.png"],
+:root[data-theme="light"] img[src*="fMMRXmq5cdkApNc"] { filter: brightness(0) opacity(0.86); }
