@@ -462,7 +462,7 @@
             border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
         }
     </style>
-    @role('executor')
+    @role('admin|executor')
         <div class="space-y-4 md:space-y-6">
             {{-- Statistics Cards --}}
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-slate-800 border border-slate-800 rounded-2xl overflow-hidden">
@@ -673,7 +673,7 @@
                                 <p class="text-xs md:text-sm text-slate-400 mt-1">Manage and view all tickets users</p>
                             </div>
 
-                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 md:gap-3">
+                            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 md:gap-3">
                                 {{-- Search Input --}}
                                 <div class="flex flex-col gap-1">
                                     <label for="filterStatus" class="text-xs text-slate-300">Status</label>
@@ -773,7 +773,7 @@
                                     </button>
                                 </div>
                                 <div class="relative flex-1">
-                                    <input type="text" id="table-search" placeholder="Search tickes by title"
+                                    <input type="text" id="table-search" placeholder="Search ticket no. or title"
                                         class="w-full pl-10 pr-4 py-2 border border-slate-600 rounded-lg bg-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-slate-400">
                                     <svg aria-hidden="true" class="absolute left-3 top-2.5 w-5 h-5 text-slate-400" fill="none"
                                         stroke="currentColor" viewBox="0 0 24 24">
@@ -817,6 +817,7 @@
                                                 <th class="text-center">SCat</th>
                                                 <th class="text-center">Priority</th>
                                                 <th class="text-center">Created</th>
+                                                <th class="text-center">Ticket No.</th>
                                                 <th class="text-center">Queue</th>
                                                 <th class="text-center">Finished</th>
                                                 <th class="text-center">Status</th>
@@ -1179,6 +1180,15 @@
                                     className: 'text-center'
                                 },
                                 {
+                                data: 'ticket_number',
+                                name: 'ticket_number',
+                                width: '10%',
+                                className: 'text-center',
+                                render: function(data) {
+                                    return data ? `<span style="white-space:nowrap">${data}</span>` : '-';
+                                }
+                            },
+                            {
                                     data: 'queue_number',
                                     name: 'queue_number',
                                     width: '5%',
@@ -1338,6 +1348,7 @@
                                     <div class="user-card-avatar">${initials}</div>
                                     <div class="user-card-title">
                                         <div class="user-card-name">${ticket.user?.employee?.employee_name || 'N/A'}</div>
+                                        <div class="user-card-username">Ticket No : ${ticket.ticket_number || '-'}</div>
                                         <div class="user-card-username">Queue Number : ${ticket.queue_number}</div>
                                     </div>
                                 </div>
@@ -1456,7 +1467,6 @@ ${status}</span> ${ticket.response_overdue ? '<span class="inline-flex mt-1 px-3
                     });
                 </script>
             @endpush
-        @endsection
     @endrole
     @role('human')
         <div class="space-y-4 md:space-y-6">
@@ -1506,7 +1516,7 @@ ${status}</span> ${ticket.response_overdue ? '<span class="inline-flex mt-1 px-3
                             <p class="text-xs md:text-sm text-slate-400 mt-1">Manage and view all my tickets users</p>
                         </div>
 
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 md:gap-3">
+                        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 md:gap-3">
                             {{-- Search Input --}}
                             <div class="flex flex-col gap-1">
                                 <label for="filterStatus" class="text-xs text-slate-300">Status</label>
@@ -1578,7 +1588,7 @@ ${status}</span> ${ticket.response_overdue ? '<span class="inline-flex mt-1 px-3
                                 </button>
                             </div>
                             <div class="relative flex-1">
-                                <input type="text" id="table-search" placeholder="Search tickes by title"
+                                <input type="text" id="table-search" placeholder="Search ticket no. or title"
                                     class="w-full pl-10 pr-4 py-2 border border-slate-600 rounded-lg bg-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-slate-400">
                                 <svg aria-hidden="true" class="absolute left-3 top-2.5 w-5 h-5 text-slate-400" fill="none"
                                     stroke="currentColor" viewBox="0 0 24 24">
@@ -1621,6 +1631,7 @@ ${status}</span> ${ticket.response_overdue ? '<span class="inline-flex mt-1 px-3
                                             <th class="text-center">Executor</th>
                                             <th class="text-center">Priority</th>
                                             <th class="text-center">Created</th>
+                                            <th class="text-center">Ticket No.</th>
                                             <th class="text-center">Queue</th>
 
                                             <th class="text-center">Estimation</th>
@@ -1847,6 +1858,15 @@ ${status}</span> ${ticket.response_overdue ? '<span class="inline-flex mt-1 px-3
                                 }
                             },
                             {
+                                data: 'ticket_number',
+                                name: 'ticket_number',
+                                width: '10%',
+                                className: 'text-center',
+                                render: function(data) {
+                                    return data ? `<span style="white-space:nowrap">${data}</span>` : '-';
+                                }
+                            },
+                            {
                                 data: 'queue_number',
                                 name: 'queue_number',
                                 width: '5%'
@@ -1981,6 +2001,7 @@ ${status}</span> ${ticket.response_overdue ? '<span class="inline-flex mt-1 px-3
                                     <div class="user-card-avatar">${initials}</div>
                                     <div class="user-card-title">
                                         <div class="user-card-name">Title : ${ticket.title || 'N/A'}</div>
+                                        <div class="user-card-username">Ticket No : ${ticket.ticket_number || '-'}</div>
                                         <div class="user-card-username">Queue Number : ${ticket.queue_number}</div>
                                         <div class="user-card-username">Date : ${ticket.created_at}</div>
                                     </div>
@@ -2087,5 +2108,5 @@ ${status}</span> ${ticket.response_overdue ? '<span class="inline-flex mt-1 px-3
                 });
             </script>
         @endpush
-    @endsection
 @endrole
+@endsection

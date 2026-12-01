@@ -4,6 +4,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
 use App\Models\Tickets;
@@ -32,18 +33,17 @@ class AppServiceProvider extends ServiceProvider
                 }
             });
         }
-        // Limiter untuk POST /login (semua request, berhasil maupun gagal).
-        // Lapis tambahan di atas limiter percobaan gagal di AuthController.
-        RateLimiter::for('login', function (Request $request) {
-            $username = strtolower(trim((string) $request->input('username')));
-            $tooMany  = fn (Request $request, array $headers) => back()
-                ->with('error', 'Too many login attempts. Try again in ' . ($headers['Retry-After'] ?? 60) . ' seconds.');
+        // Fallback menjaga IP user tetap benar bila config lama masih ter-cache saat deploy
+        TrustProxies::at(config('trustedproxy.proxies') ?: '127.0.0.1,::1');
 
-            return [
-                Limit::perMinute(10)->by('login-route-ip:' . $request->ip())->response($tooMany),
-                Limit::perMinute(5)->by('login-route-user:' . $username . '|' . $request->ip())->response($tooMany),
-            ];
-        });
+        // Batas semua POST /login per IP. Longgar karena satu kantor bisa berbagi satu IP;
+        // pembatasan per akun ada di LoginThrottle.
+        RateLimiter::for('login', fn (Request $request) => Limit::perMinute(60)
+            ->by('login-route-ip:' . $request->ip())
+            ->response(fn (Request $request, array $headers) => back()
+                ->with('error', 'Too many login attempts. Try again in ' . ($headers['Retry-After'] ?? 60) . ' seconds.')));
+
+        RateLimiter::for('guest-pages', fn (Request $request) => Limit::perMinute(300)->by('guest-pages:' . $request->ip()));
 
         // Limiter upload attachment per user (cegah spam upload yang memenuhi disk/bucket)
         RateLimiter::for('uploads', function (Request $request) {

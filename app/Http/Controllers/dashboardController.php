@@ -46,6 +46,8 @@ class dashboardController extends Controller
         $todaystickethuman     = Tickets::where('user_id', $user->id)->whereDate('created_at', Carbon::today())->count();
         $onprogresstickethuman = Tickets::where('user_id', $user->id)->where('status', 'Progress')->count();
         $closedtickethuman     = Tickets::where('user_id', $user->id)->where('status', 'Closed')->count();
+        $this->sanitizeDashboardFilters();
+
         $month    = request('month');
         $quarter  = request('quarter');
         $year     = request('year');
@@ -63,7 +65,8 @@ class dashboardController extends Controller
                 ->whereMonth('created_at', substr($month, 5, 2));
         }
 
-        if ($quarter && $year) {
+        if ($quarter) {
+            $year ??= now()->year;
             $qMonths = [
                 'Q1' => [1, 2, 3],
                 'Q2' => [4, 5, 6],
@@ -206,6 +209,25 @@ class dashboardController extends Controller
     }
 
 
+    // Buang nilai filter yang tidak valid dari URL agar tidak menjadi error 500
+    private function sanitizeDashboardFilters(): void
+    {
+        $valid = [
+            'month'    => fn($v) => Carbon::hasFormat($v, 'Y-m'),
+            'quarter'  => fn($v) => in_array($v, ['Q1', 'Q2', 'Q3', 'Q4'], true),
+            'year'     => fn($v) => preg_match('/^20\d{2}$/', $v) === 1,
+            'from'     => fn($v) => Carbon::canBeCreatedFromFormat($v, 'Y-m-d'),
+            'to'       => fn($v) => Carbon::canBeCreatedFromFormat($v, 'Y-m-d'),
+            'category' => fn($v) => true,
+        ];
+
+        foreach ($valid as $key => $isValid) {
+            $value = request($key);
+
+            request()->merge([$key => is_string($value) && $value !== '' && $isValid($value) ? $value : null]);
+        }
+    }
+
     public function aboutUs()
     {
         // Active employees of the Information Technology department (HRX), managers first
@@ -233,6 +255,7 @@ class dashboardController extends Controller
             ->select([
                 'ticket_tables.id',
                 'ticket_tables.user_id',
+                'ticket_tables.ticket_number',
                 'ticket_tables.queue_number',
                 'ticket_tables.title',
                 'ticket_tables.description',
@@ -260,6 +283,7 @@ class dashboardController extends Controller
 
             $query->where(function ($q) use ($search, $matchingUserIds) {
                 $q->where('ticket_tables.queue_number', 'like', "%{$search}%")
+                    ->orWhere('ticket_tables.ticket_number', 'like', "%{$search}%")
                     ->orWhere('ticket_tables.title',       'like', "%{$search}%")
                     ->orWhere('ticket_tables.description', 'like', "%{$search}%")
                     ->orWhere('ticket_tables.category',    'like', "%{$search}%")
@@ -296,6 +320,8 @@ class dashboardController extends Controller
         }
 
         return DataTables::eloquent($query)
+            // Pencarian sudah ditangani di atas; filter otomatis akan di-AND dan membuang hasil
+            ->filter(fn() => null)
             ->addIndexColumn()
             ->addColumn(
                 'employee_name',
@@ -426,10 +452,7 @@ class dashboardController extends Controller
     private function findTicketByHash(string $hash): Tickets
     {
         $ticket = Tickets::with('user.employee')
-            ->whereRaw(
-                "SUBSTRING(SHA2(CONCAT(id, ?), 256), 1, 8) = ?",
-                [config('app.key'), $hash]
-            )
+            ->whereHash($hash)
             ->first();
 
         abort_if(!$ticket, 404, 'Ticket tidak ditemukan');
@@ -451,11 +474,8 @@ class dashboardController extends Controller
         /** @var \App\Models\User $user */
         $user = Auth::user();
         $ticket = Tickets::with(['user.employee', 'executor.employee', 'attachments', 'executorAttachments','store'])
-            ->get()
-            ->first(fn($t) => hash_equals(
-                substr(hash('sha256', $t->id . config('app.key')), 0, 8),
-                $hash
-            ));
+            ->whereHash($hash)
+            ->first();
 
         if (!$ticket) {
             abort(404, 'Ticket not found');
@@ -488,11 +508,8 @@ $stores = Store::orderBy('name')->get();
 
         // FIX: tambah executorAttachments agar bisa ditampilkan di blade
         $ticket = Tickets::with(['user.employee', 'executor.employee', 'attachments', 'executorAttachments','store'])
-            ->get()
-            ->first(fn($t) => hash_equals(
-                substr(hash('sha256', $t->id . config('app.key')), 0, 8),
-                $hash
-            ));
+            ->whereHash($hash)
+            ->first();
 
         if (!$ticket) {
             abort(404, 'Ticket not found');
@@ -744,6 +761,7 @@ $stores = Store::orderBy('name')->get();
         $message = implode("\n", [
             $titleMessage,
             "Date : {$formattedDate}",
+            "Ticket No : {$ticket->ticket_number}",
             "Queue : {$ticket->queue_number}",
             "User : {$userName}",
             "Location : {$locationName}",
@@ -764,7 +782,7 @@ $stores = Store::orderBy('name')->get();
         Http::timeout(15)->post('http://127.0.0.1:3000/send-message', [
             'group_id' => '120363405189832865@g.us',
             'text'     => $message,
-        ]);
+        ])->throw();
 
         Log::info('WA_UPDATE_SUCCESS', [
             'ticket_id' => $ticket->id,

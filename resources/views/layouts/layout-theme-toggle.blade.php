@@ -288,6 +288,7 @@
             sync();
         })();
     </script>
+    <x-session-guard />
     @stack('scripts')
 </body>
 </html>

@@ -72,6 +72,18 @@
                     <p class="text-sm text-slate-400">{{ __('auth.login_desc') }}</p>
                 </div>
 
+                @if (session('warning'))
+                    <div role="alert" class="mb-6 rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm text-slate-300">
+                        <p>{{ session('warning') }}</p>
+                        @if (str_starts_with((string) config('services.hrx.url'), 'http'))
+                            <a href="{{ config('services.hrx.url') }}" target="_blank" rel="noopener"
+                                class="mt-2 inline-flex font-semibold text-blue-400 hover:underline">
+                                Buka HRX
+                            </a>
+                        @endif
+                    </div>
+                @endif
+
                 <form method="POST" action="{{ route('login.post') }}" class="space-y-5">
                     @csrf
 
@@ -201,9 +213,6 @@
         @endif
         @if (session('error'))
             toastr.error(@json(session('error')));
-        @endif
-        @if (session('warning'))
-            toastr.warning(@json(session('warning')), '', { timeOut: 8000 });
         @endif
     </script>
 </body>

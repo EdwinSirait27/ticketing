@@ -62,6 +62,7 @@
 // }
 namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 class Tickets extends Model
 {
@@ -74,6 +75,7 @@ class Tickets extends Model
     protected $keyType = 'string';
     protected $fillable = [
         'id',
+        'ticket_number',
         'request_uuid',
         'user_id',
         'queue_number',
@@ -115,8 +117,36 @@ class Tickets extends Model
     {
         static::creating(function ($model) {
             $model->id ??= (string) Str::uuid();
+            $model->ticket_number ??= self::nextTicketNumber();
         });
     }
+
+    // Nomor berikutnya bulan ini, contoh tix-2026-12-0001. Penambahannya atomik di MySQL,
+    // dan ikut batal bila transaksi pembuatan tiket di-rollback.
+    public static function nextTicketNumber(): string
+    {
+        $period     = now()->format('Y-m');
+        $connection = DB::connection((new self)->getConnectionName());
+
+        $connection->insert(
+            'INSERT INTO ticket_sequences (period, last_number) VALUES (?, LAST_INSERT_ID(1))
+             ON DUPLICATE KEY UPDATE last_number = LAST_INSERT_ID(last_number + 1)',
+            [$period]
+        );
+
+        $number = $connection->selectOne('SELECT LAST_INSERT_ID() AS number', [], false)->number;
+
+        return sprintf('tix-%s-%04d', $period, $number);
+    }
+    // Hash pendek yang dipakai di URL tiket
+    public function scopeWhereHash($query, string $hash)
+    {
+        return $query->whereRaw(
+            'SUBSTRING(SHA2(CONCAT(id, ?), 256), 1, 8) = ?',
+            [config('app.key'), $hash]
+        );
+    }
+
     public function scopeResponseOverdue($query)
     {
         return $query->where('status', 'Open')

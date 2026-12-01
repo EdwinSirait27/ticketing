@@ -13,6 +13,7 @@
                         Title : {{ $ticket->title ?? '-' }}
                     </h2>
                     <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        <span class="font-semibold">{{ $ticket->ticket_number ?? '-' }}</span> •
                         Ticket Queue Number {{ $ticket->queue_number ?? '-' }} • Created
                         {{-- FIX 1: created_at bisa null --}}
                         {{ $ticket->created_at?->format('d F Y H:i') ?? '-' }}

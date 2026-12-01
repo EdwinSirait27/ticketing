@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\RateLimiter;
+use App\Services\LoginThrottle;
 use App\Helpers\StorageHelper;
 
 class AuthController extends Controller
@@ -62,80 +62,45 @@ class AuthController extends Controller
         'password' => 'required|string|max:255',
     ]);
 
-    $username = strtolower(trim($request->username));
+    $username = mb_strtolower(trim($request->username));
     $ip       = $request->ip();
 
-    // 3 lapis limiter:
-    // - username+ip : 5x gagal / 1 menit   (brute force biasa)
-    // - username    : 10x gagal / 15 menit (brute force dari banyak IP / IP spoofing)
-    // - ip          : 30x gagal / 15 menit (password spraying ke banyak username)
-    $limits = [
-        'login-attempt:' . $username . '|' . $ip => [5, 60],
-        'login-user:' . $username                => [10, 900],
-        'login-ip:' . $ip                        => [30, 900],
-    ];
+    $user     = User::with('employee')->where('username', $request->username)->first();
+    $throttle = new LoginThrottle($request, $user, $username);
 
-    foreach ($limits as $key => [$max, $decay]) {
-        if (RateLimiter::tooManyAttempts($key, $max)) {
-            $seconds = RateLimiter::availableIn($key);
-            Log::warning('Login rate limited', ['username' => $username, 'ip' => $ip, 'key' => $key]);
-            return back()->with('error', "Too many failed attempts. Try again in {$seconds} seconds.");
-        }
+    // Dihitung sebelum password dicek, supaya request paralel tidak bisa melewati batas
+    if ($seconds = $throttle->attempt()) {
+        Log::warning('Login rate limited', ['username' => $username, 'ip' => $ip]);
+        return back()->withInput($request->only('username'))->with('error', "Too many failed attempts. Try again in {$seconds} seconds.");
     }
 
-    $credentials = [
+    // Auth::validate tetap dipanggil walau user tidak ada, agar waktu responsnya serupa
+    $valid = Auth::validate([
         'username' => $request->username,
         'password' => $request->password,
-    ];
+    ]);
 
-    // Tolak login bila password masih sama dengan username (password default).
-    // Dicek pakai Auth::validate dulu supaya pesan ini hanya muncul kalau kredensialnya memang benar,
-    // dan tetap dihitung ke rate limiter agar tidak bisa dipakai untuk menebak akun.
-    if (strcasecmp(trim($request->password), trim($request->username)) === 0) {
-        foreach ($limits as $key => [$max, $decay]) {
-            RateLimiter::hit($key, $decay);
-        }
+    if (! $valid || ! $user) {
+        Log::info('Login failed', ['username' => $username, 'ip' => $ip]);
+        return back()->withInput($request->only('username'))->with('error', 'Wrong username or password');
+    }
 
-        if (! Auth::validate($credentials)) {
-            Log::info('Login failed', ['username' => $username, 'ip' => $ip]);
-            return back()->with('error', 'Wrong username or password');
-        }
-
-        Log::warning('Login blocked: password same as username', ['username' => $username, 'ip' => $ip]);
+    // Tolak password default. Dibandingkan dengan username asli dari DB, bukan input, karena MySQL
+    // menganggap ejaan seperti 'budí' sama dengan 'budi'.
+    if (mb_strtolower(trim($request->password)) === mb_strtolower(trim($user->username))) {
+        Log::warning('Login blocked: password same as username', ['user_id' => $user->id, 'ip' => $ip]);
         return back()
             ->withInput($request->only('username'))
-            ->with('warning', 'Password Anda masih sama dengan username. Silahkan ganti password terlebih dahulu.');
+            ->with('warning', 'Password Anda masih sama dengan username. Silakan ganti password di HRX terlebih dahulu, lalu login kembali.');
     }
 
-    if (! Auth::attempt($credentials)) {
-        foreach ($limits as $key => [$max, $decay]) {
-            RateLimiter::hit($key, $decay);
-        }
-        Log::info('Login failed', ['username' => $username, 'ip' => $ip]);
-        return back()->with('error', 'Wrong username or password');
+    if ($reason = $user->accessDeniedReason()) {
+        return back()->withInput($request->only('username'))->with('error', $reason);
     }
 
-    RateLimiter::clear('login-attempt:' . $username . '|' . $ip);
-    RateLimiter::clear('login-user:' . $username);
+    $throttle->succeeded();
 
-    /** @var \App\Models\User $user */
-        $user = Auth::user();
-
-    $user = $user->load('employee');
-
-    if (
-        !$user->employee ||
-        !in_array($user->employee->status, ['Active', 'Pending', 'Mutation'])
-    ) {
-        $this->endSession($request);
-        return back()->with('error', 'Account is inactive');
-    }
-
-    if (! $user->hasAnyRole(['human', 'admin', 'executor'])) {
-        $this->endSession($request);
-        return back()->with('error', 'Account has no access role. Please contact Edwin Sirait.');
-    }
-
+    Auth::login($user);
     $request->session()->regenerate();
 
     Log::info('Login successful', ['username' => $username, 'ip' => $ip]);

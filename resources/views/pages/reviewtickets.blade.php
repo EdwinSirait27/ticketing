@@ -51,6 +51,7 @@
                         </div>
                         <div>
                             <h3 class="text-lg font-bold text-white">Title : {{ $ticket->title }}</h3>
+                            <p class="text-sm text-slate-400">Ticket No : {{ $ticket->ticket_number ?? '-' }}</p>
                             <p class="text-sm text-slate-400">Ticket Queue Number : {{ $ticket->queue_number }}</p>
                             <p class="text-sm text-slate-400">Date :  {{ $ticket->created_at->format('d F Y H:i') }}</p>
                         </div>
@@ -477,7 +478,6 @@
     });
             </script>
         @endpush
-    @endsection
 @endrole
 @role('admin|executor')
       <div class="px-4 space-y-6 pb-8 max-w-3xl mx-auto">
@@ -494,6 +494,7 @@
                         </div>
                         <div>
                             <h3 class="text-lg font-bold text-white">Title : {{ $ticket->title }}</h3>
+                            <p class="text-sm text-slate-400">Ticket No : {{ $ticket->ticket_number ?? '-' }}</p>
                             <p class="text-sm text-slate-400">Ticket Queue Number : {{ $ticket->queue_number }}</p>
                             <p class="text-sm text-slate-400">Date :  {{ $ticket->created_at->format('d F Y H:i') }}</p>
                         </div>
@@ -879,6 +880,5 @@
     });
             </script>
         @endpush
-    @endsection
 @endrole
-
+@endsection

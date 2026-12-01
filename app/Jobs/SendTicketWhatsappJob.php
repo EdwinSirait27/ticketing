@@ -75,6 +75,7 @@ class SendTicketWhatsappJob implements ShouldQueue
             // =============================
             $lines = [
                 "IT Ticket Created",
+                "Ticket No: {$ticket->ticket_number}",
                 "Queue: {$ticket->queue_number}",
                 "Date: {$createdAt}",
                 "User: {$userName}",
@@ -115,7 +116,7 @@ class SendTicketWhatsappJob implements ShouldQueue
                     'group_id' => config('services.whatsapp.group_id'),
                     'text'     => $message,
                 ]
-            );
+            )->throw();
 
             Log::info('WA_JOB_SENT', [
                 'ticket_id' => $ticket->id,

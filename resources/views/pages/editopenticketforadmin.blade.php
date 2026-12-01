@@ -112,6 +112,7 @@
                     <h3 class="text-sm font-semibold text-blue-400 mb-1">Tickets from
                         {{ optional($ticket->user->employee)->employee_name }}</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">Date : {{ $createdat }}</p>
+                    <p class="text-xs text-slate-400 leading-relaxed">Ticket No : {{ $ticket->ticket_number ?? '-' }}</p>
                     <p class="text-xs text-slate-400 leading-relaxed">Queue Number : {{ optional($ticket)->queue_number }}
                     </p>
                     <x-response-overdue-badge :ticket="$ticket" />

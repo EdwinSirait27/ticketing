@@ -35,6 +35,7 @@ class SendResponseOverdueWhatsapp implements ShouldQueue
 
         $message = implode("\n", [
             'WARNING TICKET RESPONSE OVERDUE',
+            "Ticket No: {$ticket->ticket_number}",
             "Queue: {$ticket->queue_number}",
             'Date: ' . $ticket->created_at->timezone('Asia/Makassar')->format('d-m-Y H:i'),
             'User: ' . ($employee?->employee_name ?? '-'),

@@ -14,6 +14,8 @@ class SendOverdueTicketWhatsapp implements ShouldQueue
 {
     use Dispatchable, Queueable, SerializesModels;
     public $timeout = 30;
+    public $tries = 3;
+    public $backoff = 30;
     public function __construct(
         public string $ticketId
     ) {}
@@ -59,9 +61,10 @@ class SendOverdueTicketWhatsapp implements ShouldQueue
         $executorName = $ticket->executor?->employee?->employee_name ?? '-';
         $message = implode("\n", [
             "WARNING TICKET OVERDUE ALERT",
+            "Ticket No: {$ticket->ticket_number}",
             "Queue: {$ticket->queue_number}",
             "Date: {$createdAt}",
-            "User: {$employee->employee_name}",
+            'User: ' . ($employee?->employee_name ?? '-'),
             "Location: {$store}",
             "Phone Number: {$phoneNumber}",
             "Title: {$ticket->title}",
@@ -86,7 +89,7 @@ class SendOverdueTicketWhatsapp implements ShouldQueue
                 'group_id' => '120363405189832865@g.us',
                 'text'     => $message,
             ]
-        );
+        )->throw();
         Log::info('WA_OVERDUE_JOB_SENT', [
             'ticket_id' => $ticket->id,
         ]);

@@ -45,6 +45,7 @@ class SendOpenTicketWhatsapp implements ShouldQueue
         $priorities  = $ticket->priority ?? '-';
         $message = implode("\n", [
             "IT OPEN TICKET REMINDER",
+            "Ticket No: {$ticket->ticket_number}",
             "Queue: {$ticket->queue_number}",
             "Date Created: {$createdAt}",
             "Hours Open: {$hoursOpen} jam",
