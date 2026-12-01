@@ -96,7 +96,7 @@
                     <div>
                         <p class="text-xs text-slate-500 mb-1">Estimation</p>
                         <p class="text-sm font-medium text-slate-300">
-                            {{ $ticket->estimation->format('d F Y H:i') }}
+                            {{ $ticket->estimation?->format('d F Y H:i') ?? '-' }}
                         </p>
                     </div>
                        <div>
@@ -108,7 +108,7 @@
                     <div>
                         <p class="text-xs text-slate-500 mb-1">Finished</p>
                         <p class="text-sm font-medium text-slate-300">
-                            {{ $ticket->finished->format('d F Y H:i') }}
+                            {{ $ticket->finished?->format('d F Y H:i') ?? '-' }}
                         </p>
                     </div>
                 </div>
@@ -538,7 +538,7 @@
                     <div>
                         <p class="text-xs text-slate-500 mb-1">Estimation</p>
                         <p class="text-sm font-medium text-slate-300">
-                            {{ $ticket->estimation->format('d F Y H:i') }}
+                            {{ $ticket->estimation?->format('d F Y H:i') ?? '-' }}
                         </p>
                     </div>
                    <div>
@@ -551,7 +551,7 @@
                     <div>
                         <p class="text-xs text-slate-500 mb-1">Finished</p>
                         <p class="text-sm font-medium text-slate-300">
-                            {{ $ticket->finished->format('d F Y H:i') }}
+                            {{ $ticket->finished?->format('d F Y H:i') ?? '-' }}
                         </p>
                     </div>
                 </div>

@@ -564,7 +564,10 @@
                         {
                             data: 'status',
                             name: 'status',
-                            width: '15%'
+                            width: '15%',
+                            render: function(data, type, row) {
+                                return (data || '-') + (row.response_overdue ? ' <span class="inline-flex mt-1 px-3 py-1 rounded-full text-xs font-semibold bg-red-500 text-black">Response Overdue</span>' : '');
+                            }
                         },
                         // { data: 'executor', name: 'employees_tables.employee_name', width: '15%' },
                         {
@@ -728,7 +731,7 @@
                                         <span class="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold text-white rounded-full ${cls}">
 
                                             ${status}
-                                        </span>
+                                        </span> ${ticket.response_overdue ? '<span class="inline-flex mt-1 px-3 py-1 rounded-full text-xs font-semibold bg-red-500 text-black">Response Overdue</span>' : ''}
                                     `;
         })()}
     </div>

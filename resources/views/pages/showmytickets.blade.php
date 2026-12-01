@@ -22,6 +22,7 @@
 
                         {{ $ticket->status ?? '-' }}
                     </span>
+                    <x-response-overdue-badge :ticket="$ticket" />
                 </div>
             </div>
         </div>

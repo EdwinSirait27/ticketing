@@ -1,6 +1,6 @@
 @extends('layouts.app')
-@section('title', 'Dasboard')
-@section('header', 'Dasboard')
+@section('title', 'Dashboard')
+@section('header', 'Dashboard')
 @section('subtitle', 'Manage Dashboard Ticketing System')
 @section('content')
     <style>
@@ -476,6 +476,9 @@
                         </div>
                         <p class="font-display text-3xl md:text-4xl font-bold mb-1">{{ $opentickets ?? 0 }}</p>
                         <p class="text-slate-400 text-xs">Open Tickets</p>
+                        @if ($responseoverdue > 0)
+                            <p class="mt-1 text-xs text-red-400">{{ $responseoverdue }} Response Overdue</p>
+                        @endif
                     </div>
                 </a>
 
@@ -524,7 +527,13 @@
                                 style="width: {{ $slaCompliance ?? 0 }}%; background: var(--color-accent-fill);">
                             </div>
                         </div>
-                        <div class="mt-2 text-sm text-slate-300">{{ $slaCompliance ?? 0 }}% Ticket passes SLA</div>
+                        <div class="mt-2 text-sm text-slate-300">
+                            @if (is_null($slaCompliance))
+                                N/A — no ticket has reached its SLA yet
+                            @else
+                                {{ $slaCompliance }}% Ticket passes SLA ({{ $slaCompliant }} / {{ $slaTotal }})
+                            @endif
+                        </div>
                     </div>
                 </div>
 
@@ -674,7 +683,7 @@
                                         <option value="Open">Open</option>
                                         <option value="Progress">Progress</option>
                                         <option value="Closed">Closed</option>
-                                        <option value="OVerdue">OVerdue</option>
+                                        <option value="Overdue">Overdue</option>
                                     </select>
                                 </div>
                                 <div class="flex flex-col gap-1">
@@ -883,22 +892,17 @@
                     });
                 </script>
                 <script>
-                    const order = ["Low", "Medium", "High"];
-
-                    // const priorities = @json($priorities);
-                    const priorities = @json($priorities).sort(
-                        (a, b) => order.indexOf(a) - order.indexOf(b)
-                    );
+                    const priorities = @json($priorities);
                     const chartLabels = @json($executorStats->pluck('name'));
 
                     const responseData = @json(
                         $executorStats->map(function ($ex) use ($priorities) {
-                            return collect($priorities)->map(fn($p) => $ex['response_by_priority'][$p]['avg'])->toArray();
+                            return $priorities->map(fn($p) => $ex['response_by_priority'][$p]['avg'])->all();
                         }));
 
                     const resolutionData = @json(
                         $executorStats->map(function ($ex) use ($priorities) {
-                            return collect($priorities)->map(fn($p) => $ex['resolution_by_priority'][$p]['avg'])->toArray();
+                            return $priorities->map(fn($p) => $ex['resolution_by_priority'][$p]['avg'])->all();
                         }));
 
 
@@ -941,9 +945,6 @@
                             scales: {
                                 y: {
                                     beginAtZero: true
-                                },
-                                x: {
-                                    stacked: true
                                 }
                             }
                         }
@@ -980,9 +981,6 @@
                             scales: {
                                 y: {
                                     beginAtZero: true
-                                },
-                                x: {
-                                    stacked: true
                                 }
                             }
                         }
@@ -1062,10 +1060,10 @@
                 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
                 <script>
                     const urlParams = new URLSearchParams(window.location.search);
-                    const filterOpen = urlParams.get('filteropen');
-                    const filterProgress = urlParams.get('filterprogress');
-                    const filterOverdue = urlParams.get('filteroverdue');
-                    const filterClosed = urlParams.get('filterclosed');
+                    let filterOpen = urlParams.get('filteropen');
+                    let filterProgress = urlParams.get('filterprogress');
+                    let filterOverdue = urlParams.get('filteroverdue');
+                    let filterClosed = urlParams.get('filterclosed');
                 </script>
 
 
@@ -1091,10 +1089,10 @@
 
                                     d.date_from = $('#dateFrom').val();
                                     d.date_to = $('#dateTo').val();
-                                    d.filteropen = filterOpen;
-                                    d.filterprogress = filterProgress;
-                                    d.filteroverdue = filterOverdue;
-                                    d.filterclosed = filterClosed;
+                                    d.filteropen = d.status ? null : filterOpen;
+                                    d.filterprogress = d.status ? null : filterProgress;
+                                    d.filteroverdue = d.status ? null : filterOverdue;
+                                    d.filterclosed = d.status ? null : filterClosed;
                                 }
                             },
                             columnDefs: [{
@@ -1215,7 +1213,7 @@
                                         return `
             <span class="px-3 py-1 rounded-full text-xs font-semibold ${badgeClass}">
                 ${data}
-            </span>
+            </span> ${row.response_overdue ? '<span class="inline-flex mt-1 px-3 py-1 rounded-full text-xs font-semibold bg-red-500 text-black">Response Overdue</span>' : ''}
         `;
                                     }
                                 },
@@ -1303,6 +1301,7 @@
                             $('#dateFrom').val('').trigger('change');
                             $('#dateTo').val('').trigger('change');
                             $('#filterStore').val('').trigger('change');
+                            filterOpen = filterProgress = filterOverdue = filterClosed = null;
                             table.ajax.reload();
                         });
 
@@ -1402,7 +1401,7 @@
                                     
                                         return `
                                                                                                                                                                                                                                             <span class="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold text-white rounded-full ${cls}">
-${status}</span>`;
+${status}</span> ${ticket.response_overdue ? '<span class="inline-flex mt-1 px-3 py-1 rounded-full text-xs font-semibold bg-red-500 text-black">Response Overdue</span>' : ''}`;
                                     })()}
                                 </div>
                             </div>
@@ -1493,7 +1492,7 @@ ${status}</span>`;
                     <div class="flex items-center justify-between mb-2">
                         <h3 class="text-sm text-slate-400">Overdue</h3>
                     </div>
-                    <p class="font-display text-3xl md:text-4xl font-bold mb-1">{{ $overdueticket ?? 0 }}</p>
+                    <p class="font-display text-3xl md:text-4xl font-bold mb-1">{{ $overduetickethuman ?? 0 }}</p>
                     <p class="text-slate-400 text-xs">My Overdue's Ticket</p>
                 </div>
             </div>
@@ -1517,7 +1516,7 @@ ${status}</span>`;
                                     <option value="Open">Open</option>
                                     <option value="Progress">Progress</option>
                                     <option value="Closed">Closed</option>
-                                    <option value="OVerdue">OVerdue</option>
+                                    <option value="Overdue">Overdue</option>
                                 </select>
                             </div>
                             <div class="flex flex-col gap-1">
@@ -1892,7 +1891,7 @@ ${status}</span>`;
                                     return `
                                        <span class="px-3 py-1 rounded-full text-xs font-semibold ${badgeClass}">
                                    ${data}
-                                   </span>
+                                   </span> ${row.response_overdue ? '<span class="inline-flex mt-1 px-3 py-1 rounded-full text-xs font-semibold bg-red-500 text-black">Response Overdue</span>' : ''}
                                    `;
                                 }
                             },
@@ -2039,7 +2038,7 @@ ${status}</span>`;
                                         else if (status === 'Closed') cls = 'bg-green-600';
                                         return `
                                                                                                             <span class="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold text-white rounded-full ${cls}">
-${status}</span>`;
+${status}</span> ${ticket.response_overdue ? '<span class="inline-flex mt-1 px-3 py-1 rounded-full text-xs font-semibold bg-red-500 text-black">Response Overdue</span>' : ''}`;
                                     })()}
                                 </div>
                             </div>

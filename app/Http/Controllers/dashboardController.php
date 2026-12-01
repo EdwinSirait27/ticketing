@@ -29,6 +29,7 @@ class dashboardController extends Controller
         $highprior        = Tickets::where('priority', 'High')->count();
         $onprogressticket = Tickets::where('status', 'Progress')->count();
         $opentickets      = Tickets::where('status', 'Open')->count();
+        $responseoverdue  = Tickets::responseOverdue()->count();
         $closedtickets    = Tickets::where('status', 'Closed')->count();
         $closedticket     = Tickets::whereNotNull('finished')->count();
         $overdueticket    = Tickets::where('status', 'Overdue')->count();
@@ -39,23 +40,6 @@ class dashboardController extends Controller
             ->count();
 
         $executorId = $user->id;
-
-        $totalSlaTickets = Tickets::where('executor_id', $executorId)
-            ->whereNotNull('estimation')
-            ->whereNotNull('estimation_to')
-            ->whereNotNull('finished')
-            ->count();
-
-        $slaCompliantTickets = Tickets::where('executor_id', $executorId)
-            ->whereNotNull('estimation')
-            ->whereNotNull('estimation_to')
-            ->whereNotNull('finished')
-            ->whereColumn('finished', '<=', 'estimation_to')
-            ->count();
-
-        $slaCompliance = $totalSlaTickets > 0
-            ? round(($slaCompliantTickets / $totalSlaTickets) * 100, 2)
-            : 0;
 
         $alltickethuman        = Tickets::where('user_id', $user->id)->count();
         $overduetickethuman    = Tickets::where('user_id', $user->id)->where('status', 'Overdue')->count();
@@ -106,6 +90,19 @@ class dashboardController extends Controller
             $ticketBase->where('category', $category);
         }
 
+        // SLA executor: tiket selesai + tiket yang sudah lewat tenggat awal walau belum ditutup.
+        $sla = (clone $ticketBase)
+            ->where('executor_id', $executorId)
+            ->whereNotNull('sla_due_at')
+            ->where(fn($q) => $q->whereNotNull('finished')->orWhere('sla_due_at', '<', now()))
+            ->selectRaw('COUNT(*) as total, SUM(CASE WHEN finished <= sla_due_at THEN 1 ELSE 0 END) as compliant')
+            ->toBase()
+            ->first();
+
+        $slaTotal      = (int) $sla->total;
+        $slaCompliant  = (int) $sla->compliant;
+        $slaCompliance = $slaTotal > 0 ? round($slaCompliant / $slaTotal * 100, 2) : null;
+
         $executorIds = DB::connection('mysql')
             ->table('model_has_roles')
             ->join('roles', 'roles.id', '=', 'model_has_roles.role_id')
@@ -145,12 +142,8 @@ class dashboardController extends Controller
             ->get()
             ->groupBy('executor_id');
 
-        // Priority Order: Low → Medium → High
-        $order      = ['Low', 'Medium', 'High'];
-        $priorities = Tickets::distinct()
-            ->pluck('priority')
-            ->sort(fn($a, $b) => array_search($a, $order) <=> array_search($b, $order))
-            ->values();
+        // Urutan tetap dan tanpa null, supaya data grafik selalu cocok dengan labelnya
+        $priorities = collect(['Low', 'Medium', 'High']);
 
         // Executor Stats (Response & Resolution per Priority)
         $executorStats = $executors->map(function ($user) use ($avgResponseRaw, $avgResolutionRaw, $priorities) {
@@ -159,14 +152,14 @@ class dashboardController extends Controller
 
             $responseByPriority = collect($priorities)->mapWithKeys(fn($p) => [
                 $p => [
-                    'avg'   => round($responseRows[$p]->avg_minutes  ?? 0, 1),
+                    'avg'   => isset($responseRows[$p]) ? round($responseRows[$p]->avg_minutes, 1) : null,
                     'total' => $responseRows[$p]->total_ticket        ?? 0,
                 ],
             ]);
 
             $resolutionByPriority = collect($priorities)->mapWithKeys(fn($p) => [
                 $p => [
-                    'avg'   => round($resolutionRows[$p]->avg_minutes ?? 0, 1),
+                    'avg'   => isset($resolutionRows[$p]) ? round($resolutionRows[$p]->avg_minutes, 1) : null,
                     'total' => $resolutionRows[$p]->total_ticket       ?? 0,
                 ],
             ]);
@@ -193,10 +186,13 @@ class dashboardController extends Controller
             'finishedtickettoyou',
             'onprogressticket',
             'opentickets',
+            'responseoverdue',
             'closedtickets',
             'closedticket',
             'overdueticket',
             'slaCompliance',
+            'slaTotal',
+            'slaCompliant',
             'alltickethuman',
             'overduetickethuman',
             'todaystickethuman',
@@ -327,6 +323,7 @@ class dashboardController extends Controller
                     ->join("{$hrxDb}.employees_tables as ord_exec_employees", 'ord_exec_employees.id', '=', 'ord_exec_users.employee_id')
                     ->orderBy('ord_exec_employees.employee_name', $order);
             })
+            ->addColumn('response_overdue', fn($t) => $t->is_response_overdue)
             ->editColumn(
                 'created_at',
                 fn($t) =>
@@ -530,6 +527,10 @@ $stores = Store::orderBy('name')->get();
     $isOpenStatus    = $ticket->status === 'Open';
     $isOverdueStatus = $ticket->status === 'Overdue';
 
+    // Durasi wajib saat tiket diambil, atau saat tiket Overdue dikembalikan ke Progress
+    $isExtension   = $isOverdueStatus && $request->input('status') === 'Progress';
+    $needsDuration = $isOpenStatus || $isExtension;
+
     $validated = $request->validate([
         'status'         => $isOverdueStatus ? 'required|in:Progress,Closed' : 'nullable',
         'category'       => 'required|in:Hardware & Software,Network,Account & Access,Others',
@@ -538,12 +539,17 @@ $stores = Store::orderBy('name')->get();
         'finished'       => 'nullable|date',
         'estimation'     => 'nullable|date',
         'estimation_to'  => 'nullable|date',
-        'duration_type'  => $isOpenStatus ? 'required|in:hour,day,week' : 'nullable|in:hour,day,week',
-        'duration_value' => $isOpenStatus ? 'required|integer|min:1'    : 'nullable|integer|min:1',
+        'duration_type'  => $needsDuration ? 'required|in:hour,day,week' : 'nullable|in:hour,day,week',
+        'duration_value' => $needsDuration ? 'required|integer|min:1'    : 'nullable|integer|min:1',
     ]);
 
-    // Duration & Auto Priority (hanya saat status Open)
-    if ($isOpenStatus) {
+    // Submit ganda / halaman usang: permintaan ke Progress tidak boleh menutup tiket yang sudah Progress
+    if ($ticket->status === 'Progress' && $request->input('status') === 'Progress') {
+        return redirect()->route('dashboard')->with('error', 'Ticket is already in progress');
+    }
+
+    // Duration & Auto Priority (priority hanya ditetapkan saat status Open)
+    if ($needsDuration) {
         $durationLimits = ['hour' => 24, 'day' => 6, 'week' => 4];
         $durationType   = $validated['duration_type'];
         $durationValue  = (int) $validated['duration_value'];
@@ -557,7 +563,7 @@ $stores = Store::orderBy('name')->get();
             return back()->withErrors(['duration_value' => 'Duration tidak valid'])->withInput();
         }
 
-        $autoPriority = match ($durationType) {
+        $autoPriority = $isExtension ? $ticket->priority : match ($durationType) {
             'hour'  => 'Low',
             'day'   => 'Medium',
             'week'  => 'High',
@@ -619,7 +625,7 @@ $stores = Store::orderBy('name')->get();
     }
 
     // Database Transaction
-    DB::transaction(function () use (
+    $updated = DB::transaction(function () use (
         $validated,
         $ticket,
         $status,
@@ -629,16 +635,28 @@ $stores = Store::orderBy('name')->get();
         $durationType,
         $durationValue,
         $autoEstimation,
-        $autoPriority
+        $autoPriority,
+        $isExtension
     ) {
-        if ($oldStatus === 'Open') {
-            $estimation   = $autoEstimation;
+        // Kunci baris lalu pastikan status belum diubah request lain atau scheduler
+        $current = Tickets::whereKey($ticket->id)->lockForUpdate()->first();
+
+        if ($current?->status !== $oldStatus) {
+            return false;
+        }
+
+        // Tenggat awal: ditetapkan sekali, tidak ikut berubah saat tiket diperpanjang
+        $slaDueAt = $ticket->sla_due_at ?? $ticket->estimation_to;
+
+        if ($oldStatus === 'Open' || $isExtension) {
+            $start        = $isExtension ? now() : $autoEstimation;
+            $estimation   = $isExtension ? ($ticket->estimation ?? $start) : $start;
             $estimationTo = match ($durationType) {
-                'hour'  => $estimation->copy()->addHours($durationValue),
-                'day'   => $estimation->copy()->addDays($durationValue),
-                'week'  => $estimation->copy()->addWeeks($durationValue),
-                default => $estimation->copy()->addHours($durationValue),
+                'day'   => $start->copy()->addDays($durationValue),
+                'week'  => $start->copy()->addWeeks($durationValue),
+                default => $start->copy()->addHours($durationValue),
             };
+            $slaDueAt ??= $estimationTo;
         } else {
             $estimation   = $ticket->estimation;
             $estimationTo = $ticket->estimation_to;
@@ -654,13 +672,15 @@ $stores = Store::orderBy('name')->get();
             'finished'       => $finished,
             'estimation'     => $estimation,
             'estimation_to'  => $estimationTo,
-            'executor_id'    => $user->id,
+            'sla_due_at'     => $slaDueAt,
+            // Executor ditetapkan saat tiket diambil, tidak pindah ke orang yang menutup/memperpanjang
+            'executor_id'    => $oldStatus === 'Open' ? $user->id : ($current->executor_id ?? $user->id),
             'duration_type'  => $durationType,
             'duration_value' => $durationValue,
             'priority'       => $autoPriority,
         ];
 
-        if ($oldStatus === 'Open' && $status === 'Progress') {
+        if ($status === 'Progress') {
             $data['progressed_at'] = $progressedAt;
         }
 
@@ -673,8 +693,18 @@ $stores = Store::orderBy('name')->get();
             'priority'      => $autoPriority,
             'estimation_to' => optional($estimationTo)->toDateTimeString(),
             'finished'      => optional($finished)->toDateTimeString(),
+            'updated_by'    => $user->id,
+            'executor_id'   => $ticket->executor_id,
         ]);
+
+        return true;
     });
+
+    if (!$updated) {
+        Log::warning('TICKET_UPDATE_CONFLICT', ['ticket_id' => $ticket->id, 'user_id' => $user->id]);
+
+        return back()->withInput()->with('error', 'Ticket was changed by someone else. Please check it and try again.');
+    }
 
     $ticket->refresh();
 
@@ -685,7 +715,7 @@ $stores = Store::orderBy('name')->get();
         $hash             = $this->generateTicketHash($ticket->id);
         $adminUrl         = route('editopenticketforadmin', $hash);
         $reviewUrl        = route('reviewtickets', $hash);
-        $executorName     = $user->employee->employee_name ?? $user->username;
+        $executorName     = $ticket->executor?->employee?->employee_name ?? $ticket->executor?->username ?? '-';
         $formattedDate    = $ticket->created_at?->timezone('Asia/Makassar')?->format('d-m-Y H:i') ?? '-';
         $finishedDate     = $ticket->finished?->timezone('Asia/Makassar')?->format('d-m-Y H:i') ?? '-';
         $estimationDate   = $ticket->estimation?->timezone('Asia/Makassar')?->format('d-m-Y H:i') ?? '-';

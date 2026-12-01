@@ -377,6 +377,7 @@ class TicketController extends Controller
 
 
 
+            ->addColumn('response_overdue', fn($t) => $t->is_response_overdue)
             ->editColumn('created_at', function ($ticket) {
                 return optional($ticket->created_at)
                     ->timezone('Asia/Makassar')
@@ -684,14 +685,15 @@ public function editmyticket(string $hash)
         ]);
 
         DB::transaction(function () use ($validated, $ticket) {
-
+            // Kunci baris: tiket bisa saja baru diambil executor setelah dibaca di atas
+            $current = Tickets::whereKey($ticket->id)->lockForUpdate()->first();
+            abort_if($current?->status !== 'Open', 403, 'Ticket cannot be edited');
 
             $ticket->update([
                 'title'        => $validated['title'],
                 'category'        => $validated['category'],
                 'sub_category'        => $validated['sub_category'],
                 'description' => $validated['description'],
-                'status'          => 'Open',
             ]);
 
             Log::info('TICKET_UPDATED', [
@@ -1006,7 +1008,7 @@ public function store(Request $request)
     }
 
     $attempts    = 0;
-    $maxAttempts = 3;
+    $maxAttempts = 5;
     $queueDate   = now()->toDateString();
 
     while ($attempts < $maxAttempts) {
@@ -1137,7 +1139,17 @@ public function store(Request $request)
                 ->with('success', 'Ticket has been successfully submitted and is being processed.');
 
         } catch (QueryException $e) {
+            $notCommitted = DB::transactionLevel() > 0;
             DB::rollBack();
+
+            // Deadlock / lock timeout saat berebut nomor antrean: aman diulang karena belum commit
+            $isLockConflict = in_array($e->errorInfo[1] ?? null, [1213, 1205], true);
+            if ($isLockConflict && $notCommitted && $attempts < $maxAttempts) {
+                Log::warning('TICKET_STORE_LOCK_CONFLICT', ['user_id' => $user->id, 'attempt' => $attempts]);
+                usleep(random_int(10000, 50000) * $attempts);
+                continue;
+            }
+
             $isDuplicate = ($e->errorInfo[1] ?? null) === 1062;
 
             if ($isDuplicate) {
@@ -1150,7 +1162,7 @@ public function store(Request $request)
                         'queue_number' => $queueNumber ?? null,
                         'attempt'      => $attempts,
                     ]);
-                    usleep(20000 * $attempts);
+                    usleep(random_int(10000, 50000) * $attempts);
                     continue;
                 }
 

@@ -22,6 +22,7 @@
                     <span class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold">
                         Status : {{ strtoupper(str_replace('_', ' ', $ticket->status ?? '-')) }}
                     </span>
+                    <x-response-overdue-badge :ticket="$ticket" />
                 </div>
             </div>
         </div>
