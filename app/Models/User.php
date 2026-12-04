@@ -62,10 +62,25 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'two_factor_secret',
+        'two_factor_recovery_codes',
     ];
     protected $casts = [
     'all_roles_tix' => 'array',
+    'two_factor_confirmed_at' => 'datetime',
+    'two_factor_required'     => 'boolean',
 ];
+
+    // 2FA dikelola di HRX (setup, QR, recovery code); Tix hanya memverifikasi saat login
+    public function hasTwoFactorEnabled(): bool
+    {
+        return !is_null($this->two_factor_confirmed_at) && !is_null($this->two_factor_secret);
+    }
+
+    public function requiresTwoFactor(): bool
+    {
+        return (bool) $this->two_factor_required;
+    }
     public function employee()
     {
          return $this->belongsTo(Employee::class, 'employee_id');
@@ -83,7 +98,10 @@ class User extends Authenticatable
             return 'Account is inactive';
         }
 
-        if (! $this->hasAnyRole(self::ACCESS_ROLES)) {
+        // Sumber kebenaran akses adalah active_role_tix; role Spatie hanya cerminannya.
+        // Role Spatie sisa (mis. active_role_tix sudah dikosongkan) tidak boleh memberi akses.
+        if (! in_array($this->active_role_tix, self::ACCESS_ROLES, true)
+            || ! $this->hasRole($this->active_role_tix)) {
             return 'Account has no access role. Please contact Edwin Sirait.';
         }
 

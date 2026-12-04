@@ -14,6 +14,7 @@
     @endif
 
     <div id="category_guide" class="hidden border border-slate-700 rounded-xl bg-slate-800/40 p-3">
+        <p id="category_guide_desc" class="hidden text-sm text-slate-300 mb-2"></p>
         <p class="text-xs font-semibold text-slate-400 mb-2">
             Pilih sub kategori yang paling sesuai (klik untuk memilih):
         </p>
@@ -24,18 +25,22 @@
 @once
     <script>
         window.addEventListener('load', function() {
-            const CATEGORIES = @json(\App\Models\Tickets::CATEGORIES);
+            const CATEGORIES = @json(\App\Models\Tickets::categoryTree());
             const cat = document.getElementById('category');
             const sub = document.getElementById('sub_category');
             const guide = document.getElementById('category_guide');
             const list = document.getElementById('category_guide_list');
+            const catDesc = document.getElementById('category_guide_desc');
             if (!cat || !sub || !guide || !list) return;
 
             const $ = window.jQuery;
             const isSelect2 = (el) => $ && $(el).hasClass('select2-hidden-accessible');
 
             function renderGuide() {
-                const subs = CATEGORIES[cat.value] || {};
+                const subs = (CATEGORIES[cat.value] || {}).subs || {};
+                const description = (CATEGORIES[cat.value] || {}).description || '';
+                catDesc.textContent = description;
+                catDesc.classList.toggle('hidden', !description);
                 list.innerHTML = '';
 
                 Object.entries(subs).forEach(([name, desc]) => {
@@ -52,7 +57,7 @@
 
                     const note = document.createElement('p');
                     note.className = 'text-xs text-slate-400';
-                    note.textContent = desc;
+                    note.textContent = desc || '';
 
                     btn.append(title, note);
                     btn.addEventListener('click', () => selectSub(name));
@@ -75,13 +80,13 @@
             // Isi ulang opsi sub kategori sesuai kategori yang dipilih
             function rebuildSubOptions() {
                 const current = sub.value;
-                const subs = CATEGORIES[cat.value] || {};
+                const subs = (CATEGORIES[cat.value] || {}).subs || {};
 
                 sub.innerHTML = '';
                 sub.add(new Option(cat.value ? 'Choose Sub Categories...' : 'Choose Categories first...', ''));
                 Object.entries(subs).forEach(([name, desc]) => {
                     const option = new Option(name, name, false, name === current);
-                    option.title = desc;
+                    option.title = desc || '';
                     sub.add(option);
                 });
 

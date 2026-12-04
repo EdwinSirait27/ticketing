@@ -45,30 +45,36 @@
                     <span>Roles</span>
                     <span class="text-red-400">*</span>
                 </label>
-                <div class="relative">
+                <p class="text-xs text-slate-500 mb-3">
+                    Centang semua role yang boleh dipakai user, lalu pilih satu sebagai role aktif.
+                    User tanpa role tidak bisa login.
+                </p>
+                <div class="space-y-2">
                     @foreach ($roles as $role)
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="roles[]" value="{{ $role->name }}"
-                                {{ in_array($role->name, $userRoles) ? 'checked' : '' }}>
-                            <label class="form-check-label">
-                                {{ ucfirst($role->name) }}
+                        <div class="flex items-center justify-between gap-3 px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl">
+                            <label class="flex items-center gap-3 text-sm text-white cursor-pointer">
+                                <input type="checkbox" name="roles[]" value="{{ $role }}" class="role-check rounded"
+                                    @checked(in_array($role, old('roles', $userRoles), true))>
+                                {{ ucfirst($role) }}
+                            </label>
+                            <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer">
+                                <input type="radio" name="active_role" value="{{ $role }}" class="role-active"
+                                    @checked(old('active_role', $activeRole) === $role)>
+                                Aktif
                             </label>
                         </div>
                     @endforeach
-                    <div class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
-
-                    </div>
                 </div>
-                @error('roles')
+                @if ($errors->has('roles') || $errors->has('roles.*') || $errors->has('active_role'))
                     <p class="mt-2 text-sm text-red-400 flex items-center space-x-1">
                         <svg aria-hidden="true" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd"
                                 d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
                                 clip-rule="evenodd" />
                         </svg>
-                        <span>{{ $message }}</span>
+                        <span>{{ $errors->first('roles') ?: $errors->first('roles.*') ?: $errors->first('active_role') }}</span>
                     </p>
-                @enderror
+                @endif
             </div>
 
             <div class="flex space-x-3 pt-4">
@@ -89,5 +95,25 @@
             </div>
         </form>
     </div>
+
+    <script>
+        // Role aktif hanya bisa dipilih dari role yang dicentang
+        (function() {
+            const checks = document.querySelectorAll('.role-check');
+            const radios = document.querySelectorAll('.role-active');
+
+            function sync() {
+                checks.forEach((check, i) => {
+                    radios[i].disabled = !check.checked;
+                    if (!check.checked) radios[i].checked = false;
+                });
+                const enabled = [...radios].filter(r => !r.disabled);
+                if (enabled.length && !enabled.some(r => r.checked)) enabled[0].checked = true;
+            }
+
+            checks.forEach(c => c.addEventListener('change', sync));
+            sync();
+        })();
+    </script>
 
 @endsection

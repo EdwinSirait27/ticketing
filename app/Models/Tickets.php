@@ -64,95 +64,56 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Validation\Rule;
 class Tickets extends Model
 {
     // Batas respons tiket Open (24/7), dihitung dari created_at
     public const RESPONSE_SLA_HOURS = 2;
 
-    // Kategori => [Sub Kategori => Keterangan / contoh kasus]. Sumber: "category dan sub_category IT ticketing.xlsx".
-    // Tiket lama boleh tetap menyimpan kategori lama; form & validasi hanya memakai daftar ini.
-    public const CATEGORIES = [
-        'Hardware & Infrastructure' => [
-            'PC, Laptop & Periferal'                      => 'Kerusakan unit PC/laptop, monitor, keyboard, mouse, charger',
-            'POS (Point of Sale), PDT & Barcode Scanner'  => 'Mesin kasir hang, scanner tidak terbaca, kendala perangkat handheld PDT',
-            'Server, Network, VPN & Wi-Fi'                => 'Koneksi internet putus, akses VPN gagal, jaringan LAN/Wi-Fi bermasalah',
-            'Printer, Timbangan Digital & CCTV'           => 'Printer thermal/kantor macet, timbangan tidak sinkron, rekaman CCTV',
-            'Pengadaan & Pergantian Aset Hardware'        => 'Permintaan unit perangkat baru atau peremajaan perangkat lama',
-            'Other - Hardware & Infrastructure'           => 'Kendala perangkat keras/jaringan lainnya di luar daftar di atas',
-        ],
-        'Software & Application' => [
-            'ERP & POS System'                            => 'Error pada aplikasi kasir, modul back-office, atau sistem ERP utama',
-            'HRIS, Absensi & Productivity Tools'          => 'Kendala aplikasi absensi, pengajuan cuti/PO di HRIS, Microsoft Office',
-            'Email, Akun & Hak Akses (Role/RLS)'          => 'Reset password, pembuatan akun baru, pengaturan hak akses pengguna',
-            'Master Data & Transaction Correction'        => 'Salah input harga/promo, revisi data master barang, koreksi transaksi',
-            'Bug, Error & System Crash'                   => 'Aplikasi tiba-tiba tertutup (force close), error sistem, gagal simpan',
-            'Other - Software & Application'              => 'Kendala perangkat lunak/aplikasi lainnya di luar daftar di atas',
-        ],
-        'Data & Business Intelligence (BI)' => [
-            'Dashboard & Reporting (Metabase / Superset)'          => 'Visualisasi lambat, filter error, atau kendala akses pada dashboard BI',
-            'Data Discrepancy & Quality Issue'                     => 'Angka laporan tidak sinkron dengan sistem operasional / validasi data',
-            'Data Warehouse, ETL & Database (ClickHouse / MySQL)'  => 'Pipeline data gagal jalan, query timeout, pemeliharaan database',
-            'New Report / Dashboard Request'                       => 'Permintaan pembuatan laporan analitik atau dashboard baru',
-            'Ad-hoc Data Request & Export'                         => 'Permintaan penarikan data mentah (CSV/Excel) untuk analisis khusus',
-            'Other - Data & BI'                                    => 'Kebutuhan atau kendala terkait data dan BI lainnya',
-        ],
-        'Retail Operations & Supply Chain Tech' => [
-            'Stock Opname & Inventory Discrepancy'                            => 'Selisih stok sistem vs fisik, kendala teknis saat jadwal stock opname',
-            'Supply Chain, Distribution Center & Central Kitchen System'      => 'Sistem penerimaan barang (receiving), transfer gudang, atau produksi',
-            'Store Opening / Relocation Tech Setup'                           => 'Persiapan infrastruktur IT dan sistem untuk pembukaan/renovasi cabang',
-            'Integration & API Sync (Vendor / Marketplace / Payment Gateway)' => 'Gagal sinkronisasi transaksi QRIS/EDC, integrasi vendor/marketplace',
-            'Other - Retail & Supply Chain'                                   => 'Kendala teknis operasional toko dan rantai pasok lainnya',
-        ],
-        'Automation, AI & Internal Tools' => [
-            'Internal Chatbot & WhatsApp Automation'       => 'Kendala bot WhatsApp internal, respons otomatisasi tidak sesuai',
-            'Workflow & Scheduled Job Automation'          => 'Otomatisasi pengiriman laporan terjadwal atau notifikasi sistem gagal',
-            'Feature Enhancement & New System Development' => 'Usulan pengembangan fitur baru atau pembuatan aplikasi internal',
-            'Other - Automation & AI'                      => 'Kendala atau permintaan terkait otomasi dan AI lainnya',
-        ],
-        'General IT / Admin Support' => [
-            'IT Helpdesk & Level 1 Inquiry' => 'Pertanyaan umum seputar IT dan bantuan teknis ringan',
-            'SOP, Panduan & User Training'  => 'Permintaan dokumen panduan penggunaan sistem atau jadwal training',
-            'Other / Uncategorized'         => 'Digunakan jika pelapor bingung menentukan kategori utama tiket',
-        ],
-    ];
+    private const CATEGORY_CACHE_KEY = 'ticket_category_tree';
 
-    // Nilai lama yang masih tersimpan di tiket sebelum kategori diganti (hanya untuk filter/riwayat)
-    public const LEGACY_CATEGORIES     = ['Hardware & Software', 'Network', 'Account & Access', 'Others'];
-    public const LEGACY_SUB_CATEGORIES = ['Hardware', 'Software', 'Connectivity', 'Infrastructure', 'Account', 'Access', 'General', 'Others'];
+    /**
+     * Kategori aktif dari master (menu Master Category):
+     * [Kategori => ['description' => ..., 'subs' => [Sub Kategori => Keterangan]]].
+     * Tiket menyimpan nama kategori sebagai teks, jadi tiket lama tetap utuh bila master berubah.
+     */
+    public static function categoryTree(): array
+    {
+        return Cache::rememberForever(self::CATEGORY_CACHE_KEY, function () {
+            return TicketCategory::active()->ordered()
+                ->with(['subCategories' => fn ($q) => $q->where('is_active', true)])
+                ->get()
+                ->mapWithKeys(fn ($category) => [$category->name => [
+                    'description' => $category->description,
+                    'subs'        => $category->subCategories->pluck('description', 'name')->all(),
+                ]])
+                ->all();
+        });
+    }
+
+    public static function forgetCategoryCache(): void
+    {
+        Cache::forget(self::CATEGORY_CACHE_KEY);
+    }
 
     public static function categoryNames(): array
     {
-        return array_keys(self::CATEGORIES);
+        return array_keys(self::categoryTree());
     }
 
-    public static function subCategoryNames(?string $category = null): array
+    // [Sub Kategori => Keterangan] untuk satu kategori aktif
+    public static function subCategoriesOf(mixed $category): array
     {
-        if ($category !== null) {
-            return array_keys(self::CATEGORIES[$category] ?? []);
-        }
-
-        return array_merge(...array_map('array_keys', array_values(self::CATEGORIES)));
+        return is_string($category) ? (self::categoryTree()[$category]['subs'] ?? []) : [];
     }
 
-    public static function subCategoryDescription(?string $subCategory): ?string
-    {
-        foreach (self::CATEGORIES as $subs) {
-            if (isset($subs[$subCategory])) {
-                return $subs[$subCategory];
-            }
-        }
-
-        return null;
-    }
-
-    // Aturan validasi: sub kategori wajib milik kategori yang dipilih
+    // Aturan validasi: kategori & sub kategori harus aktif, dan sub kategori milik kategori yang dipilih
     public static function categoryRules(mixed $selectedCategory): array
     {
-        $subCategories = is_string($selectedCategory) ? self::subCategoryNames($selectedCategory) : [];
-
         return [
-            'category'     => ['required', 'string', \Illuminate\Validation\Rule::in(self::categoryNames())],
-            'sub_category' => ['required', 'string', \Illuminate\Validation\Rule::in($subCategories)],
+            'category'     => ['required', 'string', Rule::in(self::categoryNames())],
+            'sub_category' => ['required', 'string', Rule::in(array_keys(self::subCategoriesOf($selectedCategory)))],
         ];
     }
 

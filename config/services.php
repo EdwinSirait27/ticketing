@@ -52,6 +52,9 @@ return [
  // HRX: tempat user mengganti password
  'hrx' => [
         'url' => env('HRX_URL'),
+        // APP_KEY milik HRX, hanya untuk membaca/menulis data 2FA user (secret & recovery code
+        // dienkripsi HRX dengan kunci ini). Jangan disamakan dengan APP_KEY Tix.
+        'app_key' => env('HRX_APP_KEY'),
     ],
  'whatsapp' => [
         'enabled' => env('WHATSAPP_ENABLED', false),

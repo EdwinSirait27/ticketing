@@ -3,207 +3,111 @@
 @section('header', 'Profile')
 @section('subtitle', 'your account information')
 @section('content')
+    @php
+        $employee = $user->employee;
+        $tones = [
+            'blue'   => 'text-blue-400 bg-blue-500/10 border-blue-500/30',
+            'slate'  => 'text-slate-300 bg-slate-700/30 border-slate-600',
+            'yellow' => 'text-yellow-400 bg-yellow-500/10 border-yellow-500/30',
+            'red'    => 'text-red-400 bg-red-500/10 border-red-500/30',
+            'green'  => 'text-green-400 bg-green-500/10 border-green-500/30',
+        ];
+        $accountRows = [
+            ['label' => 'NIP',          'value' => $employee?->employee_pengenal],
+            ['label' => 'Company',      'value' => $employee?->company?->name],
+            ['label' => 'Department',   'value' => $employee?->department?->first()?->department_name],
+            ['label' => 'Location',     'value' => $employee?->store?->pluck('name')->join(', ')],
+            ['label' => 'Email',        'value' => $employee?->email],
+            ['label' => 'Phone Number', 'value' => $employee?->telp_number],
+        ];
+    @endphp
+
+
+
     <div class="px-4 space-y-6">
-        <div
-            class="bg-slate-900 rounded-2xl p-6 border border-slate-800 relative overflow-hidden">
-
-            <div class="relative flex items-center space-x-4">
-                <div class="relative">
-                    <div
-                        class="w-16 h-16 rounded-2xl bg-slate-800 flex items-center justify-center font-display text-xl font-bold text-blue-400">
-                        {{ strtoupper(substr(Auth::user()->employee->employee_name ?? 'U', 0, 2)) }}
+        {{-- Header --}}
+        <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 flex-shrink-0 rounded-2xl bg-slate-800 flex items-center justify-center font-display text-xl font-bold text-blue-400">
+                    {{ strtoupper(substr($employee->employee_name ?? $user->username ?? 'U', 0, 2)) }}
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-display text-xl font-bold text-white truncate">{{ $employee->employee_name ?? $user->username ?? '-' }}</h2>
+                    <p class="text-sm text-slate-400 truncate">{{ $employee?->position?->first()?->name ?? '-' }}</p>
+                    <div class="flex flex-wrap items-center gap-2 mt-2">
+                        @foreach ($roles as $role)
+                            <span class="px-2.5 py-0.5 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-lg">{{ ucfirst($role) }}</span>
+                        @endforeach
+                        <span class="px-2.5 py-0.5 bg-green-500/20 text-green-400 text-xs font-semibold rounded-lg">Active</span>
                     </div>
                 </div>
-                <div class="flex-1">
-                    <h2 class="font-display text-2xl font-bold text-white">{{ Auth::user()->Employee->employee_name ?? 'User Name' }}</h2>
-                    <p class="text-sm text-slate-400 mt-0.5">Position :
-                        {{ Auth::user()->Employee->position->first()?->name ?? 'Edwgans' }}</p>
-                    <div class="flex items-center space-x-2 mt-2">
-                        <span
-                            class="px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-lg">
-                            {{ Auth::user()->getRoleNames()->join(', ') }}
-                        </span>
-                        <span
-                            class="px-3 py-1 bg-green-500/20 text-green-400 text-xs font-semibold rounded-lg">
-                            Active
-                        </span>
-                    </div>
-                </div>
-                </a>
-            </div>
-        </div>
-        <div class="grid grid-cols-3 gap-px bg-slate-800 border border-slate-800 rounded-2xl overflow-hidden">
-            @role('executor')
-                <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
-                    <div class="text-2xl font-bold text-white">{{ $handled ?? 0 }}</div>
-                    <div class="text-xs text-slate-400 mt-1">Tickets handled by you</div>
-                </div>
-            @endrole
-            @role('human')
-                <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
-                    <div class="text-2xl font-bold text-white">{{ $allticket ?? 0 }}</div>
-                    <div class="text-xs text-slate-400 mt-1">Total Tickets</div>
-                </div>
-            @endrole
-            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
-                <div class="font-display text-3xl font-bold text-white">{{ $overdueticket ?? 0 }}</div>
-                <div class="text-xs text-slate-400 mt-1">Overdue's Ticket</div>
-            </div>
-            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
-                <div class="font-display text-3xl font-bold text-white">{{ $openticket ?? 0 }}</div>
-                <div class="text-xs text-slate-400 mt-1">Unchecked Tickets</div>
-            </div>
-        </div>
-        <div class="bg-slate-800/50 rounded-2xl border border-slate-700 overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-700">
-                <h3 class="font-semibold text-white flex items-center space-x-2">
-                    <svg aria-hidden="true" class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
-                    <span>Account Information</span>
-                </h3>
-            </div>
-            <div class="divide-y divide-slate-700">
-                <a href="#"
-                    class="flex items-center justify-between px-5 py-4 hover:bg-slate-700/30 transition-colors group">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-6 h-10 flex items-center justify-center text-slate-400">
-
-                            <svg aria-hidden="true" class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 21h18M5 21V7a2 2 0 012-2h2a2 2 0 012 2v14M11 21V11a2 2 0 012-2h2a2 2 0 012 2v10M7 10h1m-1 4h1m4-4h1m-1 4h1" />
-                            </svg>
-
-                        </div>
-                        <div>
-                            <div class="text-xs text-slate-500">Company</div>
-                            <div class="text-sm text-white font-medium">
-                                {{ Auth::user()->employee->company->name ?? ' +62 812-3456-9999' }}</div>
-                        </div>
-                    </div>
-
-                </a>
-                <a href="#"
-                    class="flex items-center justify-between px-5 py-4 hover:bg-slate-700/30 transition-colors group">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-6 h-10 flex items-center justify-center text-slate-400">
-                            <svg aria-hidden="true" class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="text-xs text-slate-500">Department</div>
-                            <div class="text-sm text-white font-medium">
-                                {{ Auth::user()->employee->department->first()?->department_name ?? ' +62 812-3456-9999' }}</div>
-                        </div>
-                    </div>
-
-                </a>
-                <a href="#"
-                    class="flex items-center justify-between px-5 py-4 hover:bg-slate-700/30 transition-colors group">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-6 h-10 flex items-center justify-center text-slate-400">
-                            <svg aria-hidden="true" class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 11a4 4 0 100-8 4 4 0 000 8zm0 0c-4.418 0-8 2.239-8 5v2h16v-2c0-2.761-3.582-5-8-5z" />
-                            </svg>
-
-                        </div>
-                        {{-- <div>
-                            <div class="text-xs text-slate-500">Location</div>
-                            <div class="text-sm text-white font-medium">
-                                {{ Auth::user()->employee->store->first()?->name ?? ' +62 812-3456-9999' }}</div>
-                        </div> --}}
-                        <div>
-    <div class="text-xs text-slate-500">Location</div>
-    <div class="text-sm text-white font-medium">
-        @if($user->employee?->store->isEmpty())
-            -
-        @else
-            {{ $user->employee->store->pluck('name')->join(', ') }}
-        @endif
-    </div>
-</div>
-                    </div>
-
-                </a>
-                <a href="#"
-                    class="flex items-center justify-between px-5 py-4 hover:bg-slate-700/30 transition-colors group">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-6 h-10 flex items-center justify-center text-slate-400">
-                            <svg aria-hidden="true" class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="text-xs text-slate-500">Email</div>
-                            <div class="text-sm text-white font-medium">
-                                {{ Auth::user()->employee->email ?? 'user@company.com' }}</div>
-                        </div>
-                    </div>
-
-                </a>
-                <a href="#"
-                    class="flex items-center justify-between px-5 py-4 hover:bg-slate-700/30 transition-colors group">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-6 h-10 flex items-center justify-center text-slate-400">
-                            <svg aria-hidden="true" class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <rect x="2" y="5" width="20" height="14" rx="2" ry="2"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                                <line x1="2" y1="10" x2="22" y2="10" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" />
-                                <line x1="7" y1="15" x2="11" y2="15" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-
-                        </div>
-                        <div>
-                            <div class="text-xs text-slate-500">NIP</div>
-                            <div class="text-sm text-white font-medium">
-                                {{ Auth::user()->employee->employee_pengenal ?? 'user@company.com' }}</div>
-                        </div>
-                    </div>
-                </a>
-                <a href="#"
-                    class="flex items-center justify-between px-5 py-4 hover:bg-slate-700/30 transition-colors group">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-6 h-10 flex items-center justify-center text-slate-400">
-                            <svg aria-hidden="true" class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="text-xs text-slate-500">Phone Number</div>
-                            <div class="text-sm text-white font-medium">
-                                {{ Auth::user()->employee->telp_number ?? ' +62 812-3456-9999' }}</div>
-                        </div>
-                    </div>
-                </a>
             </div>
         </div>
 
-@if ($switchableRoles->count() > 1)
-<form method="POST" action="{{ route('profile.update-active-role') }}">
-    @csrf
-    <label for="active_role_tix" class="text-sm text-white">Select Active Role</label>
-    <select name="role" id="active_role_tix" class="mt-1 block w-full rounded-lg bg-slate-800 text-white p-2 border border-slate-700">
-        @foreach ($switchableRoles as $role)
-            <option value="{{ $role }}" {{ $user->active_role_tix == $role ? 'selected' : '' }}>
-                {{ ucfirst($role) }}
-            </option>
+        {{-- Statistik tiket sesuai role aktif --}}
+        @foreach (array_filter([$stats, $stats['second'] ?? null]) as $section)
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+                <div class="px-5 py-4 border-b border-slate-800 flex items-start justify-between gap-3">
+                    <div>
+                        <h3 class="font-semibold text-white">{{ $section['title'] }}</h3>
+                        @isset($section['note'])
+                            <p class="text-xs text-slate-500 mt-0.5">{{ $section['note'] }}</p>
+                        @endisset
+                    </div>
+                    @isset($section['link'])
+                        <a href="{{ $section['link'] }}" class="text-xs text-blue-400 hover:underline whitespace-nowrap">Lihat tiket →</a>
+                    @endisset
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4">
+                    @foreach ($section['cards'] as $card)
+                        <div class="rounded-xl border p-3 {{ $tones[$card['tone']] }}">
+                            <div class="font-display text-2xl font-bold">{{ $card['value'] }}</div>
+                            <div class="text-sm font-medium text-white mt-1">{{ $card['label'] }}</div>
+                            <div class="text-xs text-slate-400 mt-0.5 leading-snug">{{ $card['hint'] }}</div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
         @endforeach
-    </select>
-    <button type="submit" class="mt-2 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">
-        Update Active Role
-    </button>
-</form>
-@endif
+
+        {{-- Informasi akun --}}
+        <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-800">
+                <h3 class="font-semibold text-white">Account Information</h3>
+            </div>
+            <dl class="divide-y divide-slate-800">
+                @foreach ($accountRows as $row)
+                    <div class="flex items-start justify-between gap-4 px-5 py-3">
+                        <dt class="text-sm text-slate-500 flex-shrink-0">{{ $row['label'] }}</dt>
+                        <dd class="text-sm text-white font-medium text-right break-words min-w-0">{{ filled($row['value']) ? $row['value'] : '-' }}</dd>
+                    </div>
+                @endforeach
+            </dl>
+        </div>
+
+        {{-- Ganti role aktif --}}
+        @if ($switchableRoles->count() > 1)
+            <form method="POST" action="{{ route('profile.update-active-role') }}"
+                class="bg-slate-900 rounded-2xl border border-slate-800 p-5 space-y-3">
+                @csrf
+                <div>
+                    <label for="active_role_tix" class="font-semibold text-white">Active Role</label>
+                    <p class="text-xs text-slate-500 mt-0.5">Menu dan statistik di atas mengikuti role yang aktif.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <select name="role" id="active_role_tix"
+                        class="flex-1 rounded-xl bg-slate-800 text-white px-4 py-2.5 border border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        @foreach ($switchableRoles as $role)
+                            <option value="{{ $role }}" @selected($user->active_role_tix == $role)>{{ ucfirst($role) }}</option>
+                        @endforeach
+                    </select>
+                    <button type="submit" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition">
+                        Update Role
+                    </button>
+                </div>
+            </form>
+        @endif
+
         <form method="POST" action="{{ route('logout.post') }}">
             @csrf
             <button type="submit"

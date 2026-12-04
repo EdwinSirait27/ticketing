@@ -18,10 +18,13 @@ class GoogleDriveService
     const EXECUTOR_FOLDER_NAME = 'Executor Attachments';
 
 
-    // Kategori baru + lama (tiket lama masih menyimpan kategori lama)
+    // Semua kategori master (aktif/nonaktif) + kategori yang masih tersimpan di tiket
     public static function validCategories(): array
     {
-        return [...\App\Models\Tickets::categoryNames(), ...\App\Models\Tickets::LEGACY_CATEGORIES];
+        return \App\Models\TicketCategory::pluck('name')
+            ->merge(\App\Models\Tickets::query()->whereNotNull('category')->distinct()->pluck('category'))
+            ->unique()
+            ->all();
     }
 
     public function __construct()

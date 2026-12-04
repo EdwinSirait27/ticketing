@@ -9,6 +9,8 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\TicketAttachmentController;
 use App\Http\Controllers\TicketExecutorAttachmentController;
 use App\Http\Controllers\ResolveTicketController;
+use App\Http\Controllers\TicketCategoryController;
+use App\Http\Controllers\TwoFactorController;
 
 
 Route::middleware('throttle:guest-pages')->group(function () {
@@ -21,6 +23,11 @@ Route::middleware('throttle:guest-pages')->group(function () {
 
 });
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login')->name('login.post');
+// Langkah kedua login untuk user dengan 2FA aktif di HRX
+Route::middleware('guest')->group(function () {
+    Route::get('/two-factor/verify', [TwoFactorController::class, 'showVerify'])->name('2fa.verify');
+    Route::post('/two-factor/verify', [TwoFactorController::class, 'verify'])->middleware('throttle:login')->name('2fa.verify.post');
+});
 // Tanpa syarat role, supaya user yang role-nya dicabut tetap bisa keluar
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout.post');
 
@@ -80,6 +87,17 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/updateusers/{hash}/update', [UserController::class, 'update'])->name('updateusers');
     Route::post('/users/bulk-update-role', [UserController::class, 'bulkUpdateRole'])
         ->name('users.bulkUpdateRole');
+
+    // Master kategori & sub kategori tiket
+    Route::prefix('master/categories')->name('ticketcategories.')->controller(TicketCategoryController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'storeCategory')->name('store');
+        Route::put('/{category}', 'updateCategory')->name('update');
+        Route::delete('/{category}', 'destroyCategory')->name('destroy');
+        Route::post('/{category}/sub', 'storeSubCategory')->name('sub.store');
+        Route::put('/sub/{subCategory}', 'updateSubCategory')->name('sub.update');
+        Route::delete('/sub/{subCategory}', 'destroySubCategory')->name('sub.destroy');
+    });
         
 });
 Route::middleware(['auth', 'role:human'])->group(function () {

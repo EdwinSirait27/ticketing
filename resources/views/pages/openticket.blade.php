@@ -127,7 +127,7 @@
                     <select id="sub_category" name="sub_category" required
                         class="w-full px-4 py-3.5 bg-slate-800 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200 appearance-none cursor-pointer">
                         <option value="">{{ old('category') ? 'Choose Sub Categories...' : 'Choose Categories first...' }}</option>
-                        @foreach (\App\Models\Tickets::CATEGORIES[old('category')] ?? [] as $subName => $subDescription)
+                        @foreach (\App\Models\Tickets::subCategoriesOf(old('category')) as $subName => $subDescription)
                             <option value="{{ $subName }}" title="{{ $subDescription }}" @selected(old('sub_category') === $subName)>{{ $subName }}</option>
                         @endforeach
                     </select>

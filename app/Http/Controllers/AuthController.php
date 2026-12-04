@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\Support\Facades\Log;
 use App\Services\LoginThrottle;
+use App\Services\HrxTwoFactor;
 use App\Helpers\StorageHelper;
 
 class AuthController extends Controller
@@ -98,17 +99,47 @@ class AuthController extends Controller
         return back()->withInput($request->only('username'))->with('error', $reason);
     }
 
+    // Diwajibkan 2FA oleh HRX tapi belum mengaktifkannya: aktivasi hanya bisa di HRX
+    if ($user->requiresTwoFactor() && ! $user->hasTwoFactorEnabled()) {
+        Log::warning('Login blocked: 2FA required but not enabled', ['user_id' => $user->id, 'ip' => $ip]);
+        return back()->withInput($request->only('username'))
+            ->with('error', 'Akun Anda diwajibkan memakai 2FA. Aktifkan 2FA di HRX terlebih dahulu, lalu login kembali.');
+    }
+
     $throttle->succeeded();
 
-    Auth::login($user);
-    $request->session()->regenerate();
+    // 2FA aktif: belum login sama sekali sampai kode valid (sama seperti HRX)
+    if ($user->hasTwoFactorEnabled()) {
+        if (! HrxTwoFactor::isConfigured()) {
+            Log::error('Login blocked: HRX_APP_KEY not configured for 2FA', ['user_id' => $user->id]);
+            return back()->withInput($request->only('username'))
+                ->with('error', 'Verifikasi 2FA belum tersedia. Silakan hubungi admin IT.');
+        }
 
-    Log::info('Login successful', ['username' => $username, 'ip' => $ip]);
+        $request->session()->regenerate();
+        $request->session()->put('2fa', [
+            'user_id'    => $user->id,
+            'expires_at' => now()->addMinutes(10)->timestamp,
+        ]);
 
-    return redirect()
-        ->intended(route('dashboard'))
-        ->with('success', 'Login successful');
+        return redirect()->route('2fa.verify');
+    }
+
+    return $this->completeLogin($request, $user);
 }
+
+    // Dipakai login biasa dan setelah kode 2FA valid
+    public function completeLogin(Request $request, User $user)
+    {
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        Log::info('Login successful', ['user_id' => $user->id, 'ip' => $request->ip()]);
+
+        return redirect()
+            ->intended(route('dashboard'))
+            ->with('success', 'Login successful');
+    }
     public function logout(Request $request)
     {
         $this->endSession($request);
