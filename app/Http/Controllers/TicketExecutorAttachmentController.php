@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use App\Helpers\DriveHelper;
 use App\Jobs\DeleteAttachmentFromS3ForExecutor;
-use App\Jobs\UploadAttachmentToS3ForExecutor;
+use App\Services\ExecutorAttachmentService;
 use App\Helpers\StorageHelper;
 
 class TicketExecutorAttachmentController extends Controller
@@ -28,13 +28,8 @@ class TicketExecutorAttachmentController extends Controller
     }
 
     $request->validate([
-        'files'   => ['nullable', 'array', 'max:10'],
-        'files.*' => [
-            'required',
-            'file',
-            'max:5048',
-            'mimes:jpg,jpeg,png,gif,pdf,doc,docx,xls,xlsx,zip,txt',
-        ],
+        'files'   => ['nullable', 'array', 'max:' . ExecutorAttachmentService::MAX_FILES],
+        'files.*' => ExecutorAttachmentService::FILE_RULES,
     ]);
 
     $ticket = Tickets::findOrFail($ticketId);
@@ -46,81 +41,24 @@ class TicketExecutorAttachmentController extends Controller
     }
 
     // Batasi total bukti pengerjaan per tiket
-    $existingCount = TicketExecutorAttachment::where('ticket_id', $ticket->id)->count();
+    $existingCount = ExecutorAttachmentService::existingCount($ticket);
     $uploadCount   = count($request->file('files', []));
+    $max           = ExecutorAttachmentService::MAX_FILES;
 
-    if ($existingCount + $uploadCount > 10) {
+    if ($existingCount + $uploadCount > $max) {
         return response()->json([
-            'message' => "Cannot upload {$uploadCount} files. Current: {$existingCount}, max: 10.",
+            'message' => "Cannot upload {$uploadCount} files. Current: {$existingCount}, max: {$max}.",
         ], 422);
     }
 
-    $username    = Str::slug($user->username ?? $user->id);
-    $s3Folder    = "tix-executor-attachments/{$username}";
-    $attachments = [];
-
-    foreach ($request->file('files', []) as $index => $file) {
-        $date     = now()->format('Y-m-d');
-        $title    = Str::slug($ticket->title);
-        $suffix   = $existingCount + $index + 1;
-        $fileName = StorageHelper::attachmentFileName($username, $date, $title, $suffix, $file);
-
-        $tempPath = Storage::disk('local')->putFileAs(
-            "temp-attachments/{$username}",
-            $file,
-            $fileName
-        );
-
-        if (!$tempPath) {
-            Log::error('EXECUTOR_ATTACHMENT_TEMP_FAILED', [
-                'ticket_id'     => $ticketId,
-                'original_name' => $file->getClientOriginalName(),
-            ]);
-            continue;
-        }
-
-        try {
-            $attachment = TicketExecutorAttachment::create([
-                'id'            => (string) Str::uuid(),
-                'ticket_id'     => $ticketId,
-                'executor_id'   => $user->id,
-                'file_name'     => $fileName,
-                'file_path'     => "{$s3Folder}/{$fileName}",
-                'original_name' => StorageHelper::safeOriginalName($file->getClientOriginalName()),
-                'mime_type'     => $file->getMimeType(),
-                'size'          => $file->getSize(),
-                'status'        => 'pending',
-            ]);
-        } catch (\Throwable $e) {
-            Log::error('EXECUTOR_ATTACHMENT_CREATE_FAILED', [
-                'ticket_id' => $ticketId,
-                'error'     => $e->getMessage(),
-            ]);
-            continue;
-        }
-        UploadAttachmentToS3ForExecutor::dispatch(
-            $attachment->id,
-            $tempPath,
-            $s3Folder,
-            $fileName
-        )->onQueue('ticket-heavy');
-
-        Log::info('EXECUTOR_ATTACHMENT_QUEUED', [
-            'ticket_id'     => $ticketId,
-            'attachment_id' => $attachment->id,
-            'file_name'     => $fileName,
-            'user_id'       => $user->id,
-        ]);
-
-        $attachments[] = [
-            'id'            => $attachment->id,
-            'original_name' => $attachment->original_name,
-            'mime_type'     => $attachment->mime_type,
-            'size'          => $attachment->size,
-            'status'        => 'pending',
-            'uploaded_at'   => $attachment->created_at->toDateTimeString(),
-        ];
-    }
+    $attachments = array_map(fn ($attachment) => [
+        'id'            => $attachment->id,
+        'original_name' => $attachment->original_name,
+        'mime_type'     => $attachment->mime_type,
+        'size'          => $attachment->size,
+        'status'        => 'pending',
+        'uploaded_at'   => $attachment->created_at->toDateTimeString(),
+    ], ExecutorAttachmentService::store($ticket, $user, $request->file('files', [])));
 
     return response()->json([
         'message'     => 'Bukti pengerjaan berhasil diupload.',

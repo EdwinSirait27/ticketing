@@ -521,10 +521,7 @@
 
                                 <select id="filterCategory" class="select2">
                                     <option value="">All Category</option>
-                                  <option value="Hardware & Software">Hardware & Software</option>
-                                    <option value="Network" >Network</option>
-                                    <option value="Account & Access">Account & Access</option>
-                                    <option value="Others">Others</option>
+                                    <x-ticket-category-filter-options type="category" />
                                 </select>
                             </div>
                             <div class="flex flex-col gap-1">

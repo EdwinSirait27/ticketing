@@ -176,16 +176,9 @@
                     <select id="category" name="category" required
                         class="select2 w-full bg-slate-800 border border-slate-700 rounded-xl text-white">
                         <option value="">Choose Categories...</option>
-                        <option value="Hardware & Software"
-                            {{ old('category', $ticket->category) == 'Hardware & Software' ? 'selected' : '' }}>Hardware &
-                            Software</option>
-                        <option value="Network" {{ old('category', $ticket->category) == 'Network' ? 'selected' : '' }}>
-                            Network</option>
-                        <option value="Account & Access"
-                            {{ old('category', $ticket->category) == 'Account & Access' ? 'selected' : '' }}>Account &
-                            Access</option>
-                        <option value="Others" {{ old('category', $ticket->category) == 'Others' ? 'selected' : '' }}>
-                            Others</option>
+                        @foreach (\App\Models\Tickets::categoryNames() as $categoryName)
+                            <option value="{{ $categoryName }}" @selected(old('category', $ticket->category) === $categoryName)>{{ $categoryName }}</option>
+                        @endforeach
                     </select>
                 </div>
                 @error('category')
@@ -212,43 +205,10 @@
                 <div class="relative">
                     <select id="sub_category" name="sub_category" required
                         class="select2 w-full bg-slate-800 border border-slate-700 rounded-xl text-white">
-                        <option value="">Choose Sub Categories...</option>
-                        <option value="Hardware"
-                            {{ old('sub_category', $ticket->sub_category) == 'Hardware' ? 'selected' : '' }}>
-                            Hardware
-                        </option>
-                        <option value="Software"
-                            {{ old('sub_category', $ticket->sub_category) == 'Software' ? 'selected' : '' }}>
-                            Software
-                        </option>
-
-                        <option value="Connectivity"
-                            {{ old('sub_category', $ticket->sub_category) == 'Connectivity' ? 'selected' : '' }}>
-                            Connectivity
-                        </option>
-
-                        <option value="Infrastructure"
-                            {{ old('sub_category', $ticket->sub_category) == 'Infrastructure' ? 'selected' : '' }}>
-                            Infrastructure
-                        </option>
-
-                        <option value="Account"
-                            {{ old('sub_category', $ticket->sub_category) == 'Account' ? 'selected' : '' }}>
-                            Account
-                        </option>
-
-                        <option value="Access"
-                            {{ old('sub_category', $ticket->sub_category) == 'Access' ? 'selected' : '' }}>
-                            Access
-                        </option>
-                        <option value="General"
-                            {{ old('sub_category', $ticket->sub_category) == 'General' ? 'selected' : '' }}>
-                            General
-                        </option>
-                        <option value="Others"
-                            {{ old('sub_category', $ticket->sub_category) == 'Others' ? 'selected' : '' }}>
-                            Others
-                        </option>
+                        <option value="">{{ old('category', $ticket->category) ? 'Choose Sub Categories...' : 'Choose Categories first...' }}</option>
+                        @foreach (\App\Models\Tickets::CATEGORIES[old('category', $ticket->category)] ?? [] as $subName => $subDescription)
+                            <option value="{{ $subName }}" title="{{ $subDescription }}" @selected(old('sub_category', $ticket->sub_category) === $subName)>{{ $subName }}</option>
+                        @endforeach
                     </select>
                 </div>
                 @error('sub_category')
@@ -262,6 +222,7 @@
                     </p>
                 @enderror
             </div>
+            <x-ticket-category-guide :ticket="$ticket" />
 
 
             <div>
@@ -576,6 +537,47 @@
                 </div>
             @endif
 
+            @if ($ticket->status === 'Open')
+                <div class="mt-4">
+                    <label class="block text-sm font-semibold text-slate-300 mb-2 flex items-center space-x-2">
+                        <svg aria-hidden="true" class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+                        </svg>
+                        <span>Executor Attachments</span>
+                        <span class="text-xs font-normal text-slate-500">(optional)</span>
+                    </label>
+
+                    {{-- Input yang benar-benar dikirim; isinya diatur JS (file gambar sudah dikompres) --}}
+                    <input type="file" name="executor_files[]" id="take-files-input" multiple class="hidden">
+                    <input type="file" id="take-files-picker" multiple
+                        accept=".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx,.xls,.xlsx,.zip,.txt" class="hidden">
+                    <input type="file" id="take-files-camera" accept="image/*" capture="environment" class="hidden">
+
+                    <div class="border border-slate-700 rounded-xl p-4 bg-slate-800/40">
+                        <p id="take-files-empty" class="text-sm text-slate-500">No files selected</p>
+                        <ul id="take-files-list" class="space-y-2"></ul>
+                    </div>
+                    <div class="mt-3 flex flex-col sm:flex-row gap-3">
+                        <button type="button" id="take-files-camera-btn"
+                            class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition">
+                            Open Camera
+                        </button>
+                        <button type="button" id="take-files-picker-btn"
+                            class="px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition">
+                            + Choose Files
+                        </button>
+                    </div>
+                    <p class="mt-2 text-xs text-slate-500">Max {{ \App\Services\ExecutorAttachmentService::MAX_FILES }} files, 5MB each. Images are compressed automatically.</p>
+                    @error('executor_files')
+                        <p class="mt-2 text-sm text-red-400">{{ $message }}</p>
+                    @enderror
+                    @foreach ($errors->get('executor_files.*') as $messages)
+                        <p class="mt-2 text-sm text-red-400">{{ $messages[0] }}</p>
+                    @endforeach
+                </div>
+            @endif
+
             <div class="flex space-x-3 pt-4">
                 <a href="{{ route('dashboard') }}"
                     class="flex-1 py-3.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold rounded-xl transition-colors duration-200 flex items-center justify-center space-x-2">
@@ -793,6 +795,104 @@
             </script>
         @endif
 
+        <script src="{{ asset('js/image-compressor.js') }}"></script>
+
+        @if ($ticket->status === 'Open')
+            <script>
+                (function() {
+                    const MAX_FILES = {{ \App\Services\ExecutorAttachmentService::MAX_FILES }};
+                    const MAX_BYTES = 5048 * 1024;
+                    const input = document.getElementById('take-files-input');
+                    const picker = document.getElementById('take-files-picker');
+                    const camera = document.getElementById('take-files-camera');
+                    const list = document.getElementById('take-files-list');
+                    const empty = document.getElementById('take-files-empty');
+                    const form = input.closest('form');
+                    const submitBtn = form.querySelector('button[type="submit"][value="take"]');
+
+                    let files = [];
+                    let pending = 0;
+
+                    const escapeHtml = (str) => str.replace(/[&<>"']/g, c => ({
+                        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+                    })[c]);
+
+                    function sync() {
+                        const dt = new DataTransfer();
+                        files.forEach(f => dt.items.add(f.file));
+                        input.files = dt.files;
+
+                        empty.classList.toggle('hidden', files.length > 0 || pending > 0);
+                        list.innerHTML = files.map((f, i) => `
+                            <li class="flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <p class="text-sm text-slate-300 truncate">${escapeHtml(f.file.name)}</p>
+                                    <p class="text-xs text-slate-500">${f.note}</p>
+                                </div>
+                                <button type="button" data-remove="${i}" title="Remove"
+                                    class="flex-shrink-0 p-1.5 text-slate-500 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition">
+                                    <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </li>`).join('') + (pending ? `<li class="text-xs text-slate-400">Compressing ${pending} file(s)...</li>` : '');
+
+                        if (submitBtn) submitBtn.disabled = pending > 0;
+                    }
+
+                    async function addFiles(fileList) {
+                        const incoming = Array.from(fileList || []);
+                        const room = MAX_FILES - files.length - pending;
+                        if (incoming.length > room) {
+                            toastr.warning(`Maximum ${MAX_FILES} files allowed.`);
+                        }
+                        const accepted = incoming.slice(0, Math.max(0, room));
+                        pending += accepted.length;
+                        sync();
+
+                        await Promise.all(accepted.map(async (original) => {
+                            const fmt = ImageCompressor.formatBytes;
+                            try {
+                                const file = await ImageCompressor.compress(original);
+                                if (file.size > MAX_BYTES) {
+                                    toastr.error(`${original.name} is larger than 5MB.`);
+                                    return;
+                                }
+                                files.push({
+                                    file,
+                                    note: file === original ? fmt(file.size) : `${fmt(original.size)} → ${fmt(file.size)}`,
+                                });
+                            } catch (e) {
+                                toastr.error(`Failed to process ${original.name}.`);
+                            } finally {
+                                pending--;
+                                sync();
+                            }
+                        }));
+                    }
+
+                    list.addEventListener('click', (e) => {
+                        const btn = e.target.closest('[data-remove]');
+                        if (!btn) return;
+                        files.splice(Number(btn.dataset.remove), 1);
+                        sync();
+                    });
+
+                    picker.addEventListener('change', () => { addFiles(picker.files); picker.value = ''; });
+                    camera.addEventListener('change', () => { addFiles(camera.files); camera.value = ''; });
+                    document.getElementById('take-files-picker-btn').addEventListener('click', () => picker.click());
+                    document.getElementById('take-files-camera-btn').addEventListener('click', () => camera.click());
+
+                    form.addEventListener('submit', (e) => {
+                        if (pending > 0) {
+                            e.preventDefault();
+                            toastr.warning('Please wait, images are still being compressed.');
+                        }
+                    });
+                })();
+            </script>
+        @endif
+
         @if (in_array($ticket->status, ['Progress', 'Overdue']))
             <script>
                 (function() {
@@ -869,8 +969,10 @@
                         const label = document.getElementById(`fileName_${id}`);
                         const prev = document.getElementById(`prev_${id}`);
                         if (!input?.files?.length) return;
-                        const file = input.files[0];
-                        if (label) label.textContent = file.name;
+                        const original = input.files[0];
+                        if (label) label.textContent = original.name;
+                        if (prev) prev.textContent = 'Compressing...';
+                        const file = await ImageCompressor.compress(original).catch(() => original);
                         if (prev) prev.textContent = 'Uploading...';
                         await upload(file, prev);
                     }

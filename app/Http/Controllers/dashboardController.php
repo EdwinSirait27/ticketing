@@ -14,6 +14,7 @@ use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Http;
 use App\Helpers\StorageHelper;
+use App\Services\ExecutorAttachmentService;
 
 class dashboardController extends Controller
 {
@@ -550,14 +551,16 @@ $stores = Store::orderBy('name')->get();
 
     $validated = $request->validate([
         'status'         => $isOverdueStatus ? 'required|in:Progress,Closed' : 'nullable',
-        'category'       => 'required|in:Hardware & Software,Network,Account & Access,Others',
-        'sub_category'   => 'required|in:Hardware,Software,Connectivity,Infrastructure,Account,Access,General,Others',
+        ...Tickets::categoryRules($request->input('category')),
         'notes_executor' => 'required|string|min:5|max:500',
         'finished'       => 'nullable|date',
         'estimation'     => 'nullable|date',
         'estimation_to'  => 'nullable|date',
         'duration_type'  => $needsDuration ? 'required|in:hour,day,week' : 'nullable|in:hour,day,week',
         'duration_value' => $needsDuration ? 'required|integer|min:1'    : 'nullable|integer|min:1',
+        // Bukti pengerjaan opsional saat tiket diambil (Open → Progress)
+        'executor_files'   => $isOpenStatus ? ['nullable', 'array', 'max:' . ExecutorAttachmentService::MAX_FILES] : ['prohibited'],
+        'executor_files.*' => ExecutorAttachmentService::FILE_RULES,
     ]);
 
     // Submit ganda / halaman usang: permintaan ke Progress tidak boleh menutup tiket yang sudah Progress
@@ -724,6 +727,17 @@ $stores = Store::orderBy('name')->get();
     }
 
     $ticket->refresh();
+
+    // File dari form "Take this Ticket" disimpan setelah tiket resmi jadi milik executor ini
+    if ($oldStatus === 'Open' && $request->hasFile('executor_files')) {
+        $stored = ExecutorAttachmentService::store($ticket, $user, $request->file('executor_files'));
+
+        Log::info('TAKE_TICKET_ATTACHMENTS', [
+            'ticket_id' => $ticket->id,
+            'requested' => count($request->file('executor_files')),
+            'stored'    => count($stored),
+        ]);
+    }
 
     // WhatsApp Notification
     $user = Auth::user();

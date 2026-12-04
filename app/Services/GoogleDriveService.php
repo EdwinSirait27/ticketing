@@ -17,13 +17,12 @@ class GoogleDriveService
     const USER_FOLDER_NAME     = 'User Attachments';
     const EXECUTOR_FOLDER_NAME = 'Executor Attachments';
 
-    const VALID_CATEGORIES = [
-        'Hardware & Software',
-        'Network',
-        'Account & Access',
-        'Others',
 
-    ];
+    // Kategori baru + lama (tiket lama masih menyimpan kategori lama)
+    public static function validCategories(): array
+    {
+        return [...\App\Models\Tickets::categoryNames(), ...\App\Models\Tickets::LEGACY_CATEGORIES];
+    }
 
     public function __construct()
     {
@@ -45,7 +44,7 @@ class GoogleDriveService
         string $type = 'user',
         ?string $filePrefix = null
     ): array {
-        if (!in_array($category, self::VALID_CATEGORIES)) {
+        if (!in_array($category, self::validCategories(), true)) {
             throw new \InvalidArgumentException("Invalid category: {$category}");
         }
 
@@ -93,7 +92,7 @@ class GoogleDriveService
         string $type = 'user',  // user / executor
         ?string $filePrefix = null
     ): array {
-        if (!in_array($category, self::VALID_CATEGORIES)) {
+        if (!in_array($category, self::validCategories(), true)) {
             throw new \InvalidArgumentException("Invalid category: {$category}");
         }
 

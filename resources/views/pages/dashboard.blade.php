@@ -691,11 +691,7 @@
 
                                     <select id="filterCategory" class="select2">
                                         <option value="">All Category</option>
-
-                                        <option value="Hardware & Software">Hardware & Software</option>
-                                        <option value="Network">Network</option>
-                                        <option value="Account & Access">Account & Access</option>
-                                        <option value="Others">Others</option>
+                                    <x-ticket-category-filter-options type="category" />
                                     </select>
                                 </div>
                                 <div class="flex flex-col gap-1">
@@ -703,15 +699,7 @@
 
                                     <select id="filterSubCategory" class="select2">
                                         <option value="">All Sub Categories</option>
-
-                                        <option value="Hardware">Hardware</option>
-                                        <option value="Software">Software</option>
-                                        <option value="Connectivity">Connectivity</option>
-                                        <option value="Infrastructure">Infrastructure</option>
-                                        <option value="Account">Account</option>
-                                        <option value="Access">Access</option>
-                                        <option value="General">General</option>
-                                        <option value="Others">Others</option>
+                                    <x-ticket-category-filter-options type="sub_category" />
                                     </select>
                                 </div>
                                 <div class="flex flex-col gap-1">
@@ -1534,11 +1522,7 @@ ${status}</span> ${ticket.response_overdue ? '<span class="inline-flex mt-1 px-3
 
                                 <select id="filterCategory" class="select2">
                                       <option value="">All Category</option>
-
-                                        <option value="Hardware & Software">Hardware & Software</option>
-                                        <option value="Network">Network</option>
-                                        <option value="Account & Access">Account & Access</option>
-                                        <option value="Others">Others</option>
+                                    <x-ticket-category-filter-options type="category" />
                                 </select>
                             </div>
                             <div class="flex flex-col gap-1">
