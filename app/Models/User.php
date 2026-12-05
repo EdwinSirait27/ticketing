@@ -108,6 +108,19 @@ class User extends Authenticatable
         return null;
     }
 
+    // Store yang boleh dipilih saat membuat tiket: human dari company pusat boleh semua store,
+    // selain itu hanya store tempat karyawan terdaftar
+    public function selectableStores(): \Illuminate\Support\Collection
+    {
+        $companyId = config('services.hrx.all_stores_company_id');
+
+        if ($this->active_role_tix === 'human' && $companyId && $this->employee?->company_id === $companyId) {
+            return Store::orderBy('name')->get(['id', 'name']);
+        }
+
+        return $this->employee?->store ?? collect();
+    }
+
     public function findForAuth($username)
     {
         return $this->where('username', $username)->first();

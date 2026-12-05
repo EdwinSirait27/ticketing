@@ -55,6 +55,8 @@ return [
         // APP_KEY milik HRX, hanya untuk membaca/menulis data 2FA user (secret & recovery code
         // dienkripsi HRX dengan kunci ini). Jangan disamakan dengan APP_KEY Tix.
         'app_key' => env('HRX_APP_KEY'),
+        // Karyawan human dari company ini boleh membuat tiket untuk semua store
+        'all_stores_company_id' => env('HRX_ALL_STORES_COMPANY_ID', '0199eb83-7351-729f-9def-c33ae7450447'),
     ],
  'whatsapp' => [
         'enabled' => env('WHATSAPP_ENABLED', false),

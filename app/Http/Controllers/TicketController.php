@@ -26,7 +26,7 @@ class TicketController extends Controller
     /** @var \App\Models\User $user */
     $user = Auth::user()->load('employee.store');
 
-    $stores = $user->employee?->store ?? collect();
+    $stores = $user->selectableStores();
         $requestUuid = (string) Str::uuid();
 
 
@@ -622,7 +622,7 @@ public function editmyticket(string $hash)
 {
     /** @var \App\Models\User $user */
     $user = Auth::user()->load('employee.store');
-    $stores = $user->employee?->store ?? collect();
+    $stores = $user->selectableStores();
 
     $ticket = $this->findTicketByHash($hash);
 
@@ -950,7 +950,8 @@ public function store(Request $request)
 
     $validated = $request->validate([
         'request_uuid'  => 'required|uuid',
-        'store_id'      => 'required|uuid',
+        // Hanya store yang memang boleh dipilih user ini (lihat User::selectableStores)
+        'store_id'      => ['required', 'uuid', \Illuminate\Validation\Rule::in($user->selectableStores()->pluck('id')->all())],
         'title'         => 'required|string|max:150',
         ...Tickets::categoryRules($request->input('category')),
         'description'   => 'required|string|max:500',
